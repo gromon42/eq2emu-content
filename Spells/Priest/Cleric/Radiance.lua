@@ -10,6 +10,8 @@
 --     Heals target based on level.
 --     Grants a total of 5 triggers of the spell.
 
+require "Spells/Generic/SpellCalcs"
+
 function cast(Caster, Target, MinValHeal, MaxValHeal)
 	AddProc(Target, 15, 100)
 	SetSpellTriggerCount(5, 1)

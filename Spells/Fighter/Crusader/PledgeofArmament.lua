@@ -22,13 +22,13 @@ function cast(Caster, Target, TgtMit, CastMit)
     CasterMit = CastMit + LvlBonus
     
     AddSpellBonus(Target, 200, TargetMit)
-    AddSpellBonus(Caster, 200, CasterMit)
+    AddSpawnSpellBonus(Caster, 200, CasterMit)
 
 end
 
 
 function remove(Caster, Target)
     RemoveSpellBonus(Target)
-    RemoveSpellBonus(Caster)
+    RemoveSpawnSpellBonus(Caster)
 
 end

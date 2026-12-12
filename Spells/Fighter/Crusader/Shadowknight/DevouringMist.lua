@@ -12,13 +12,12 @@
 -- Decreases Mitigation of target encounter vs physical damage by 1234
 
 function cast(Caster, Target, CsterAmt, TgtAmt)
-    Say(Caster, "This Spell is not setup for AoE correctly. mitigation is also increased per target.")
-
-AddSpellBonus(Caster, 200, CstrAmt)
-AddSpellBonus(Target, 200, TgtAmt)
+    AddSpawnSpellBonus(Caster, 200, CsterAmt)
+    AddSpellBonus(Target, 200, TgtAmt)
 end
     
 function remove(Caster, Target)
     RemoveSpellBonus(Target)
+    RemoveSpawnSpellBonus(Caster)
 
 end

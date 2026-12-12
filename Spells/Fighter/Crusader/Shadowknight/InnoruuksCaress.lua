@@ -20,7 +20,7 @@ function proc(Caster, Target, Type, BonusAmt, HateAmt, DmgType, DmgAmt)
     --     Increases Threat to target by 4 
     --     Inflicts 1 disease damage on target
     if Type == 4 then
-        AddHate(Caster, Target, HateAmt)
+        ProcHate(Caster, Target, HateAmt, "Caress Feedback")
         ProcDamage(Caster, Target, "Caress Feedback", DmgType, DmgAmt)
     end
 end

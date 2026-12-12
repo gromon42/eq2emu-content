@@ -12,6 +12,5 @@
 -- Inflicts 764 - 1274 melee damage on targets in Area of Effect
 
 function cast(Caster, Target, Levels, DmgType, MinVal, MaxVal)
-    Say(Caster, "Need Spellcode for the Dispell")
     SpellDamage(Target, DmgType, MinVal, MaxVal)
 end

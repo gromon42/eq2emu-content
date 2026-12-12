@@ -8,7 +8,7 @@
 
 function cast(Caster, Target)
     SetSpellTriggerCount(9, 1)
-    AddProc(Target, 2, 100)
+    AddProc(Target, 2, 100, nil, 1)
 end
 
 function proc(Caster, Target, Type, MinHeal, MaxHeal)

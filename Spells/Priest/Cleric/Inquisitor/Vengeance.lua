@@ -7,16 +7,17 @@
 --]]
 
 function cast(Caster, Target, DmgType, DmgVal)
-      AddProc(Target, 16, 100)
+      AddProc(Target, 1, 100)
  --         Grants a total of 5 triggers of the spell.
     SetSpellTriggerCount(5, 1)
 end
 
 function proc(Caster, Target, Type, DmgType, DmgVal)
     -- On a melee hit this spell will cast Vengeance on caster.
-    if Type == 16 then
+    local initial_caster = GetSpellCaster()
+    if initial_caster ~= nil and Type == 1 then
         --     --     Inflicts 237 divine damage on target
-        ProcDamage(Caster, Target, "Vengeance", Type, DmgType, DmgVal)
+        ProcDamage(initial_caster, Caster, "Vengeance", DmgType, DmgVal, DmgVal)
         RemoveTriggerFromSpell(1)
     end
 end

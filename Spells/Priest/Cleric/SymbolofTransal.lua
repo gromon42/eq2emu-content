@@ -26,7 +26,6 @@ function cast(Caster, Target, HP, Mit, SpellLevel)
     
     AddSpellBonus(Target, 500, HpBuff)
     AddSpellBonus(Target, 203, MitBuff)
-    hitpoints(Caster, Target)
 end
 
 function hitpoints(Caster, Target)

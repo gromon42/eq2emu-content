@@ -25,7 +25,14 @@ function cast(Caster, Target, MinVal, MaxVal, TickMin, TickMax)
 
 end
 
-function tick(Caster, Target, TickMin, TickMax, LvlBonus)
+function tick(Caster, Target, MinVal, MaxVal, TickMin, TickMax)
+    Level = GetLevel(Caster)
+    SpellLevel = 18
+    Mastery = SpellLevel + 10
+    if Level < Mastery then
+        LvlBonus = Level - SpellLevel
+        else LvlBonus = Mastery - SpellLevel
+    end
 
     MinTick = LvlBonus * 2 + TickMin
     MaxTick = LvlBonus * 2 + TickMax

@@ -17,7 +17,7 @@ require "Spells/Generic/SpellCalcs"
 
 function cast(Caster, Target, StaAmt, MitAmt)
     StaAmt = CalculateRateValue(Caster, Target, GetSpellRequiredLevel(Caster), GetLevel(Caster), 0.2, StaAmt)
-    MitAmt = CalculateRateValue(Caster, Target, GetSpellRequiredLevel(Caster), GetLevel(Caster), 0.2, MitAmt/100)
+    MitAmt = CalculateRateValue(Caster, Target, GetSpellRequiredLevel(Caster), GetLevel(Caster), 0.2, MitAmt)
 
 	AddSpellBonus(Target, 1, StaAmt)
 	AddSpellBonus(Target, 203, MitAmt)

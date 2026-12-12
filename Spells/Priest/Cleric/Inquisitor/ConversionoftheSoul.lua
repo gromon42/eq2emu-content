@@ -16,6 +16,5 @@
 
 function cast(Caster, Target)
 Resurrect(15, 15, 1)
-    Say(Caster, "No Summoning sickness + may need subspell")
 
 end

@@ -8,6 +8,9 @@
 
 -- Dispels 42 levels of any hostile effects on group members (AE)
 function cast(Caster, Target, Amt)
-    CureByType(Amt, 0, "Cure")
+    -- Amt is the cure level; trauma, arcane, noxious and elemental are detriment types 1-4.
+    for det_type = 1, 4 do
+        CureByType(1, det_type, "", Amt)
+    end
 end
 -- You cannot cast this spell while under the effects of something that supresses the use of group cures!

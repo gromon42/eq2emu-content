@@ -25,12 +25,12 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal)
 
     DmgBonus = LvlBonus + StatBonus
     MaxDmg = math.floor(DmgBonus) * 2 + MaxVal
-    MinDmg = math.floor(DmgBonus) * 2 + MaxVal
+    MinDmg = math.floor(DmgBonus) * 2 + MinVal
     
     SpellDamage(Target, DmgType, MinDmg, MaxDmg)
     
     if GetRaceBaseType(Target) == 333 then
-        SpellDamage(Target, Dmgtype, MinDmg, MaxDmg)
+        SpellDamage(Target, DmgType, MinDmg, MaxDmg)
     end
 
 end

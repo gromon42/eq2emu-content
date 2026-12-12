@@ -6,7 +6,7 @@
                    : 
 --]]
 
-function cast(Caster, Target, DmgType, MinVal, MaxVal, pctHealMin, pctHealMax, DmgType2, Minval2, MaxVal2)
+function cast(Caster, Target, DmgType, MinVal, MaxVal, DmgType2, MinVal2, MaxVal2, pctHealMin, pctHealMax)
 	--     Inflicts 46 - 77 disease damage on target
 	local Val1 = pctHealMin
 	local Val2 = pctHealMax
@@ -17,7 +17,7 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal, pctHealMin, pctHealMax, D
 		--     Heals caster for 1.0 - 1.2% of max health
 		--         This effect cannot be critically applied.
 		--     The healing of this spell cannot be modified except by direct means
-	SpellHealPct("Heal", HealAmt, false, true, Caster, 1, true, "Life Draw")
+	SpellHealPct("Heal", HealAmt, false, true, Caster, 2, 1, "Life Draw")
 		-- Inflicts 13 - 22 disease damage on target
 		SpellDamage(Target, DmgType2, MinVal2, MaxVal2)
 	end

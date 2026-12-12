@@ -17,5 +17,5 @@ function cast(Caster, Target, MinVal, MaxVal)
     MinVal = CalculateRateValue(Caster, Target, GetSpellRequiredLevel(Caster), GetLevel(Caster), 5, MinVal)
     MaxVal = CalculateRateValue(Caster, Target, GetSpellRequiredLevel(Caster), GetLevel(Caster), 5, MaxVal)
     
-    SpellHeal("Heal", MinHeal, MaxHeal)
+    SpellHeal("Heal", MinVal, MaxVal)
 end

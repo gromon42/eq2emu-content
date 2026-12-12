@@ -13,6 +13,8 @@
 --]]
 
 
+require "Spells/Generic/SpellCalcs"
+
 function cast(Caster, Target, DoTType, MinVal, MaxVal)
     MinVal = CalculateRateValue(Caster, Target, GetSpellRequiredLevel(Caster), GetLevel(Caster), 0.75, MinVal)
     MaxVal = CalculateRateValue(Caster, Target, GetSpellRequiredLevel(Caster), GetLevel(Caster), 0.75, MaxVal)

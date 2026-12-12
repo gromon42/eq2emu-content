@@ -15,7 +15,7 @@ function cast(Caster, Target, DmgType, MinDmg, MaxDmg)
     end
 
     -- Interrupt component
-    if target ~= nil then
+    if Target ~= nil then
         Interrupt(Caster, Target)
     end
 
