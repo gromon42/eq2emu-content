@@ -7,13 +7,12 @@
 --]]
 
 function precast(Caster, Target)
-   -- Must be engaged in combat
-   if GetTarget(Caster) and GetID(GetTarget(Caster)) ~= GetID(Caster) then
-        local val = GetInfoStructUInt(Caster, "engaged_encounter")
-        return val ~= 0
-    else
-        return {false, 38} 
+    -- Any enemy, or a friend's enemy: StartHeroicOpportunity engages it as the caster's first blow,
+    -- so a starter can open a fight solo or in a group.
+    if CanStartHeroicOpportunity(Caster) then
+        return true
     end
+    return {false, 38}
 end
 
 function cast(Caster, Target)
