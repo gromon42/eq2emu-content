@@ -12,7 +12,7 @@
 -- Resistibility increases against targets higher than level 29.
 
 function cast(Caster, Target, DmgType, MinVal, MaxVal, SpellLevel)
-    Say(Caster, "Resistability not implemented.")
+    -- Resistability not implemented.
 	if not IsEpic() then
 	    AddControlEffect(Target, 4)
 	end

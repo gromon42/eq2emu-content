@@ -15,7 +15,7 @@ end
 
 function proc(Caster, Target, Type)
     if Type == 2 then
-        Say(Caster, "Proc")
+        -- Proc
         CastSpell(Caster, 2550515)
     end 
 end

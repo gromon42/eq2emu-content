@@ -20,8 +20,7 @@ end
 
 
 function cast(Caster, Target, Snare)
-    Slow = 1.0 - Snare
-    SetSpellSnareValue(Target, Slow) 
+    SetSpellSnareValue(Snare * 100, Target)
     AddControlEffect(Target, 11)
 end
 

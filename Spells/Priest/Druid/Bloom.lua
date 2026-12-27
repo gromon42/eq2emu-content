@@ -40,7 +40,7 @@ function tick(Caster, Target, MinVal, MaxVal, TickMin, TickMax)
 
     HealBonus = LvlBonus + StatBonus
     MinTick = math.floor(HealBonus) * 2 + TickMin
-    MaxTick = math.floor(HealBonus) * 2 + Tickmax
+    MaxTick = math.floor(HealBonus) * 2 + TickMax
     
     SpellHeal("Heal", MinTick, MaxTick)
 end

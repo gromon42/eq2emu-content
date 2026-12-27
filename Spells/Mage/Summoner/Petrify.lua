@@ -20,7 +20,7 @@ end
 
 function cast(Caster, Target)
     AddControlEffect(Target, 4)
-	Say(Caster, "Resistability not implemented")
+	-- Resistability not implemented
 end
 
 function remove(Caster, Target)

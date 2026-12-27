@@ -11,7 +11,7 @@
 -- Inflicts 5 - 9 piercing damage on target instantly and every 4 seconds
 -- If facing target
 function cast(Caster, Target, DmgType, MinVal, MaxVal, TickType, TickMin, TickMax)
-    Say(Caster, "Facing Target not implemented")
+    -- Facing Target not implemented
 	Level = GetLevel(Caster)
     SpellLevel = 13
     Mastery = SpellLevel + 10

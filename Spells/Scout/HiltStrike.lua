@@ -15,7 +15,7 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal)
 	if not IsEpic() then
 		AddControlEffect(Target, 4)
 			end        
-	Say(Caster, "This need spell needs a formula")
+	-- This need spell needs a formula
     Interrupt(Caster, Target)
     SpellDamage(Target, DmgType, MinVal, MaxVal)
 end

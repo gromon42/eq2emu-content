@@ -9,7 +9,7 @@
 -- Decreases AGI and STR of target encounter by 27.4
 
 function cast(Caster, Target, BuffAmt)
-    Say(Caster, "Power upkeep not implemented")
+    -- Power upkeep not implemented
 	AddSpellBonus(Target, 0, BuffAmt)
     AddSpellBonus(Target, 2, BuffAmt)
 end
