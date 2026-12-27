@@ -18,7 +18,7 @@ function cast(Caster, Target, Snare)
         --Dazes the target
         AddControlEffect(Target, 3)
         BlurVision(Target, 1.0)
-        SetSpellSnareValue(Target, Snare) 
+        SetSpellSnareValue(Snare, Target) 
         AddControlEffect(Target, 11)
     end
 end

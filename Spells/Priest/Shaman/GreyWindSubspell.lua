@@ -7,7 +7,7 @@
 --]]
 
 function cast(Caster, Target)
-    SetSpellSnareValue(Target, 0.67) 
+    SetSpellSnareValue(33.4, Target) 
     AddControlEffect(Target, 11)
     AddProc(Target, 15, 5)
 end
