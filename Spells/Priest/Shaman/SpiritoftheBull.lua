@@ -1,4 +1,4 @@
---[[
+--[[ -- pipeline test
     Script Name    : Spells/Priest/Shaman/SpiritoftheBull.lua
     Script Author  : LordPazuzu
     Script Date    : 3/16/2024
@@ -19,7 +19,7 @@ function cast(Caster, Target, Buff)
         else LvlBonus = Mastery - SpellLevel
     end
     
-    BonusAmt = (StatBonus + LvlBonus) * 0.2
+    BonusAmt = Buff
     
     AddSpellBonus(Target, 0, BonusAmt)
 	AddSpellBonus(Target, 1, BonusAmt)
