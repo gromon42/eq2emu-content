@@ -13,7 +13,7 @@ function cast(Caster, Target, MinVal, MaxVal)
 	local Val2 =  (GetLevel(Caster) * 1.08) * MaxVal    
 	local MitAmt = randomFloat(Val1, Val2)
 		AddSpellBonus(Target, 200, MitAmt)
-    AddSpellBonus(Target, 203, MitAMt)
+    AddSpellBonus(Target, 203, MitAmt)
 
 
 end

@@ -12,11 +12,15 @@ function cast(Caster, Target)
     AddSpellBonus(Caster, 500, math.ceil(level * 2.75))
     AddSpellBonus(Caster, 501, math.ceil(level * 2.75))
     AddSpellBonus(Caster, 200, level * 5 + 99)
-    CastSpell(Pet, 2550518)
+    if Pet ~= nil then
+        CastSpell(Pet, 2550518)
+    end
 end
 
 function remove(Caster, Target)
     Pet = GetPet(Caster)
     RemoveSpellBonus(Caster)
-    CancelSpell(Pet, 2550518)
+    if Pet ~= nil then
+        CancelSpell(Pet, 2550518)
+    end
 end

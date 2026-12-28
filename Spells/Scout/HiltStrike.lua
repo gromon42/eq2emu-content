@@ -12,7 +12,7 @@
 --     If Target is not Epic
 
 function cast(Caster, Target, DmgType, MinVal, MaxVal)
-	if not IsEpic() then
+	if not IsEpic(Target) then
 		AddControlEffect(Target, 4)
 			end        
 	-- This need spell needs a formula

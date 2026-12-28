@@ -3,13 +3,15 @@
     Script Author  : Premierio015
     Script Date    : 2021.06.26 07:06:22
     Script Purpose : 
-                   : 
+                   : 2026.12.13 Eternal Pigs (heritage-quests 5805-these_boots): hailed() tested
+                   : GetQuestStep(Spawn, quest, step), which is always true in Lua (a number), so every player on the
+                   : quest got the greeting and steps 3, 7, 9, 11 and 16 could never complete. It now compares the step.
 --]]
 require "SpawnScripts/Generic/DialogModule"
 local TheseBootsWereMadeFor = 5805 -- These Boots Were Made For QUEST ID
 
 function spawn(NPC)
-	SetPlayerProximityFunction(NPC, 15, "InRange", "", Spawn)
+	SetPlayerProximityFunction(NPC, 15, "InRange", "")
 	ProvidesQuest(NPC, TheseBootsWereMadeFor)
 end
 
@@ -19,7 +21,8 @@ if HasQuest(Spawn,5766) and GetQuestStepProgress(Spawn,5766,6) == 0 then --WELCO
     SetStepComplete(Spawn,5766,6)
 end
 
-if not HasQuest(Spawn, TheseBootsWereMadeFor) or GetQuestStep(Spawn, TheseBootsWereMadeFor, 8) or  GetQuestStep(Spawn, TheseBootsWereMadeFor, 10) or GetQuestStep(Spawn, TheseBootsWereMadeFor, 11) or GetQuestStep(Spawn, TheseBootsWereMadeFor, 12) or HasCompletedQuest(Spawn, TheseBootsWereMadeFor)  then
+local step = GetQuestStep(Spawn, TheseBootsWereMadeFor)
+if not HasQuest(Spawn, TheseBootsWereMadeFor) or HasCompletedQuest(Spawn, TheseBootsWereMadeFor) or step == 8 or step == 10 or (step >= 12 and step <= 15) then
 Dialog1(NPC, Spawn)
 elseif GetQuestStep(Spawn, TheseBootsWereMadeFor) == 1 or  GetQuestStep(Spawn, TheseBootsWereMadeFor) == 2 then
 PlayFlavor(NPC, "voiceover/english/hwal_rucksif/antonica/quest/quest_hwal_rucksif_need_materials_60f2a69b.mp3", "Got my material?  Doesn't look like it.", "sigh", 1237617987, 3622122831, Spawn)

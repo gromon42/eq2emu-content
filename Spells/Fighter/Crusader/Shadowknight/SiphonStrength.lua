@@ -12,13 +12,13 @@ function cast(Caster, Target, DebuffAmt, BuffAmt)
     AddSpellBonus(Target, 0, DebuffAmt)
     AddSpellBonus(Target, 4, DebuffAmt)
 --Buff Amt
-    AddSpawnSpellBonus(Caster, 0, BuffAmt)
-    AddSpawnSpellBonus(Caster, 4, BuffAmt)
+    AddSpawnSpellBonus(Caster, 0, math.floor(BuffAmt + 0.5))
+    AddSpawnSpellBonus(Caster, 4, math.floor(BuffAmt + 0.5))
 
 end
 
 function remove(Caster, Target)
     RemoveSpellBonus(Target)
-    RemoveSpellBonus(Caster)
+    RemoveSpawnSpellBonus(Caster)
 end
 

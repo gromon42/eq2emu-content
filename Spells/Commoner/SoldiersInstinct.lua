@@ -2,24 +2,15 @@
     Script Name    : Spells/Commoner/SoldiersInstinct.lua
     Script Author  : neatz09
     Script Date    : 2020.04.10 12:04:51
-    Script Purpose : 
-                   : 
+    Script Purpose : Soldier's Instinct heroic opportunity (2004 version)
 --]]
 
--- On a combat hit this spell may cast Hasten on caster. Lasts for 30.0 seconds. Triggers about  6.6 times per minute.
--- Increases Haste of target by x - y based on CLevel
+-- Increases attack speed of the caster by 20% for 90 seconds.
 
 function cast(Caster, Target)
-Say(Caster, "need to add hasten to the DB")		
-AddProc(Target, 3, 25)
-end
-
-function proc(Caster, Target, Type)
-
-CastSpell(Caster, 2002, 1)
-		Say(Caster, "need to add hasten to the DB")
+    AddSpellBonus(Target, 617, 20)
 end
 
 function remove(Caster, Target)
-	RemoveProc(Target)
+    RemoveSpellBonus(Target)
 end

@@ -22,7 +22,7 @@ function cast(Caster, Target, MinVal, MaxVal, BonusAmt)
     MinHate = MinVal + HateBonus
     
     AddHate(Caster, Target, math.random(MinHate, MaxHate),1)
-    AddSpellBonus(Target, 617, BonusAmt)
+    -- The haste for the caster is not applied: AddSpellBonus lands on the spell's targets (the enemies)
 end
 
 function remove(Caster, Target)

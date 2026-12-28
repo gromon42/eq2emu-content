@@ -10,7 +10,7 @@
 --     Heals target for 40 - 49
 
 function cast(Caster, Target, MinVal, MaxVal, Triggers)
-	AddProc(Target, 15, 100)
+	AddProc(Target, 15, 100, nil, 1)
 		SetSpellTriggerCount(Triggers, 1)
 end
 

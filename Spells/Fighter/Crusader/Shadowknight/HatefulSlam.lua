@@ -15,7 +15,7 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal, HateAmt, TickHateAmt)
     end
 
     -- Increases Threat to target by 181  instantly ...
-        AddHate(Caster, Target, MinVal, 1)
+        AddHate(Caster, Target, HateAmt, 1)
 
     -- Applies Knockdown.  Lasts for 2.5 seconds.
     --     Blurs vision of target

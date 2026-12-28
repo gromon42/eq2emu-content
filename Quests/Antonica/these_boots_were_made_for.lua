@@ -3,6 +3,10 @@
     Script Author  : Premierio015
     Script Date    : 2023.04.20 06:04:34
     Script Purpose : 
+                   : 2026.12.13 Eternal Pigs (heritage-quests 5805-these_boots): step 3 no longer errors (GetItemCount
+                   : takes an item, not an id), steps 12+13 lead to step 14 (the step 1+2 branch used to win), step 4
+                   : counts the Blackburrow miners and excavators that exist (170089, 170090), and a relog no longer
+                   : restarts Minty's wait. Steps 4 to 6 (the sword components) are open together, as in 2005.
 
         Zone       : Antonica
         Quest Giver: 
@@ -56,46 +60,65 @@ function Step2Complete(Quest, QuestGiver, Player)
 end
 
 function CheckProgress(Quest, QuestGiver, Player)
-    if QuestStepIsComplete(Player, 5805, 1) and QuestStepIsComplete(Player, 5805, 2) then
+    if QuestStepIsComplete(Player, 5805, 1) and QuestStepIsComplete(Player, 5805, 2) and not QuestStepIsComplete(Player, 5805, 3) then
         	UpdateQuestTaskGroupDescription(Quest, 1, "I've gathered the raw materials Hwal needs.")
       	AddQuestStepChat(Quest, 3, "Return to Hwal with at least 10 iron clusters and 10 maple branches.", 1, "I need to bring back at least 10 iron clusters and 10 severed maple branches.", 11, 120197)
   	AddQuestStepCompleteAction(Quest, 3, "Step3Complete")
-  	elseif QuestStepIsComplete(Player, 5805, 12) and QuestStepIsComplete(Player, 5805, 13) then
+  	elseif QuestStepIsComplete(Player, 5805, 12) and QuestStepIsComplete(Player, 5805, 13) and not QuestStepIsComplete(Player, 5805, 14) then
   	    	UpdateQuestTaskGroupDescription(Quest, 9, "I've gathered the steel and the leather Hwal's new boots will need.")
   	 	AddQuestStepChat(Quest, 14, "Speak with Minty in the Thundermist Village about making the boots.", 1, "Now that I've got the steel and leather for the boots, I should speak with Minty Frostbeard.", 11, 2490173)
 	AddQuestStepCompleteAction(Quest, 14, "Step14Complete")
 end
   end
 
+-- Hwal takes up to 100 of each harvest, one at a time (RemoveItem only takes from the first stack it finds)
+function TakeHarvest(Player, item_id)
+	for i = 1, 100 do
+		if not HasItem(Player, item_id) then
+			break
+		end
+		RemoveItem(Player, item_id, 1)
+	end
+end
+
 function Step3Complete(Quest, QuestGiver, Player)
-    if HasItem(Player,  8395) and GetItemCount(8395) >= 100  then
-            RemoveItem(Player, 8395, 100)
-    elseif HasItem(Player, 12101) and GetItemCount(12101) >=  100 then
-       RemoveItem(Player, 12101, 100)
-     end
+	AddStep4(Quest)
+	TakeHarvest(Player, 8395)
+	TakeHarvest(Player, 12101)
+end
+
+-- the three sword components can be collected in any order (2005: "venture to the following three locations")
+function AddStep4(Quest)
 	UpdateQuestStepDescription(Quest, 3, "You've given Hwal the raw materials he needs.")
 	UpdateQuestTaskGroupDescription(Quest, 2, "I've given Hwal all the components he needs.")
 
-	AddQuestStepKill(Quest, 4, "Search Blackburrow for the ore Hwal needs for the blade.", 1, 50, "Hwal has instructed me to find some rarer components for the guard captain's sword he is smithing.", 1124, 170010, 170029)
+	AddQuestStepKill(Quest, 4, "Search Blackburrow for the ore Hwal needs for the blade.", 1, 50, "Hwal has instructed me to find some rarer components for the guard captain's sword he is smithing.", 1124, 170089, 170090)
+	AddQuestStepKill(Quest, 5, "Deep in Stormhold is a rare wood Hwal must have for the hilt.", 1, 50, "Hwal has instructed me to find some rarer components for the guard captain's sword he is smithing.", 826, 150024, 150239)
+	AddQuestStepKill(Quest, 6, "Hwal specified a rare and tough griffin hide from the Thundering Steppes for the bindings.", 1, 100, "Hwal has instructed me to find some rarer components for the guard captain's sword he is smithing.", 122, 2490072)
 	AddQuestStepCompleteAction(Quest, 4, "Step4Complete")
+	AddQuestStepCompleteAction(Quest, 5, "Step5Complete")
+	AddQuestStepCompleteAction(Quest, 6, "Step6Complete")
 end
 
 function Step4Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 4, "You've found the ore Hwal needs for the captain's sword.")
-
-	AddQuestStepKill(Quest, 5, "Deep in Stormhold is a rare wood Hwal must have for the hilt.", 1, 50, "Hwal has instructed me to find some rarer components for the guard captain's sword he is smithing.", 826, 150024, 150239)
-	AddQuestStepCompleteAction(Quest, 5, "Step5Complete")
+	CheckSwordParts(Quest, Player)
 end
 
 function Step5Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 5, "You've found the wood Hwal needs for the captain's sword.")
-
-	AddQuestStepKill(Quest, 6, "Hwal specified a rare and tough griffin hide from the Thundering Steppes for the bindings.", 1, 100, "Hwal has instructed me to find some rarer components for the guard captain's sword he is smithing.", 122, 2490072)
-	AddQuestStepCompleteAction(Quest, 6, "Step6Complete")
+	CheckSwordParts(Quest, Player)
 end
 
 function Step6Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 6, "You've found the leather Hwal needs for the captain's sword.")
+	CheckSwordParts(Quest, Player)
+end
+
+function CheckSwordParts(Quest, Player)
+	if not (QuestStepIsComplete(Player, 5805, 4) and QuestStepIsComplete(Player, 5805, 5) and QuestStepIsComplete(Player, 5805, 6)) or QuestStepIsComplete(Player, 5805, 7) then
+		return
+	end
 	UpdateQuestTaskGroupDescription(Quest, 3, "I've found the rare components Hwal needs for the captain's sword.")
 
 	AddQuestStepChat(Quest, 7, "Return to Hwal with the components.", 1, "I need to return to Hwal with the components I've gathered.", 11, 120197)
@@ -155,12 +178,16 @@ function Step13Complete(Quest, QuestGiver, Player)
 end
 
 function Step14Complete(Quest, QuestGiver, Player)
+	AddStep15(Quest)
+	-- Minty's day of work starts now (not on Reload, or every relog would restart it)
+	SetPlayerHistory(Player, HISTORY.ANTONICA_BOOTS_HERITAGE_QUEST_WAIT, os.time())
+end
+
+function AddStep15(Quest)
 	UpdateQuestStepDescription(Quest, 14, "You've spoken with Minty Frostbeard about making Hwal's boots.")
-    
+
 	AddQuestStepChat(Quest, 15, "Speak with Minty again after she's had time to make the boots.", 1, "Now that I've got the steel and leather for the boots, I should speak with Minty Frostbeard.", 11, 2490173)
 	AddQuestStepCompleteAction(Quest, 15, "Step15Complete")
-	        local time = os.time()
-        SetPlayerHistory(Player, HISTORY.ANTONICA_BOOTS_HERITAGE_QUEST_WAIT, time)
 end
 
 function Step15Complete(Quest, QuestGiver, Player)
@@ -186,7 +213,7 @@ function Reload(Quest, QuestGiver, Player, Step)
 	elseif Step == 2 then
 		Step2Complete(Quest, QuestGiver, Player)
 	elseif Step == 3 then
-		Step3Complete(Quest, QuestGiver, Player)
+		AddStep4(Quest)
 	elseif Step == 4 then
 		Step4Complete(Quest, QuestGiver, Player)
 	elseif Step == 5 then
@@ -208,7 +235,7 @@ function Reload(Quest, QuestGiver, Player, Step)
 	elseif Step == 13 then
 		Step13Complete(Quest, QuestGiver, Player)
 	elseif Step == 14 then
-		Step14Complete(Quest, QuestGiver, Player)
+		AddStep15(Quest)
 	elseif Step == 15 then
 		Step15Complete(Quest, QuestGiver, Player)
 	elseif Step == 16 then

@@ -8,7 +8,7 @@
 
 function cast(Caster, Target, MinVal, MaxVal, Snare)
     damage(Caster, Target, MinVal, MaxVal)
-    SetSpellSnareValue(Target, Snare) 
+    SetSpellSnareValue(Snare, Target) 
     AddControlEffect(Target, 11)
 end
 

@@ -14,7 +14,7 @@
 local RedemptionReactiveSpell = 2550537
 
 function cast(Caster, Target, HealAmt, MaxHealthAmt)
-	AddProcExt(Target, 13, 255, 100.0)
+	AddProcExt(Target, 13, 255, 100.0, 0, false, false, nil, 1)
 end
 
 function proc_ext(Caster, Target, Type, DamageType, InitialCaster, HealAmt, MaxHealthAmt)

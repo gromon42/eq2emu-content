@@ -14,7 +14,7 @@
 function cast(Caster, Target, DmgType, MinVal, MaxVal)
 	Say(Caster, "Resistibility not implemented")
 	SpellDamage(Target, DmgType, MinVal, MaxVal)
-		if not IsEpic() then
+		if not IsEpic(Target) then
 			AddControlEffect(Target, 3)
 				end
 end

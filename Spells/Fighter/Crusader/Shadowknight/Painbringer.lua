@@ -11,15 +11,14 @@ function cast(Caster, Target, MinHeal, DmgType, MinDmg, MaxDmg, DoTType, DoT)
   -- DD component
   if MaxDmg ~= nil and MinDmg < MaxDmg then
     dmgAmount = math.random(MinDmg, MaxDmg)
-    SpellDamage(Target, DDType, dmgAmount)
+    SpellDamage(Target, DmgType, dmgAmount)
   else
-    SpellDamage(Target, DDType, MinDmg)
+    SpellDamage(Target, DmgType, MinDmg)
   end
 
   -- Painbringer Component (instant heal)
   if MinHeal ~= nil then
-    SpellHeal("Heal", MinHeal, 0, Caster)
-    -- ModifyHP(Caster, MinHeal) -- heals 2 every 3 seconds for 9 seconds
+    SpellHealPct("Heal", MinHeal, false, true, Caster, 2, 1)
   end
 
 end
@@ -28,8 +27,7 @@ function tick(Caster, Target, MinHeal, DmgType, MinDmg, MaxDmg, DoTType, DoTAmt)
 
   -- Heal component
   if MinHeal ~= nil then
-    SpellHeal("Heal", MinHeal, 0, Caster)
-    -- ModifyHP(Caster, MinHeal) -- heals 2 every 3 seconds for 9 seconds
+    SpellHealPct("Heal", MinHeal, false, true, Caster, 2, 1)
   end
 
   -- DoT component

@@ -27,7 +27,7 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal, SpellLevel)
     
     SpellDamage(Target, DmgType, MinDmg, MaxDmg)
 	
-	if not IsEpic() then
+	if not IsEpic(Target) then
 			AddControlEffect(Target, 2)
 	end
 end

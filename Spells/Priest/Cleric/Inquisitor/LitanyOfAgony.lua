@@ -18,6 +18,6 @@ function cast(Caster, Target, DmgType, MinDmg, MaxDmg)
     MinDmg = CalculateRateValue(Caster, Target, GetSpellRequiredLevel(Caster), GetLevel(Caster), 1.25, MinDmg)
     MaxDmg = CalculateRateValue(Caster, Target, GetSpellRequiredLevel(Caster), GetLevel(Caster), 1.25, MaxDmg)
 
-    SpellDamage(Target, DmgType, MinVal, MaxVal)
+    SpellDamage(Target, DmgType, MinDmg, MaxDmg)
 end
 

@@ -1,13 +1,13 @@
 --[[
-	Script Name		: SpawnScripts/QeynosCapitolDistrict/LodoBightn.lua
-	Script Purpose	: Lodo Bightn
-	Script Author	: Dorbin
-	Script Date		: 2022.05.17
-	Script Notes	: Auto-Generated Conversation from PacketParser Data
+	Script Name		: SpawnScripts/NorthQeynos/LodoBightn.lua
+	Script Purpose	: Lodo Bightn (North Qeynos), step 2 of "The Reaching Blade of the Assassin" (9009)
+	Script Author	: Dorbin (2022.05.17); quest wiring for the Eternal Pigs server
+	Script Notes	: Auto-Generated Conversation from PacketParser Data. The recorded lines were wired to a
+				  placeholder quest (5558); they now answer step 2 of quest 9009.
 --]]
 
 require "SpawnScripts/Generic/DialogModule"
-local Dagger = 5558
+local Dagger = 9009
 
 function spawn(NPC)
     SetInfoStructString(NPC, "action_state", "drinking_idle")
@@ -18,14 +18,14 @@ function respawn(NPC)
 end
 
 function hailed(NPC, Spawn)
-    if GetQuestStepProgress(Spawn,Dagger) == 4 then
-    Dialog4(NPC, Spawn)
-	RandomGreeting(NPC, Spawn)
-else
-    PlayFlavor(NPC,"","","glare",0,0,Spawn)
-    Emote(NPC,"a stares at you with an evil grin, then goes back to his ale.")
- 	FaceTarget(NPC, Spawn)
-end
+    if HasQuest(Spawn, Dagger) and GetQuestStep(Spawn, Dagger) == 2 then
+        Dialog4(NPC, Spawn)
+        RandomGreeting(NPC, Spawn)
+    else
+        PlayFlavor(NPC,"","","glare",0,0,Spawn)
+        Emote(NPC,"stares at you with an evil grin, then goes back to his ale.")
+        FaceTarget(NPC, Spawn)
+    end
 end
 
 function RandomGreeting(NPC, Spawn)
@@ -83,10 +83,12 @@ end
 
 function Dialog6(NPC, Spawn)
 	FaceTarget(NPC, Spawn)
+	if HasQuest(Spawn, Dagger) and GetQuestStep(Spawn, Dagger) == 2 then
+		SetStepComplete(Spawn, Dagger, 2)
+	end
 	Dialog.New(NPC, Spawn)
 	Dialog.AddDialog("Hmm ... Said he had some sort of business down in the crypt, I'd try checking there.")
 	Dialog.AddVoiceover("voiceover/english/optional5/lodo_bightn/bf_halfling_lodobightn6_64.mp3", 450148933, 2742128407)
 	Dialog.AddOption("Thanks, I'll see if I can catch him.", "Dialog2")
 	Dialog.Start()
 end
-

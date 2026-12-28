@@ -12,7 +12,7 @@ function cast(Caster, Target, Chance)
 	
 	local roll = math.random(1, 100);
 	if roll <= Chance then
-		ClearHate(NPC, Target)
+		ClearHate(Target)
 		SendMessage(Target, "Your feign death succeeded", "yellow")
 	else
 		SendMessage(Target, "Your feign death attempt failed", "yellow")

@@ -19,7 +19,8 @@ function proc(Caster, Target, Type, DmgType, DmgMin, DmgMax, pctHealMin, pctHeal
         --     Heals caster for 15 - 25
         --         This effect cannot be critically applied.
         --     The healing of this spell cannot be modified except by direct means
-        SpellHeal("Heal", GetPCTOfHP(Caster, pctHealMin), GetPCTOfHP(Caster, pctHealMax),Caster, 2, 1)
+        -- ModifyHP heals only the proc holder; SpellHeal would also heal every target of this group spell.
+        ModifyHP(Caster, math.floor(GetMaxHP(Caster) * (pctHealMin + math.random() * (pctHealMax - pctHealMin)) / 100))
     end
 end
 
