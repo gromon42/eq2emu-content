@@ -21,7 +21,6 @@ function cast(Caster, Target, BonusAmt, DefSkillAmt, SkillAmt)
 
     -- Add
     -- may not benefit from any stoneskin, death prevent, or 100% avoidance abilities while under this effect and for 5 seconds after the effect has been removed.
-    Say(Caster, "Stoneskin and potency parts missing.")
 
     -- Add
     -- Increases potency added on target by 20%.

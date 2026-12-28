@@ -15,7 +15,8 @@ end
 
 function proc(Caster, Target, Type, DmgType, MinVal, MaxVal, Chance)
 	
-	Spell = GetSpell(2550392, GetSpellTier())    
+	-- Blessed Strike (2550392) exists at tier 1 only
+	Spell = GetSpell(2550392, 1)
 	Level = GetLevel(Caster)
     SpellLevel = 10
     Mastery = SpellLevel + 10
@@ -30,7 +31,7 @@ function proc(Caster, Target, Type, DmgType, MinVal, MaxVal, Chance)
     MaxDmg = math.floor(DmgBonus) * 2 + MaxVal
     MinDmg = math.floor(DmgBonus) * 2 + MinVal
 
-	if Type == 3 then
+	if Type == 3 and Spell ~= nil then
 		SetSpellDataIndex(Spell, 0, DmgType)
 		SetSpellDataIndex(Spell, 1, MinDmg)
 		SetSpellDataIndex(Spell, 2, MaxDmg)

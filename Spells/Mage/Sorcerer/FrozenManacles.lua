@@ -27,16 +27,21 @@ end
 
 function proc(Caster, Target, Type, Snare)
     if Type == 2 then
-    RemoveControlEffect(Target, 5)    
-    Spell = GetSpell(5501, GetSpellTier())
-    SetSpellDataIndex(Spell, 0, Snare)
-    CastCustomSpell(Spell, Target, Caster)
+        CancelSpell()
     end
- end
+end
 
-function remove(Caster, Target, Snare)
+-- remove() gets the reason before the spell data
+function remove(Caster, Target, Reason, Snare)
     RemoveControlEffect(Target, 5)
-    Spell = GetSpell(5501, GetSpellTier(1))
-    SetSpellDataIndex(Spell, 0, Snare)
-    CastCustomSpell(Spell, Target, Caster)
+    if Target == nil or not IsAlive(Target) then
+        return
+    end
+
+    -- the snare (spell 5501) exists at tier 1 only; it takes this spell's value
+    local Spell = GetSpell(5501, 1)
+    if Spell ~= nil then
+        SetSpellDataIndex(Spell, 0, Snare)
+        CastCustomSpell(Spell, Caster, Target)
+    end
 end

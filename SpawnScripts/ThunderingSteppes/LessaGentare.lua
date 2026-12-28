@@ -1,12 +1,12 @@
 --[[
     Script Name    : SpawnScripts/ThunderingSteppes/LessaGentare.lua
-    Script Author  : Dorbin
-    Script Date    : 2022.06.18 03:06:50
-    Script Purpose : 
-                   : 
+    Script Author  : Dorbin (original voiced dialog, 2022), race added for the Eternal Pigs server
+    Script Purpose : Lessa Gentare (2490236), third race (the Thundering Steppes) of the Heritage Quest
+                   : "The Journey is Half the Fun" (9018)
+    Script Notes   : The voiced dialog is the original one; "GO!" now starts the race.
 --]]
-
 require "SpawnScripts/Generic/DialogModule"
+require "SpawnScripts/Generic/HeritageJourneyRace"
 
 function spawn(NPC)
 end
@@ -16,8 +16,15 @@ function respawn(NPC)
 end
 
 function hailed(NPC, Spawn)
-	RandomGreeting(NPC, Spawn)
-    FaceTarget(NPC,Spawn)
+	FaceTarget(NPC, Spawn)
+	local result, left = JourneyRace.Hailed(NPC, Spawn)
+	if result == "won" then
+		Won(NPC, Spawn, left)
+	elseif result == "offer" then
+		Dialog1(NPC, Spawn)
+	elseif result == false then
+		RandomGreeting(NPC, Spawn)
+	end
 end
 
 function RandomGreeting(NPC, Spawn)
@@ -38,7 +45,7 @@ function Dialog1(NPC, Spawn)
 	Dialog.AddDialog("So you beat Chon's time in both Antonica and the Commonlands, eh?  Impressive!  This route's a little harder though.")
 	Dialog.AddVoiceover("voiceover/english/lessa_gentare/steppes/lessa_gentare001.mp3", 4106101565, 983883578)
 	Dialog.AddOption("Tell me about it.", "Dialog3")
-	Dialog.AddOption("Spare me the details, I want to run!")
+	Dialog.AddOption("Spare me the details, I want to run!", "Dialog2")
 	Dialog.Start()
 end
 
@@ -61,6 +68,10 @@ function Dialog3(NPC, Spawn)
 end
 
 function Dialog4(NPC, Spawn)
+	local leg = JourneyRace.LegForNpc(GetSpawnID(NPC))
+	if leg == nil or not JourneyRace.Start(NPC, Spawn, leg) then
+		return
+	end
 	FaceTarget(NPC, Spawn)
 	Dialog.New(NPC, Spawn)
 	Dialog.AddDialog("GO!")
@@ -79,3 +90,9 @@ function Dialog5(NPC, Spawn)
 	Dialog.Start()
 end
 
+function Won(NPC, Spawn, left)
+	Dialog.New(NPC, Spawn)
+	Dialog.AddDialog("Back already, and in one piece! You had " .. JourneyRace.Clock(left) .. " to spare. Stro D'proi runs the next course, at the Commonlands gate of Nektulos Forest.")
+	Dialog.AddOption("I'm on my way.")
+	Dialog.Start()
+end

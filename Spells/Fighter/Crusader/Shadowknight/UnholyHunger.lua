@@ -20,8 +20,8 @@ function proc(Caster, Target, Type, DmgType, DmgMin, DmgMax, HealMin, HealMax)
         --         This effect cannot be critically applied.
         --     The healing of this spell cannot be modified except by direct means
         -- Old code SpellHeal("Heal", HealMin, HealMax, Caster, 2, 1)
-        SpellHeal("Heal", HealMin / 100 * GetMaxHP(Caster), HealMax / 100 * GetMaxHP(Caster), Caster, 2, 1)
-SendMessage(Caster, "Minimum : " .. round(MinVal *level) .. " Maximum: " .. round(MaxVal*level),"yellow")
+        -- ModifyHP heals only the proc holder; SpellHeal would also heal every target of this group spell.
+        ModifyHP(Caster, math.floor(GetMaxHP(Caster) * (HealMin + math.random() * (HealMax - HealMin)) / 100))
     end
 end
 

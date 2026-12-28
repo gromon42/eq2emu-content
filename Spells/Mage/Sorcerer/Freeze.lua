@@ -13,7 +13,7 @@
 
 function cast(Caster, Target, DmgType, MinVal, MaxVal, SpellLevel)
     -- Resistability not implemented.
-	if not IsEpic() then
+	if not IsEpic(Target) then
 	    AddControlEffect(Target, 4)
 	end
 		

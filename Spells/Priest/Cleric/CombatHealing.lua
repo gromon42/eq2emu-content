@@ -25,6 +25,5 @@ function cast(Caster, Target, MinVal, MaxVal)
     MaxHeal = math.floor(HealBonus) * 2 + MaxVal
     
     SpellHeal("Heal", MinHeal, MaxHeal)
-        Say(Caster, "Offensive buff not implemented.")
 
 end

@@ -7,7 +7,6 @@
 --]]
 
 
-function cast(Caster, Target)
-    Say(Caster, "Threat Position Not Implemented.")
+function cast(Caster, Target, Hate)
 AddHate(Caster, Target, Hate, 1)
 end

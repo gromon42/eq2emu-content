@@ -9,6 +9,11 @@
 	Quest Giver		:	dusty blue stone
 	Preceded by		:	Vida Needs a New Broom
 	Followed by		:	Restoring Ghoulbane
+
+	2026.12.12 Eternal Pigs: step 6 now points at Aristide Calais (2310076) instead of Olden Highguard,
+	and the step 8 id list no longer reads "150035.150245" as one number.
+	2026.12.13 Eternal Pigs: step 2 counted spawn 2490674 (the wind swept stones node), but harvest steps match the
+	harvested item (Player::CheckQuestsHarvestUpdate), so it never moved: it now lists the items those stones give.
 --]]
 
 
@@ -37,7 +42,7 @@ function Step1Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 1, "I spoke to Gruffin about the stone.")
 	UpdateQuestTaskGroupDescription(Quest, 1, "I showed the stone to Gruffin Goldtooth in the Qeynos Province District.")
     UpdateQuestZone(Quest,"The Thundering Steppes")
-	AddQuestStepHarvest(Quest, 2, "I need to collect rock samples in the Thundering Steppes.", 40, 80, "I need to collect mineral samples in the Thundering Steppes while Gruffin investigates my blue stone.", 1085, 2490674)
+	AddQuestStepHarvest(Quest, 2, "I need to collect rock samples in the Thundering Steppes.", 40, 80, "I need to collect mineral samples in the Thundering Steppes while Gruffin investigates my blue stone.", 1085, 11670, 7838, 11684, 10308, 13153)
 	AddQuestStepCompleteAction(Quest, 2, "Step2Complete")
 end
 
@@ -69,7 +74,7 @@ function Step5Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 5, "I delivered the steel bars to Olden.")
 	UpdateQuestTaskGroupDescription(Quest, 5, "I delivered the bag of enchanted steel bars to Olden in Thundermist Village.")
     UpdateQuestZone(Quest,"South Qeynos")
-	AddQuestStepChat(Quest, 6, "I should return to Aristide.", 1, "I should return to Aristide in South Qeynos and see what he found about the blue stone.", 146, 2490161)
+	AddQuestStepChat(Quest, 6, "I should return to Aristide.", 1, "I should return to Aristide in South Qeynos and see what he found about the blue stone.", 146, 2310076)
 	AddQuestStepCompleteAction(Quest, 6, "Step6Complete")
 end
 
@@ -85,7 +90,7 @@ function Step7Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 7, "I spoke to Toranim about the stone.")
 	UpdateQuestTaskGroupDescription(Quest, 7, "I spoke to Toranim at the Temple of Life about my blue stone.")
     UpdateQuestZone(Quest,"Stormhold")
-	AddQuestStepKill(Quest, 8, "I need to slay powerful undead in Stormhold.", 30, 100, "I should follow Toranim's advice and slay a number of the more powerful ghouls in Stormhold.", 91, 150012, 150080,150066,150086,150013, 150085,150020,150021,150246,150246,150254,150077,150244,150017,150016,150022,150114,150035,150039,150057,150272,150035.150245)
+	AddQuestStepKill(Quest, 8, "I need to slay powerful undead in Stormhold.", 30, 100, "I should follow Toranim's advice and slay a number of the more powerful ghouls in Stormhold.", 91, 150012, 150080,150066,150086,150013, 150085,150020,150021,150246,150246,150254,150077,150244,150017,150016,150022,150114,150035,150039,150057,150272,150245)
 	AddQuestStepCompleteAction(Quest, 8, "Step8Complete")
 end
 

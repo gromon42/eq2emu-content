@@ -1,21 +1,21 @@
 --[[
 	Script Name		:	ZoneScripts/Feerrott.lua
-	Script Purpose	:	
+	Script Purpose	:
 	Script Author	:	Neatz09
 	Script Date		:	2/24/2019
-	Script Notes	:	
+	Script Notes	:	2026.12.13 Eternal Pigs: Clurg the Bartender rises for "The Stein of Moggok: It Can Be
+					:	Rebuilt..." step 6 in both copies of the quest (5975 is the one Rumdum offers; only 5511
+					:	was checked, so Clurg never came), and not again while one is still standing.
+					:	The seven stable master proximities passed the undefined global `zone` (and a missing
+					:	"Leave" callback), so the server ignored them: EQ2Emu_lua_SetLocationProximityFunction
+					:	needs a zone. They are left out, which changes nothing in game; StableMasters is kept.
 --]]
 
 local TheSteinOfMoggok = 5511
+local TheSteinOfMoggokEastFreeport = 5975
+local CLURG = 1210294
 
 function init_zone_script(Zone)
-    SetLocationProximityFunction(zone, -119, -16.93, 549.2, 10, "StableMasters", "Leave")  -- Alliz Evol
-    SetLocationProximityFunction(zone, 11.47, 3.68, -27.91, 10, "StableMasters", "Leave")   -- Drowning Causeway
-    SetLocationProximityFunction(zone, -198.16, -7.66, 818.5, 10, "StableMasters", "Leave")    -- Greenblood River
-    SetLocationProximityFunction(zone, -561.2, -15.27, 792.09, 10, "StableMasters", "Leave") -- Tae Ew
-    SetLocationProximityFunction(zone, -1883.67, -21.52, 839.08, 10, "StableMasters", "Leave")  -- Dread basin
-    SetLocationProximityFunction(zone, -1022.97, -4.75, 434.48, 10, "StableMasters", "Leave") -- Tower of Vul
-    SetLocationProximityFunction(zone, -1189.48, -5.49, 765.77, 10, "StableMasters", "Leave") -- Alliz Tae
     SetLocationProximityFunction(Zone, 30, -9, 698, 10, "ClurgTheBartender", "LeaveLocation")
 end
 
@@ -29,14 +29,37 @@ function StableMasters(Zone, Spawn)
 	end
 end
 
-function ClurgTheBartender(Zone, Player)
-if HasQuest(Player, TheSteinOfMoggok) and  GetQuestStep(Player, TheSteinOfMoggok) == 6 then
-   local ClurgBartender = SpawnMob(Zone, 1210294, false,  30,  -9, 698, 349.984)
-   if ClurgBartender ~= nil then
-    Attack(ClurgBartender, Player)
+function OnClurgStep(Player)
+	for _, quest in ipairs({ TheSteinOfMoggok, TheSteinOfMoggokEastFreeport }) do
+		if HasQuest(Player, quest) and GetQuestStep(Player, quest) == 6 then
+			return true
+		end
+	end
+	return false
 end
- end  
-   end
+
+function ClurgIsUp(Player)
+	local clurgs = GetSpawnListBySpawnID(Player, CLURG)
+	if clurgs == nil then
+		return false
+	end
+	for _, clurg in pairs(clurgs) do
+		if IsAlive(clurg) then
+			return true
+		end
+	end
+	return false
+end
+
+function ClurgTheBartender(Zone, Player)
+	if not OnClurgStep(Player) or ClurgIsUp(Player) then
+		return
+	end
+	local ClurgBartender = SpawnMob(Zone, CLURG, false, 30, -9, 698, 349.984)
+	if ClurgBartender ~= nil then
+		Attack(ClurgBartender, Player)
+	end
+end
 
 function player_entry(Zone, player)
 end

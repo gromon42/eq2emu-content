@@ -10,10 +10,7 @@ local BronaThralls = 5630
 local BronaGuardCheck = 5631
 
 function spawn(NPC)
-    if HasLanguage(Spawn,14) then
-        ProvidesQuest(NPC, BronaThralls)
-        ProvidesQuest(NPC, BronaGuardCheck)
-    end
+    -- no player here: the language check is in hailed()
 end
 
 function respawn(NPC)

@@ -18,9 +18,9 @@ function cast(Caster, Target, HateMin, HateMax, DmgType, MinVal, MaxVal, DotType
     else
         AddHate(Caster, Target, HateMin, 1)
     end
-SpellDamage(Target, HateMin, HateMax, DmgType, MinVal, MaxVal)
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
 end
-function tick(Caster, Target, HateMin, HateMax, DoTType, DotMin, DotMax)
+function tick(Caster, Target, HateMin, HateMax, DmgType, MinVal, MaxVal, DoTType, DotMin, DotMax, ToTMin, ToTMax)
         if ToTMax ~= nil and ToTMin < ToTMax then
         AddHate(Caster, Target, math.random(ToTMin, ToTMax), 1)
     else

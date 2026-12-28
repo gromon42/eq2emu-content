@@ -20,7 +20,7 @@ end
 
 function proc(Caster, Target, Type, DmgType, Dmg)
 	ProcDamage(Caster, Target, "Strike of Faith", DmgType, Dmg)
-	RemoveProc(Target)
+	RemoveProc(Caster)
 end
 
 function remove(Caster, Target)
