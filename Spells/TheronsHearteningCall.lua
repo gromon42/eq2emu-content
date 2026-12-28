@@ -6,7 +6,7 @@
                    : 
 --]]
 
-function cast(Caster, Target, SkillAmt, StaBonus)
+function cast(Caster, Target, Unused, SkillAmt, StaBonus)
     AddSkillBonus(Target, GetSkillIDByName("Slashing"), SkillAmt)
     AddSkillBonus(Target, GetSkillIDByName("Crushing"), SkillAmt)
     AddSkillBonus(Target, GetSkillIDByName("Piercing"), SkillAmt)

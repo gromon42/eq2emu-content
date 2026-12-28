@@ -22,7 +22,7 @@ function cast(Caster, Target, Hate)
     
     AddHate(Caster, Target, Detaunt, 1)
     
-    if IsEpic == false then
+    if not IsEpic(Target) then
         AddControlEffect(Target, 6)
         AddProc(Target, 15, 30.0)
     end

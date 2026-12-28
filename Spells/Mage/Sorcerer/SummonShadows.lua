@@ -17,7 +17,7 @@ end
 
 function cast(Caster, Target)
     Stealth(2)
-    Say(Caster, "Movement reduction not yet implemented.")
+    -- Movement reduction not yet implemented.
 
 end
 

@@ -7,7 +7,7 @@
 --]]
 
 function cast(Caster, Target, Snare, Slow)
-    SetSpellSnareValue(Target, Snare) 
+    SetSpellSnareValue(Snare, Target) 
     AddControlEffect(Target, 11)  --Apply snare
     AddSpellBonus(Target, 617, Slow) --Apply haste debuff
     AddProc(Target, 2, 5.0)  --Add proc for dispel

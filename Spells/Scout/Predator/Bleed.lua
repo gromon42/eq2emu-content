@@ -11,7 +11,7 @@
 -- If facing target
 
 function cast(Caster, Target, DmgType, MinVal, MaxVal, TickType, TickMin, TickMax)
-    Say(Caster, "Facing Target not implemented")
+    -- Facing Target not implemented
 	Level = GetLevel(Caster)
     SpellLevel = 12
     Mastery = SpellLevel + 10

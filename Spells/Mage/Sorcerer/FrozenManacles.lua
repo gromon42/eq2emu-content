@@ -16,7 +16,7 @@ function precast(Caster, Target)
 end
 
 function cast(Caster, Target, Snare)
-        Say(Caster, "Damage component not implemented.  Values not yet available.")
+        -- Damage component not implemented.  Values not yet available.
 
     -- Roots target
     AddControlEffect(Target, 5)

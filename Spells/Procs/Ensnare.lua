@@ -8,8 +8,7 @@
 
 
 function cast(Caster, Target, Snare)
-    local Slow = 100.0 - Snare
-    SetSpellSnareValue(Target, Slow)  
+    SetSpellSnareValue(Snare, Target)
     AddControlEffect(Target, 11)
     
 end

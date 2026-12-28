@@ -8,7 +8,7 @@
 
 
 function cast(Caster, Target, HasteMod, SelfSnare, Mit, TargetSnare, SpellLevel)
-        Say(Caster, "Self snare not yet implemented.")
+        -- Self snare not yet implemented.
 
 
 -- Decreases Haste of caster by 11.3

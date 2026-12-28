@@ -23,7 +23,7 @@ function cast(Caster, Target, Chance, Agi)
 end
 
 function proc(Caster, Target, Type)
-        Say(Caster, "Avoidance buff not implemented.")
+        -- Avoidance buff not implemented.
 
 end
 

@@ -26,7 +26,7 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal, Arcane)
     
     SpellDamage(Target, DmgType, MinDmg, MaxDmg)
     --AddSpellBonus(Target, 203, Arcane)
-    Say(Caster, "Resist debuff not implemented.")
+    -- Resist debuff not implemented.
     
     if not IsEpic(Target) then 
 		CastSpell(Target, 5001, GetSpellTier())

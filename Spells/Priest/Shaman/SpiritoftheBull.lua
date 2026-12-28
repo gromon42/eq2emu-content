@@ -19,7 +19,7 @@ function cast(Caster, Target, Buff)
         else LvlBonus = Mastery - SpellLevel
     end
     
-    BonusAmt = (StatBonus + LvlBonus) * 0.2
+    BonusAmt = Buff
     
     AddSpellBonus(Target, 0, BonusAmt)
 	AddSpellBonus(Target, 1, BonusAmt)

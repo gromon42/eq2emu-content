@@ -10,7 +10,7 @@ function cast(Caster, Target, Skill, Avoidance)
     AddSkillBonus(Target, GetSkillIDByName("Slashing"), Skill)
     AddSkillBonus(Target, GetSkillIDByName("Crushing"), Skill)
     AddSkillBonus(Target, GetSkillIDByName("Piercing"), Skill)
-    Say(Caster, "Spell avoidance not yet implemented.")
+    -- Spell avoidance not yet implemented.
 end
 
 function remove(Caster, Target)

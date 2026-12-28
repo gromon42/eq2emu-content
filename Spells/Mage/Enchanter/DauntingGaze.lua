@@ -36,7 +36,7 @@ function cast(Caster, Target, MaxVal, MinVal)
 	TotalDrain = math.random(DrainLow, DrainHigh)
 	
 	
-	Say(Caster, "Resistability not implemented")
+	-- Resistability not implemented
 	AddControlEffect(Target, 4)
 	ModifyPower(Target, TotalDrain)
 end
