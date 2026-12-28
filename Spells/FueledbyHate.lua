@@ -11,7 +11,6 @@ function cast(Caster, Target)
     level = GetLevel(Caster)
     AddSpellBonus(Caster, 601, math.ceil(CurrentRegen * 0.05))
     AddSpellBonus(Caster, 203, math.ceil(level * 1.5))
-    Say(Caster, "Placeholder resist calculation")
 end
 
 function remove(Caster, Target)

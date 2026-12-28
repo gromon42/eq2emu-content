@@ -25,11 +25,19 @@ function proc(Caster, Target, Type, Snare)
     end
 end
 
-function remove(Caster,Target, Snare)
-    RemoveControlEffect()
+-- remove() gets the reason before the spell data
+function remove(Caster, Target, Reason, Snare)
+    RemoveControlEffect(Target, 5)
     RemoveProc()
-    Spell = GetSpell(2550412, GetSpellTier())
-	SetSpellDataIndex(Spell, 0, Snare)
-	CastCustomSpell(Spell, Caster, Target)
+    if Caster == nil or Target == nil or not IsAlive(Target) or Snare == nil then
+        return
+    end
+
+    -- Blind (2550412) exists at tier 1 only; it takes this spell's snare value
+    local Spell = GetSpell(2550412, 1)
+    if Spell ~= nil then
+        SetSpellDataIndex(Spell, 0, Snare)
+        CastCustomSpell(Spell, Caster, Target)
+    end
 end
 

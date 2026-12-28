@@ -14,7 +14,7 @@ local Cog Burn = 2580001
 require "SpawnScripts/Generic/DialogModule"
 
 function Init(Quest)
-	AddQuestStepKill(Quest, 1, "Slay skeletal orcs.", 30, 100, "Cog Burn wants me to slay about thirty of the undead orcs down here in the Wailing Caves.  I guess he wants their bones for some kind of experiment.", 611, 2580043)
+	AddQuestStepKill(Quest, 1, "Slay skeletal orcs.", 30, 100, "Cog Burn wants me to slay about thirty of the undead orcs down here in the Wailing Caves.  I guess he wants their bones for some kind of experiment.", 611, 2580000, 2580002, 2580008, 2580015, 2580033, 2580034, 2580038, 2580039, 2580043, 2580044)
 	AddQuestStepCompleteAction(Quest, 1, "Step1Complete")
 end
 
@@ -33,7 +33,7 @@ function Step1Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 1, "I have slain many undead orcs.")
 	UpdateQuestTaskGroupDescription(Quest, 1, "I've slain the undead orcs and have their remains.  All that's left to do is return the remains to Cog Burn.")
 
-	AddQuestStepChat(Quest, 2, "Give Cog Burn the orc parts.", 1, "What a daunting task!  I've slain many of the undead orcs, now I must return to Cog Burn and give him the bones.", 11, 2580043)
+	AddQuestStepChat(Quest, 2, "Give Cog Burn the orc parts.", 1, "What a daunting task!  I've slain many of the undead orcs, now I must return to Cog Burn and give him the bones.", 11, 2580001)
 	AddQuestStepCompleteAction(Quest, 2, "QuestComplete")
 end
 

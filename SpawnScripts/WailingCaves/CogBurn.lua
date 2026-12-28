@@ -79,7 +79,8 @@ end
 
 function OfferQuest2(NPC, Spawn)
 	OfferQuest(NPC, Spawn, COMBUSTIBLE_GNOME)
-	
+end
+
 	function Handin(NPC, Spawn)
 	conversation = CreateConversation()
 		PlayFlavor(NPC, "voiceover/english/cog_burn/wailingcaves/cog_burn/cog_burn005.mp3", "", "cheer", 3167264299, 329469726, Spawn)
@@ -109,4 +110,3 @@ function Handin2(NPC, Spawn)
 
 	Dialog.Start()
 	--]]
-end

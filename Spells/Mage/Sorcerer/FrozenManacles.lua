@@ -34,7 +34,7 @@ end
 -- remove() gets the reason before the spell data
 function remove(Caster, Target, Reason, Snare)
     RemoveControlEffect(Target, 5)
-    if Target == nil or not IsAlive(Target) then
+    if Caster == nil or Target == nil or not IsAlive(Target) then
         return
     end
 
