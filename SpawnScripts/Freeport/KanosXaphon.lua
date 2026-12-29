@@ -14,12 +14,8 @@ SetPlayerProximityFunction(NPC, 15, "InRange")
 end
 
 function InRange(NPC, Spawn)
-if GetQuestStep(Spawn, KeyToFallenGate) == 5 then
-RemoveSpawnAccess(NPC, Spawn)
-else
 AddSpawnAccess(NPC, Spawn)
 end
-   end
 
 
 function hailed(NPC, Spawn)
