@@ -4,6 +4,7 @@
                      SUBCLASS_QUEST_ID, then dofile()s this file. The quest's subclass and giver come from
                      SpawnScripts/Generic/SubclassQuestData.lua.
                      Step 1: the giver's task (kill step). Step 2: return to the giver, who completes it.
+                     The reward is the 2005 weapon when the item is in our database (GIVER.rewards).
                      Completing the quest stores the choice like the trainer dialog (sub-<id>);
                      PlayerScripts/global.lua applies it at level 20, or it applies at once at level 20.
 --]]
@@ -18,6 +19,11 @@ function Init(Quest)
     AddQuestPrereqClass(Quest, SUBCLASS_PARENT[QUEST.id])
     AddQuestStepKill(Quest, 1, GIVER.step, GIVER.count, 100, GIVER.step_long, 611, (table.unpack or unpack)(GIVER.kill_ids))
     AddQuestStepCompleteAction(Quest, 1, "Step1Complete")
+
+    local reward = GIVER.rewards and GIVER.rewards[SUBCLASS_QUEST_ID]
+    if reward ~= nil then
+        AddQuestRewardItem(Quest, reward)
+    end
 end
 
 function Accepted(Quest, QuestGiver, Player)
