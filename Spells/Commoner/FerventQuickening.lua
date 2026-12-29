@@ -6,12 +6,14 @@
                    : 
 --]]
 
+-- Heroic opportunity (priest + scout), ultra-rare: heals power and increases Defense of the finisher.
+-- Data: power (% of max), Defense. AddSpellBonus with the Defense stat (106) is what combat reads.
 
 function cast(Caster, Target, PwrAmt, DefAmt)
 	SpellHeal("Power", GetPCTOfPower(Caster, PwrAmt))
-    AddSkillBonus(Target, GetSkillIDByName("Defense"), DefAmt)
+	AddSpellBonus(Target, 106, DefAmt) -- Defense
 end
 
 function remove(Caster, Target)
-	RemoveSkillBonus(Target)
+	RemoveSpellBonus(Target)
 end

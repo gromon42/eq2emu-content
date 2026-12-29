@@ -6,8 +6,18 @@
                    : 
 --]]
 
-function cast(Caster, Target, DmgType, MinVal, MaxVal)
-SpellDamage(Target, DmgType, (GetLevel(Caster) * 1.08) * MinVal, (GetLevel(Caster) * 1.08) * MaxVal)
-    Say(Caster, "Unsure if there is a stun or not.")
+-- Heroic opportunity Cry of Conviction (fighter + priest + mage), rare: heat damage and stuns the encounter
+-- (Prima guide, Kingdom of Sky, 2006). Stun: spell 2559006 tier 2 (4 seconds), not on epic targets.
+-- Data: damage type, min, max per level of the finisher.
 
+local STUN = 2559006
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
+	local Level = GetLevel(Caster) * 1.08
+	SpellDamage(Target, DmgType, Level * MinVal, Level * MaxVal)
+	for _, Spawn in ipairs(GetSpellTargets() or {}) do
+		if IsAlive(Spawn) then
+			CastSpell(Spawn, STUN, 2, Caster)
+		end
+	end
 end
