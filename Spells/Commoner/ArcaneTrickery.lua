@@ -6,19 +6,15 @@
                    : 
 --]]
 
-function cast(Caster, Target, DmgType, MinVal, MaxVal, MitMin, MitMax)
-	local Val1 = (GetLevel(Caster) * 1.08) * MitMin
-	local Val2 =  (GetLevel(Caster) * 1.08) * MitMax    
-	local MitAmt = randomFloat(Val1, Val2)
-	SpellDamage(Target, DmgType, (GetLevel(Caster) * 1.08) * MinVal, (GetLevel(Caster) * 1.08) * MaxVal)
-    AddSpellBonus(Caster, 200, MitAmt)
-    AddSpellBonus(Caster, 203, MitAmt)
-end
+-- Heroic opportunity (mage + scout), common: single-target magic damage; increases the magic and piercing
+-- mitigation of the group (Prima guide, Kingdom of Sky, 2006). The mitigation is its own 6-minute group buff (spell 2559005,
+-- ArcaneTrickeryBuff.lua): a bonus added here would land on the enemy.
+-- Data: damage type, min, max per level of the finisher.
 
-function randomFloat(Val1, Val2)
-	return Val1 + math.random()  * (Val2 - Val1);
-end
+local BUFF = 2559005
 
-function remove(Caster, Target)
-        RemoveSpellBonus(Caster)
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
+	local Level = GetLevel(Caster) * 1.08
+	SpellDamage(Target, DmgType, Level * MinVal, Level * MaxVal)
+	CastSpell(Caster, BUFF, 1, Caster)
 end

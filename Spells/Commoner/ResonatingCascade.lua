@@ -6,15 +6,13 @@
                    : 
 --]]
 
--- increases power of group members by x instantly and every 12 seconds
+-- Heroic opportunity (mage + scout), ultra-rare: power at once, then every 12 seconds, for the group.
+-- Data: power per level of the finisher.
 
 function cast(Caster, Target, PowerMin)
-local PowerAmt = (GetLevel(Caster) * 1.08) * PowerMin
-
-SpellHeal("Power", PowerAmt)
+	SpellHeal("Power", GetLevel(Caster) * 1.08 * PowerMin)
 end
 
-
-function tick(Caster, Target)
-SpellHeal("Power", PowerAmt)
+function tick(Caster, Target, PowerMin)
+	SpellHeal("Power", GetLevel(Caster) * 1.08 * PowerMin)
 end

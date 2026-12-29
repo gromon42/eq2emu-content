@@ -6,18 +6,15 @@
                    : 
 --]]
 
-function cast(Caster, Target, DmgType, MinVal, MaxVal, MinFocus, MaxFocus)
-local Val1 = (GetLevel(Caster) * 1.08) * MinFocus
-local Val2 =  (GetLevel(Caster) * 1.08) * MaxFocus    
-local FocusAmt = randomFloat(Val1, Val2)
-	AddSkillBonus(Caster, GetSkillIDByName("Focus"), FocusAmt)
-	SpellDamage(Target, DmgType, (GetLevel(Caster) * 1.08) * MinVal, (GetLevel(Caster) * 1.08) * MaxVal)
-end
+-- Heroic opportunity (priest), uncommon: single-target divine damage; increases the Focus skill of the
+-- finisher (Prima guide, Kingdom of Sky, 2006). The Focus part is its own 6-minute buff (spell 2559004, InspiringPietyBuff.lua):
+-- a bonus added here would land on the enemy (AddSpellBonus applies to the spell's targets).
+-- Data: damage type, min, max per level of the finisher.
 
-function randomFloat(Val1, Val2)
-	return Val1 + math.random()  * (Val2 - Val1);
-end
+local BUFF = 2559004
 
-function remove(Caster, Target)
-	RemoveSkillBonus(Caster)
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
+	local Level = GetLevel(Caster) * 1.08
+	SpellDamage(Target, DmgType, Level * MinVal, Level * MaxVal)
+	CastSpell(Caster, BUFF, 1, Caster)
 end
