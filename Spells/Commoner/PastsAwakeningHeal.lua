@@ -5,6 +5,6 @@
 --]]
 
 function cast(Caster, Target)
-	SpellHealPct("Heal", 100, false, false)
-	SpellHealPct("Power", 100, false, false)
+	SpellHealPct("Heal", 100, false, false, Target)
+	SpellHealPct("Power", 100, false, false, Target)
 end
