@@ -5,11 +5,16 @@
                      PlayerScripts/global.lua applies it when the player reaches level 20
                      (PromoteToSubclass in SpawnScripts/Generic/ClassChangeModule.lua).
                      Either subclass of a class can be chosen in either city.
+                     The menu also points to the named givers of the 2006 subclass quests
+                     (SpawnScripts/Generic/SubclassQuestData.lua), the other way to choose.
 --]]
 require "SpawnScripts/Generic/DialogModule"
 require "SpawnScripts/Generic/ClassChangeModule"
+require "SpawnScripts/Generic/SubclassQuestData"
 
 local SUBCLASS_CHOICE_LEVEL = 19
+
+local FREEPORT_ZONES = {[128] = true, [144] = true, [168] = true, [559] = true}
 
 local SUBCLASS_PAIRS = {
     [2] = {3, 4},
@@ -120,7 +125,44 @@ function SubclassChoiceMenu(NPC, Spawn)
         end
     end
 
+    if #SubclassGiversForClass(class_id, "") > 0 then
+        Dialog.AddOption("Is there another way to prove myself?", "SubclassOldWay")
+    end
+
     Dialog.AddOption("I need more time to think.")
+    Dialog.Start()
+end
+
+local function JoinNames(names)
+    if #names == 1 then
+        return names[1]
+    end
+
+    return table.concat(names, ", ", 1, #names - 1) .. " or " .. names[#names]
+end
+
+function SubclassOldWay(NPC, Spawn)
+    local city = FREEPORT_ZONES[GetZoneID(NPC)] and "Freeport" or "Qeynos"
+    local givers = SubclassGiversForClass(GetClass(Spawn), city)
+    if #givers == 0 then
+        return
+    end
+
+    local parts = {}
+    for _, entry in ipairs(givers) do
+        local names = {}
+        for _, sub in ipairs(entry.subs) do
+            table.insert(names, SUBCLASS_NAMES[sub] .. "s")
+        end
+
+        table.insert(parts, entry.giver.name .. ", " .. entry.giver.where .. ", tests those who would become " .. JoinNames(names) .. ".")
+    end
+
+    FaceTarget(NPC, Spawn)
+    Dialog.New(NPC, Spawn)
+    Dialog.AddDialog("There is the old way: prove yourself with a task. " .. table.concat(parts, " ") .. " Pass the test and the path is yours, just as if you had chosen it here.")
+    Dialog.AddOption("Let me think again.", "SubclassChoiceMenu")
+    Dialog.AddOption("Thank you.")
     Dialog.Start()
 end
 
