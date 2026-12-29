@@ -6,17 +6,31 @@
                    : 
 --]]
 
-local KeyToFallenGate = 5252
+-- "Key to Fallen Gate" exists twice: 5252 (City of Freeport) and 5966 (North Freeport). Both send the player here.
+local KeyToFallenGateCity = 5252
+local KeyToFallenGateNorth = 5966
 local DelvingIntoFallenGate = 5326
 local JournalTranslationForTundisNoxyle = 5327
 local PrayerJournalRetrieval = 5328
+
+-- The copy of the key quest the player holds (5252 when neither).
+local function KeyQuest(Spawn)
+    if HasQuest(Spawn, KeyToFallenGateNorth) then
+        return KeyToFallenGateNorth
+    end
+    return KeyToFallenGateCity
+end
+
+local function HasCompletedKeyQuest(Spawn)
+    return HasCompletedQuest(Spawn, KeyToFallenGateCity) or HasCompletedQuest(Spawn, KeyToFallenGateNorth)
+end
 
 function spawn(NPC)
  SetPlayerProximityFunction(NPC, 10, "InRange")   
 end
 
 function InRange(NPC, Spawn)
-  if HasCompletedQuest(Spawn, KeyToFallenGate) then
+  if HasCompletedKeyQuest(Spawn) then
   ProvidesQuest(NPC, DelvingIntoFallenGate)
     SetInfoFlag(NPC)
 SetVisualFlag(NPC)
@@ -30,11 +44,11 @@ end
 function hailed(NPC, Spawn)
 	FaceTarget(NPC, Spawn)
 	local conversation = CreateConversation()
-	if GetQuestStep(Spawn, KeyToFallenGate) == 1 then
+	if GetQuestStep(Spawn, KeyQuest(Spawn)) == 1 then
 	AddConversationOption(conversation, "I can assist you with your work here.  I come to join the Thexian loyalists in uncovering Neriak.", "Option1")
-	elseif GetQuestStep(Spawn, KeyToFallenGate) == 3 then
+	elseif GetQuestStep(Spawn, KeyQuest(Spawn)) == 3 then
 	AddConversationOption(conversation, "I've returned with the stones to prove my worth.", "Option3")
-	elseif HasCompletedQuest(Spawn, KeyToFallenGate) and not HasQuest(Spawn, DelvingIntoFallenGate) and not HasCompletedQuest(Spawn, DelvingIntoFallenGate) then
+	elseif HasCompletedKeyQuest(Spawn) and not HasQuest(Spawn, DelvingIntoFallenGate) and not HasCompletedQuest(Spawn, DelvingIntoFallenGate) then
 	AddConversationOption(conversation, "Important discovery?  Perhaps you have something you need assistance with?", "Option4")
 	elseif GetQuestStep(Spawn, DelvingIntoFallenGate) == 2 then
 	AddConversationOption(conversation, "I hardly think that returning to you with the information you seek qualifies as an interruption.", "Option7")
@@ -57,7 +71,7 @@ function Option1(NPC, Spawn)
 end
 
 function Option2(NPC, Spawn)
-    SetStepComplete(Spawn, KeyToFallenGate, 1)
+    SetStepComplete(Spawn, KeyQuest(Spawn), 1)
 	FaceTarget(NPC, Spawn)
 	local conversation = CreateConversation()
 	AddConversationOption(conversation, "You shall not wait long.")
@@ -67,7 +81,7 @@ end
 
 
 function Option3(NPC, Spawn)
-    SetStepComplete(Spawn, KeyToFallenGate, 3)
+    SetStepComplete(Spawn, KeyQuest(Spawn), 3)
 	FaceTarget(NPC, Spawn)
 	local conversation = CreateConversation()
 	AddConversationOption(conversation, "I will attend... with honor...")
