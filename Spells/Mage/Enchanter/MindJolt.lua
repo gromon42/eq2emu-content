@@ -6,7 +6,7 @@
                    : 
 --]]
 
-function cast(Caster, Target)
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
 	Level = GetLevel(Caster)
     SpellLevel = 17
     Mastery = SpellLevel + 10
