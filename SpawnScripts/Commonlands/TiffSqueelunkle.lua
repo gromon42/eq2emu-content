@@ -7,6 +7,7 @@
 --]]
 
 local SmugglersSecrets = 452
+local CourierCostume = 130009 -- NO-ZONE: lost on every zone change
 local CratesOnTheNerves = 453 
 
 
@@ -26,6 +27,9 @@ function hailed(NPC, Spawn)
     StartConversation(conversation, NPC, Spawn, "You are a perfect fit!  No doubt of that cog being wrong sized, nuh uh.")
     elseif HasQuest(Spawn, SmugglersSecrets) and GetQuestStep(Spawn,  SmugglersSecrets) == 1  then
     dlg5(NPC, Spawn)
+    elseif HasQuest(Spawn, SmugglersSecrets) and GetQuestStep(Spawn, SmugglersSecrets) == 2 and not HasItem(Spawn, CourierCostume, 1) then
+    SummonItem(Spawn, CourierCostume, 1)
+    PlayFlavor(NPC, "", "Lost the costume already?  'Ere, take another, 'n keep it on this time!", "", 0, 0, Spawn)
     elseif HasQuest(Spawn, SmugglersSecrets) and GetQuestStep(Spawn, SmugglersSecrets) == 2 or GetQuestStep(Spawn, SmugglersSecrets) == 4 or GetQuestStep(Spawn, CratesOnTheNerves) == 3 or GetQuestStep(Spawn, CratesOnTheNerves) == 12 then
     PlayFlavor(NPC, "", "Quick!  Do as I asked before they catch on to us!", "", 1689589577, 4560189, Spawn)
     elseif GetQuestStep(Spawn, SmugglersSecrets) == 3 then

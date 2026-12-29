@@ -33,21 +33,30 @@ function Deleted(Quest, QuestGiver, Player)
 	-- Remove any quest specific items here when the quest is deleted
 end
 
-function Step1Complete(Quest, QuestGiver, Player)
+-- Reload() rebuilds the journal on every login and zone change: it must not hand out the items again.
+-- The costume is NO-ZONE, so it vanishes when the player zones; Tiff gives a new one while step 2 is open.
+local function Step1Journal(Quest)
 	UpdateQuestStepDescription(Quest, 1, "I have been given the courier costume from Tiff.")
 	UpdateQuestTaskGroupDescription(Quest, 1, "I have spoken to Tiff.")
-        GiveQuestItem(Quest, Player, "I have spoken to Tiff.", 130009)
 	AddQuestStep(Quest, 2, "With the courier costume on, I should investigate the Blackshield Smugglers' outpost", 1, 100, "I am to go investigate who and what is funding the growth of the Blackshield Smugglers.", 11)
 	AddQuestStepCompleteAction(Quest, 2, "Step2Complete")
 end
 
-function Step2Complete(Quest, QuestGiver, Player)
+local function Step2Journal(Quest)
 	UpdateQuestStepDescription(Quest, 2, "The smugglers mistook me for the actual courier!")
 	UpdateQuestTaskGroupDescription(Quest, 2, "The smugglers mistook me for the actual courier, and gave me a scroll to deliver.")
-        GiveQuestItem(Quest, Player, "The smugglers mistook me for the actual courier, and gave me a scroll to deliver.", 9263)
-
 	AddQuestStepChat(Quest, 3, "I expect Tiff will be rather pleased with this scroll", 1, "I should return to Tiff with this scroll, right away!", 11, 330213)
 	AddQuestStepCompleteAction(Quest, 3, "Step3Complete")
+end
+
+function Step1Complete(Quest, QuestGiver, Player)
+	Step1Journal(Quest)
+	GiveQuestItem(Quest, Player, "I have spoken to Tiff.", 130009)
+end
+
+function Step2Complete(Quest, QuestGiver, Player)
+	Step2Journal(Quest)
+	GiveQuestItem(Quest, Player, "The smugglers mistook me for the actual courier, and gave me a scroll to deliver.", 9263)
 end
 
 function Step3Complete(Quest, QuestGiver, Player)
@@ -77,9 +86,9 @@ end
 
 function Reload(Quest, QuestGiver, Player, Step)
 	if Step == 1 then
-		Step1Complete(Quest, QuestGiver, Player)
+		Step1Journal(Quest)
 	elseif Step == 2 then
-		Step2Complete(Quest, QuestGiver, Player)
+		Step2Journal(Quest)
 	elseif Step == 3 then
 		Step3Complete(Quest, QuestGiver, Player)
 	elseif Step == 4 then
