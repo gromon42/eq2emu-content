@@ -36,13 +36,11 @@ local archetypeClasses = {
 local lowerClasses = {
     [2] = true, -- warrior
     [5] = true, -- brawler
-    [6] = true, -- monk
     [8] = true, -- crusader
     [12] = true, -- cleric
     [15] = true, -- druid
     [18] = true, -- shaman
     [22] = true, -- sorcerer
-    [23] = true, -- wizard
     [25] = true, -- enchanter
     [28] = true, -- summoner
     [32] = true, -- rogue
@@ -51,6 +49,22 @@ local lowerClasses = {
     [41] = true, -- animalist
     [43] = true -- shaper
 }
+local classTrainers = {
+    [1] = "Commandant Tychus (North Freeport) or Master-at-Arms Dagorel (South Qeynos)",
+    [11] = "Priest Kelian (North Freeport) or Hierophant Aldalad (North Qeynos)",
+    [21] = "Arcanist Sonius (North Freeport) or Magister Niksel (South Qeynos)",
+    [31] = "Emissary Millia (North Freeport) or Counselor Vemerik (North Qeynos)"
+}
+
+local function trainer_hint(Player)
+    local class_id = GetClass(Player)
+    local trainers = classTrainers[math.floor((class_id - 1) / 10) * 10 + 1]
+    if trainers == nil then
+        return ""
+    end
+    return " Speak with " .. trainers .. "."
+end
+
 require "SpawnScripts/Generic/ClassChangeModule"
 function on_level_up_complete(Zone, Player, OldLevel, NewLevel, ExpEarned)
     local needsRefresh = GetInfoStructString(Player, "refresh_advspells")
@@ -79,7 +93,7 @@ function on_level_up(Zone, Player, OldLevel, NewLevel, ExpEarned)
     elseif specialZones[zoneID] then
         return validate_level_xp(Player, OldLevel, NewLevel, ExpEarned, 6, "You must leave the Isle to gain levels.")
     elseif archetypeClasses[playerClass] then
-        return validate_level_xp(Player, OldLevel, NewLevel, ExpEarned, 9, "You must choose your class to gain levels.")
+        return validate_level_xp(Player, OldLevel, NewLevel, ExpEarned, 9, "You must choose your class to gain levels." .. trainer_hint(Player))
     elseif lowerClasses[playerClass] then
         return validate_level_xp(
             Player,
@@ -87,7 +101,7 @@ function on_level_up(Zone, Player, OldLevel, NewLevel, ExpEarned)
             NewLevel,
             ExpEarned,
             19,
-            "You must choose your sub-class to gain levels."
+            "You must choose your subclass to gain levels." .. trainer_hint(Player)
         )
     end
 end

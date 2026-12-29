@@ -6,6 +6,7 @@
                    : 
 --]]
 require "SpawnScripts/Generic/DialogModule"
+require "SpawnScripts/Generic/SubclassChoice"
 local Quest1 = 5898
 local Crusader = 5900
 local Brawler = 5899
@@ -47,6 +48,7 @@ function hailed(NPC, Spawn)
     if not HasQuest(Spawn,Quest1) and not HasCompletedQuest(Spawn, Quest1) then
     Dialog.AddOption("No one is telling ME what to do, fool!","Uhoh1")
     end
+	SubclassChoiceOption(Spawn, {2, 5, 8})
 	Dialog.Start()
 end
 

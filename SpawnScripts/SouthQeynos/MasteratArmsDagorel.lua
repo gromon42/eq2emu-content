@@ -6,6 +6,7 @@
                    : 
 --]]
 require "SpawnScripts/Generic/DialogModule"
+require "SpawnScripts/Generic/SubclassChoice"
 local Quest1 = 5787
 local Quest2 = 5788
 local Crusader = 5789
@@ -53,6 +54,7 @@ function hailed(NPC, Spawn)
     end  
     
     Dialog.AddOption("Thank you!")
+	SubclassChoiceOption(Spawn, {2, 5, 8})
 	Dialog.Start()
 end
 

@@ -6,6 +6,7 @@
                    : 
 --]]
 require "SpawnScripts/Generic/DialogModule"
+require "SpawnScripts/Generic/SubclassChoice"
 local Quest1 = 5906
 local Cleric = 5907
 local Druid = 5908
@@ -47,6 +48,7 @@ function hailed(NPC, Spawn)
     if GetLevel(Spawn) >=9 and HasCompletedQuest(Spawn,Quest1) and GetClass(Spawn)==11 and not HasQuest(Spawn, Cleric) and not HasQuest(Spawn, Druid) and not HasQuest(Spawn, Shaman) then
     Dialog.AddOption("My soul is ready. What paths lie before me?","FinalClassTest")	
     end
+	SubclassChoiceOption(Spawn, {12, 15, 18})
 	Dialog.Start()
 end
 

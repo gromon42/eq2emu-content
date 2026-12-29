@@ -7,6 +7,7 @@
 --]]
 
 require "SpawnScripts/Generic/DialogModule"
+require "SpawnScripts/Generic/SubclassChoice"
 local Quest1 = 5910
 local Bard = 5911
 local Predator = 5912
@@ -51,6 +52,7 @@ function hailed(NPC, Spawn)
     Dialog.AddOption("Never a dull moment with you, Counselor. Good to see you again.","RogueDone2")
     end]]--
 	Dialog.AddOption("My coins are my business! I'm out of here.")
+	SubclassChoiceOption(Spawn, {32, 35, 38})
 	Dialog.Start()
 end
 
