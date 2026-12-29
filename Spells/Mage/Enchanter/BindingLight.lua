@@ -29,7 +29,7 @@ end
 function remove(Caster, Target, Reason, Snare)
     RemoveControlEffect(Target, 5)
     RemoveProc()
-    if Caster == nil or Target == nil or not IsAlive(Target) or Snare == nil then
+    if Caster == nil or not IsAlive(Caster) or Target == nil or not IsAlive(Target) or Snare == nil then
         return
     end
 
