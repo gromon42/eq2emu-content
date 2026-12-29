@@ -25,6 +25,8 @@ function hailed(NPC, Spawn)
 	AddConversationOption(conversation, "You underestimate me. I have the ability.", "Option1")
 	elseif GetQuestStep(Spawn, KeyToFallenGate) == 4 then
 	AddConversationOption(conversation, "I've the information you need from Tundis N'oxyle.", "Option4")
+	elseif GetQuestStep(Spawn, KeyToFallenGate) == 5 then
+	AddConversationOption(conversation, "I am ready to go to the meeting now.", "Option7")
 	elseif GetQuestStep(Spawn, KeyToFallenGate) == 6 then
     AddConversationOption(conversation, "The deed is done, as you can see.", "Option8")
 	end
