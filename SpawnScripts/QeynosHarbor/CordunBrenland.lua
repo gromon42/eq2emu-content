@@ -1,14 +1,17 @@
 --[[
     Script Name    : SpawnScripts/QeynosHarbor/CordunBrenland.lua
-    Script Author  : Dorbin
+    Script Author  : Dorbin, betrayal added for Eternal Pigs (feedback #85)
     Script Date    : 2022.06.13 05:06:36
     Script Purpose : 
                    : 
 --]]
 require "SpawnScripts/Generic/DialogModule"
 
+local BETRAYAL_PART1 = 5894
+
 function spawn(NPC)
 ProvidesQuest(NPC,5585)
+ProvidesQuest(NPC, BETRAYAL_PART1)
 end
 
 
@@ -60,12 +63,42 @@ end
 
 function Betray(NPC, Spawn)
 	FaceTarget(NPC, Spawn)
+
+	if not CanBetray(Spawn) then
+		Dialog.New(NPC, Spawn)
+		PlayFlavor(NPC, "", "", "ponder", 0, 0, Spawn)
+		Dialog.AddDialog("Well now, perhaps you could be of use to us.  I'm putting together a job, but it isn't quite ready yet.  Return to me later and we'll see what we can accomplish together.")
+		Dialog.AddOption("I await patiently", "")
+		Dialog.Start()
+		return
+	end
+
 	Dialog.New(NPC, Spawn)
 	PlayFlavor(NPC, "", "", "ponder", 0, 0, Spawn)
-	Dialog.AddDialog("Well now, perhaps you could be of use to us.  I'm putting together a job, but it isn't quite ready yet.  Return to me later and we'll see what we can accomplish together.")
-    Dialog.AddOption( "[Classic Betrayal Quest a Work in Progress]", "")
-    Dialog.AddOption( "I await patiently", "")
+	Dialog.AddDialog("Well now, perhaps you could be of use to us.  My partner Remy has the details of the job.  He's hiding down in the Vermin's Snye, dressed as a cryptcleaner.  Tell him \"only the darkness will save you\" so he knows I sent you.")
+	Dialog.AddOption("I'll find Remy.", "OfferBetrayal")
+	Dialog.AddOption("On second thought, I'd rather not.", "")
 	Dialog.Start()
+end
+
+function CanBetray(Spawn)
+	if GetAlignment(Spawn) ~= 1 then
+		return false
+	end
+
+	if GetLevel(Spawn) < 10 or GetLevel(Spawn) > 17 then
+		return false
+	end
+
+	if GetFactionAmount(Spawn, 11) < 15000 then
+		return false
+	end
+
+	return not HasQuest(Spawn, BETRAYAL_PART1) and not HasCompletedQuest(Spawn, BETRAYAL_PART1)
+end
+
+function OfferBetrayal(NPC, Spawn)
+	OfferQuest(NPC, Spawn, BETRAYAL_PART1)
 end
 
 function Fish1(NPC, Spawn)

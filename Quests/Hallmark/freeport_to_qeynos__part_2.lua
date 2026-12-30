@@ -49,7 +49,7 @@ end
 function Step1Complete(Quest)
 	UpdateQuestStepDescription(Quest, 1, "I fought my way to the room where the official awaited me.")
 	UpdateQuestTaskGroupDescription(Quest, 1, "I've reached the official, only to find out he was waiting for me... along with my fellow 'conspirators'.")
-	AddQuestStepZoneLoc(Quest, 2, "I need to await judgement.", 15, "I've been tricked, but I'm still intent on leaving Freeport. I must await judgement.", 11-1341.61, -69.51, 333.4,33)
+	AddQuestStepZoneLoc(Quest, 2, "I need to await judgement.", 15, "I've been tricked, but I'm still intent on leaving Freeport. I must await judgement.", 11, -1341.61, -69.51, 333.4, 33)
 	AddQuestStepCompleteAction(Quest, 2, "QuestComplete")
 end
 
@@ -64,7 +64,7 @@ end
 function Reload(Quest, QuestGiver, Player, Step)
 	if Step == 1 then
 		Step1Complete(Quest, QuestGiver, Player)
-	elseif Step == 1 then
+	elseif Step == 2 then
 		QuestComplete(Quest, QuestGiver, Player)
 	end
 end

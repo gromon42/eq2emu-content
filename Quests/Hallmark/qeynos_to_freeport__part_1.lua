@@ -5,16 +5,17 @@
     Script Purpose : 
 
         Zone       : Hallmark
-        Quest Giver: 
+        Quest Giver: Cordun Brenland (Qeynos Harbor)
         Preceded by: None
-        Followed by: 
+        Followed by: Qeynos to Freeport - Part 2
 --]]
 
 
 
 function Init(Quest)
-	AddQuestStepChat(Quest, 1, "I need to give Remy the secret code", 1, "I need to seek out Remy in the catacombs below Qeynos.  It seems he's masquerading as a cryptcleaner in the Vermin Snye, so I need to be on the lookout for him.  I need to tell him the secret code \"only the darkness will save you\".", 11, 1)
+	AddQuestStepChat(Quest, 1, "I need to give Remy the secret code", 1, "I need to seek out Remy in the catacombs below Qeynos.  It seems he's masquerading as a cryptcleaner in the Vermin Snye, so I need to be on the lookout for him.  I need to tell him the secret code \"only the darkness will save you\".", 11, 8480001, 2000006)
 	AddQuestStepCompleteAction(Quest, 1, "QuestComplete")
+	UpdateQuestZone(Quest, "Vermin's Snye")
 end
 
 function Accepted(Quest, QuestGiver, Player)
