@@ -116,6 +116,8 @@ end
 function QuestIsComplete(Quest, QuestGiver, Player)
 	UpdateQuestTaskGroupDescription(Quest, 1, "I have located all of the necessary giant body parts.")
 	UpdateQuestDescription(Quest, "I have learned the secrets of the giant.")
+	-- Lore and Legend reward (2006): Giant Master's Strike, the strike against this creature type
+	AddSpellBookEntry(Player, 2550323, 1)
 	GiveQuestReward(Quest, Player)
 end
 

@@ -98,6 +98,8 @@ end
 function QuestIsComplete(Quest, QuestGiver, Player)
 	UpdateQuestTaskGroupDescription(Quest, 1, "I have located all of the necessary orc body parts.")
 	UpdateQuestDescription(Quest, "I have learned the secrets of the orc.")
+	-- Lore and Legend reward (2006): Orc Master's Strike, the strike against this creature type
+	AddSpellBookEntry(Player, 2550063, 1)
 	GiveQuestReward(Quest, Player)
 end
 

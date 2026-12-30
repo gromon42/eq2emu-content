@@ -8,10 +8,10 @@
 
 -- Dispels 35 levels of arcane beneficial effects on target
 function cast(Caster, Target, CureAmt, MinTaunt, MaxTaunt)
-    CureByType(CureAmt, 2, "Cure")
+    -- CureByType(CureAmt, 2, "Cure"): cured the enemy's debuffs; the arcane dispel needs the server
 
 -- Interrupts target
-    Interrupt(Target)
+    Interrupt(Caster, Target)
 
 -- Increases Threat to target by 2,110 
    if MaxTaunt ~= nil and MinTaunt < MaxTaunt then

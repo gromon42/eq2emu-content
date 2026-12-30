@@ -9,10 +9,10 @@
 
 function cast(Caster, Target, CureAmt, Hate)
 -- Interrupts target
-    Interrupt(Target)
+    Interrupt(Caster, Target)
 
 -- Dispels 115 levels of arcane beneficial effects on target
-    CureByType(CureAmt, 2, "Cure")
+    -- CureByType(CureAmt, 2, "Cure"): cured the enemy's debuffs; the arcane dispel needs the server
 
 -- Increases Threat to target by 4,720
     AddHate(Caster, Target, Hate, 1)

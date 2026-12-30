@@ -21,6 +21,6 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal)
     MinDmg = MinVal + DmgBonus
     
     SpellDamage(Target, DmgType, MinDmg, MaxDmg)
-    Interrupt(Target)
+    Interrupt(Caster, Target)
  
 end

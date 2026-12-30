@@ -28,7 +28,7 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal, SkillAmt)
     AddSkillBonus(Target, GetSkillIDByName("Ranged"), SkillAmt)
     
     if LastSpellAttackHit then
-        Interrupt(Target)
+        Interrupt(Caster, Target)
     end
     
 end

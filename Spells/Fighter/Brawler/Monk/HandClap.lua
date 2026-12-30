@@ -20,7 +20,7 @@ function cast(Caster, Target, MinVal, MaxVal)
     MaxHate = MaxVal + HateBonus
     MinHate = MinVal + HateBonus
     AddHate(Caster, Target, math.random(MinHate,MaxHate),1)
-    Interrupt(Target)
+    Interrupt(Caster, Target)
     
 end
 

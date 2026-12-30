@@ -9,7 +9,7 @@
 -- Interrupts target
 -- Inflicts 90 - 111 cold damage on target instantly and every 4 seconds
 function cast(Caster, Target, DmgType, MinVal, MaxVal)
-    Interrupt(Target)
+    Interrupt(Caster, Target)
 SpellDamage(Target, DmgType, MinVal, MaxVal)
 -- Slows target by 75.0%
 SetSpeedMultiplier(Target, 0.25)

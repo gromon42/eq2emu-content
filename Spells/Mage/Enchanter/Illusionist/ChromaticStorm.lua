@@ -13,14 +13,14 @@ function cast(Caster, Target, DmgType, DmgLow, DmgHigh)
 -- Interrupts target encounter
 
     SpellDamage(Target, DmgType, DmgLow, DmgHigh)
-    Interrupt(Caster)
+    Interrupt(Caster, Target)
 end
 
-function tick(Caster, Target)
+function tick(Caster, Target, DmgType, DmgLow, DmgHigh)
     SpellDamage(Target, DmgType, DmgLow, DmgHigh)
 end
 
 function remove(Caster, Target)
-    Interrupt(Caster)
+    Interrupt(Caster, Target)
 end
 

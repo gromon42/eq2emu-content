@@ -116,6 +116,8 @@ end
 function QuestComplete(Quest, QuestGiver, Player)
 	UpdateQuestTaskGroupDescription(Quest, 1, "I have located all of the necessary gnoll body parts.")
 	UpdateQuestDescription(Quest, "I have learned the secrets of the gnoll.")
+	-- Lore and Legend reward (2006): Gnoll Master's Strike, the strike against this creature type
+	AddSpellBookEntry(Player, 2550068, 1)
 	GiveQuestReward(Quest, Player)
 end
 

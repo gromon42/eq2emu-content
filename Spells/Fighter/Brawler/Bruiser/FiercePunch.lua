@@ -23,7 +23,7 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal)
     SpellDamage(Target, DmgType, MinDmg, MaxDmg)
     
     if IsEpic(Target) then
-        Interrupt(Target)
+        Interrupt(Caster, Target)
     else
         ApplyKnockdown(Caster, Target, 25)
     end

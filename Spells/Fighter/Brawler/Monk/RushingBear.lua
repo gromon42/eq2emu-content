@@ -23,7 +23,7 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal)
     SpellDamage(Target, DmgType, MinDmg, MaxDmg)
     
     if IsEpic(Target) == true then
-        Interrupt(Target)
+        Interrupt(Caster, Target)
     else
         AddControlEffect(Target, 4)
     end

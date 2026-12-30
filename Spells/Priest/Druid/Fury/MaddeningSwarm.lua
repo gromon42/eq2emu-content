@@ -8,7 +8,7 @@
 
 -- Interrupts target encounter
 function cast(Caster, Target, SkillAmt)
-    Interrupt(Target)
+    Interrupt(Caster, Target)
 -- Decreases Disruption, Ordination, Ministration, Subjugation, Focus and Aggression of target encounter by 15.2
     AddSkillBonus(Target, GetSkillIDByName("Disruption"), SkillAmt)
     AddSkillBonus(Target, GetSkillIDByName("Ordination"), SkillAmt)
