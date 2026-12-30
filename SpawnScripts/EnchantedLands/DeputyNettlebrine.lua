@@ -30,7 +30,7 @@ function hailed(NPC, Spawn)
 		AddConversationOption(conversation, "I have a letter for you.", "dlg_5_0")
 		StartConversation(conversation, NPC, Spawn, "How can I help you?")
 	else
-		//This seems to be a bug... anyone know what the default conversation is supposed to be?
+		-- This seems to be a bug... anyone know what the default conversation is supposed to be?
 		PlayFlavor(NPC, "", "Greetings, stranger!", "", 1689589577, 4560189, Spawn)
 		AddConversationOption(conversation, "No, not yet.")
 		StartConversation(conversation, NPC, Spawn, "How's it going? Any luck getting back the artifacts?")
