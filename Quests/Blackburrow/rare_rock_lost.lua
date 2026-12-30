@@ -12,7 +12,7 @@
 
 
 function Init(Quest)
-	AddQuestStepKill(Quest, 1, "Recover red rock shards", 1, 30, "I need to find the rock samples somewhere in the mines of Blackburrow.  There is a good chance that the miners and excavators might already have them.", 1121,  170010, 170029)
+	AddQuestStepKill(Quest, 1, "Recover red rock shards", 1, 30, "I need to find the rock samples somewhere in the mines of Blackburrow.  There is a good chance that the miners and excavators might already have them.", 1121,  170010, 170029, 170089, 170090)
 	AddQuestStepCompleteAction(Quest, 1, "Step1Complete")
 end
 
@@ -34,21 +34,21 @@ end
 function Step1Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 1, "I've recovered the red rock shards")
 
-	AddQuestStepKill(Quest, 2, "Recover black rock shards", 1, 30, "I need to find the rock samples somewhere in the mines of Blackburrow.  There is a good chance that the miners and excavators might already have them.", 1124, 170010, 170029)
+	AddQuestStepKill(Quest, 2, "Recover black rock shards", 1, 30, "I need to find the rock samples somewhere in the mines of Blackburrow.  There is a good chance that the miners and excavators might already have them.", 1124, 170010, 170029, 170089, 170090)
 	AddQuestStepCompleteAction(Quest, 2, "Step2Complete")
 end
 
 function Step2Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 2, "I've recovered the black rock shards")
 
-	AddQuestStepKill(Quest, 3, "Recover green rock shards", 1, 30, "I need to find the rock samples somewhere in the mines of Blackburrow.  There is a good chance that the miners and excavators might already have them.", 1139, 170010, 170029)
+	AddQuestStepKill(Quest, 3, "Recover green rock shards", 1, 30, "I need to find the rock samples somewhere in the mines of Blackburrow.  There is a good chance that the miners and excavators might already have them.", 1139, 170010, 170029, 170089, 170090)
 	AddQuestStepCompleteAction(Quest, 3, "Step3Complete")
 end
 
 function Step3Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 3, "I've recovered the green rock shards")
 
-	AddQuestStepKill(Quest, 4, "Recover crystalline rock shards", 1, 30, "I need to find the rock samples somewhere in the mines of Blackburrow.  There is a good chance that the miners and excavators might already have them.", 1140, 170010, 170029)
+	AddQuestStepKill(Quest, 4, "Recover crystalline rock shards", 1, 30, "I need to find the rock samples somewhere in the mines of Blackburrow.  There is a good chance that the miners and excavators might already have them.", 1140, 170010, 170029, 170089, 170090)
 	AddQuestStepCompleteAction(Quest, 4, "Step4Complete")
 end
 

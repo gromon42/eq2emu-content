@@ -13,7 +13,7 @@
 
 local itemId = 2304
 function Init(Quest)
-	AddQuestStepKill(Quest, 1, "I must kill some netherot chanters.", 5, 100, "I must kill five netherot chanters.", 611, 1540015)
+	AddQuestStepKill(Quest, 1, "I must kill some netherot chanters.", 5, 100, "I must kill five netherot chanters.", 611, 1540015, 8430025)
 	AddQuestStepCompleteAction(Quest, 1, "Step1Complete")
 end
 

@@ -38,9 +38,9 @@ function hailed(NPC, Spawn)
 			PlayFlavor(NPC, "voiceover/english/trapper_borgus/steppes/trapper_borgus003.mp3", "", "", 2061866687, 623475610, Spawn)
 			AddConversationOption(conversation, "No problem.")
 			StartConversation(conversation, NPC, Spawn, "That's not enough beasts to fill me bags!  I need more Steppes beasts for my provisions!")
-		elseif GetQuestStep(Spawn, HuntingForTrapperBorgus) == 2 then
+		elseif GetQuestStep(Spawn, HuntingForTrapperBorgus) == 6 then
 			-- Finished and turning the quest in
-			SetStepComplete(Spawn, HuntingForTrapperBorgus, 2)
+			SetStepComplete(Spawn, HuntingForTrapperBorgus, 6)
 			PlayFlavor(NPC, "voiceover/english/trapper_borgus/steppes/trapper_borgus004.mp3", "", "", 2882844739, 4151927708, Spawn)
 			AddConversationOption(conversation, "Sure.", "dlg_2_1")
 			AddConversationOption(conversation, "Not right now.")

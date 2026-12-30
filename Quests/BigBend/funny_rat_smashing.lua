@@ -13,7 +13,7 @@
 
 
 function Init(Quest)
-	AddQuestStepKill(Quest, 1, "I must kill ten rats here in Freeport.", 10, 100, "If I kill ten rats, that should make Muzmog like me more.", 99,  1540004, 1250014, 1250016, 1250035, 1540031)
+	AddQuestStepKill(Quest, 1, "I must kill ten rats here in Freeport.", 10, 100, "If I kill ten rats, that should make Muzmog like me more.", 99,  1540004, 1250014, 1250016, 1250035, 1540031, 8430028, 8390003, 8390010, 8390038, 8430029)
 	AddQuestStepCompleteAction(Quest, 1, "Step1Complete")
 end
 

@@ -12,7 +12,7 @@
 
 
 function Init(Quest)
-	AddQuestStepKill(Quest, 1, "I need to kill 6 Sabertooth excavators.", 6, 100, "I will find more pages of this book in Blackburrow.", 611, 170029)
+	AddQuestStepKill(Quest, 1, "I need to kill 6 Sabertooth excavators.", 6, 100, "I will find more pages of this book in Blackburrow.", 611, 170029, 170090)
 	AddQuestStepCompleteAction(Quest, 1, "Step1Complete")
 end
 
@@ -38,7 +38,7 @@ end
 function Step2Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 2, "I have read the old book.")
 
-	AddQuestStepKill(Quest, 3, "I need to kill 10 Sabertooth excavators.", 10, 100, "I will find more pages of this book in Blackburrow.", 611, 170029)
+	AddQuestStepKill(Quest, 3, "I need to kill 10 Sabertooth excavators.", 10, 100, "I will find more pages of this book in Blackburrow.", 611, 170029, 170090)
 	AddQuestStepCompleteAction(Quest, 3, "Step3Complete")
 end
 
@@ -52,7 +52,7 @@ end
 function Step4Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 4, "I have read the old book.")
 
-	AddQuestStepKill(Quest, 5, "I need to kill 7 Sabertooth miners.", 7, 100, "I will find more pages of this book in Blackburrow.", 611, 170010)
+	AddQuestStepKill(Quest, 5, "I need to kill 7 Sabertooth miners.", 7, 100, "I will find more pages of this book in Blackburrow.", 611, 170010, 170089)
 	AddQuestStepCompleteAction(Quest, 5, "Step5Complete")
 end
 
@@ -136,7 +136,7 @@ end
 function Step16Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 16, "I have read the old book.")
 
-	AddQuestStepKill(Quest, 17, "I need to kill 4 stockpile protectors.", 4, 100, "I will find more pages of this book in Blackburrow.", 611, 170039)
+	AddQuestStepKill(Quest, 17, "I need to kill 4 stockpile protectors.", 4, 100, "I will find more pages of this book in Blackburrow.", 611, 170039, 170096)
 	AddQuestStepCompleteAction(Quest, 17, "Step17Complete")
 end
 

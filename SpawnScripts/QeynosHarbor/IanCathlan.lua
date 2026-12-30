@@ -189,15 +189,15 @@ function Option4(NPC, Spawn)
 	Dialog.AddOption("Thank you, Ian.")
 	Dialog.Start()
 if GetQuestStep(Spawn,armor1)==3 then
-	QuestStepIsComplete(NPC,Spawn,armor1,3)
+	SetStepComplete(Spawn,armor1,3)
 elseif GetQuestStep(Spawn,armor2)==4 then
-	QuestStepIsComplete(NPC,Spawn,armor2,4)
+	SetStepComplete(Spawn,armor2,4)
 elseif GetQuestStep(Spawn,armor3)==4 then
-	QuestStepIsComplete(NPC,Spawn,armor3,4)
+	SetStepComplete(Spawn,armor3,4)
 elseif GetQuestStep(Spawn,armor4)==4 then
-	QuestStepIsComplete(NPC,Spawn,armor4,4)
+	SetStepComplete(Spawn,armor4,4)
 elseif GetQuestStep(Spawn,armor5)==5 then
-	QuestStepIsComplete(NPC,Spawn,armor5,5)
+	SetStepComplete(Spawn,armor5,5)
 end
 end
 
@@ -259,6 +259,6 @@ function Dialog4(NPC, Spawn) --AQ6 turnin
 	Dialog.AddDialog( "Hrmm ... I see.  At least most of it is still in good shape ... except for these...")
 	Dialog.AddVoiceover("voiceover/english/optional3/ian_cathlan/qey_harbor/quests/ian_cathlan/iancathlan008.mp3", 412980948, 3391212572) --Addee VO
 	Dialog.AddOption( "Those were like that when I found them.")
-	QuestStepIsComplete(NPC,Spawn,armor6,4)
+	SetStepComplete(Spawn,armor6,4)
 	Dialog.Start()
 end

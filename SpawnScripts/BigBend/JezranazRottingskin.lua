@@ -8,6 +8,8 @@
 
 require "SpawnScripts/Generic/DialogModule"
 
+local HideousLocket = 9480 -- Jezranaz's Hideous Locket
+
 function spawn(NPC)
 end
 
@@ -16,6 +18,12 @@ function respawn(NPC)
 end
 
 function hailed(NPC, Spawn)
+    if GetQuestStep(Spawn, HideousLocket) == 1 then
+        FaceTarget(NPC, Spawn)
+        Say(NPC, "Dat's me locket! Where you find it? Me thanks you, here, take dis.", Spawn)
+        SetStepComplete(Spawn, HideousLocket, 1)
+        return
+    end
     Dialog1(NPC, Spawn)
 end
 

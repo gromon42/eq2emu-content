@@ -13,7 +13,7 @@
 local BlumbleBlunder = 103
 
 function Init(Quest)
-	AddQuestStepChat(Quest, 1, "Grandpa Blumble asked me to find Grandma Blumble.", 1, "Grandpa Blumble asked me to help him find Grandma Blumble. He talked about Nektulos.", 11)
+	AddQuestStepChat(Quest, 1, "Grandpa Blumble asked me to find Grandma Blumble.", 1, "Grandpa Blumble asked me to help him find Grandma Blumble. He talked about Nektulos.", 11, 1790271)
 	AddQuestStepCompleteAction(Quest, 1, "Step1Complete")
 end
 

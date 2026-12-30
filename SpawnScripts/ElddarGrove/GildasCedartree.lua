@@ -104,7 +104,7 @@ if  GetClass(Spawn)== WIZARD or GetClass(Spawn)== WARLOCK or GetClass(Spawn)== I
 
     elseif HasCompletedQuest(Spawn,armor2) and not HasQuest(Spawn,armor3) then
     Dialog3(NPC,Spawn)  
-    elseif HasQuest(Spawn,armor3) and GetQuestStep(Spawn,armor3)~=3 then
+    elseif HasQuest(Spawn,armor3) and GetQuestStep(Spawn,armor3)~=4 then
     PlayFlavor(NPC,"voiceover/english/gildas_cedartree/qey_elddar/quests/gildas_cedartree/gildascedartree005.mp3","A pleasure to see you again. Are you done? Or are you taking a break?  I know this job is taxing, but you need to finish!","ponder",  242380919, 3536759386, Spawn)
  
     elseif HasCompletedQuest(Spawn,armor3) and not HasQuest(Spawn,armor4) then
@@ -202,15 +202,15 @@ function Option4(NPC, Spawn)
 	Dialog.AddOption("Excellent!  Qeynos and I  thank you for your service.  I spoke to my friend, and she finished this up for you.  I hope it fits. Let me know if you have any more time--mage's work is never done!")
 	Dialog.Start()
 if GetQuestStep(Spawn,armor1)==3 then
-	QuestStepIsComplete(NPC,Spawn,armor1,3)
+	SetStepComplete(Spawn,armor1,3)
 elseif GetQuestStep(Spawn,armor2)==4 then
-	QuestStepIsComplete(NPC,Spawn,armor2,4)
-elseif GetQuestStep(Spawn,armor3)==3 then
-	QuestStepIsComplete(NPC,Spawn,armor3,3)
+	SetStepComplete(Spawn,armor2,4)
+elseif GetQuestStep(Spawn,armor3)==4 then
+	SetStepComplete(Spawn,armor3,4)
 elseif GetQuestStep(Spawn,armor4)==4 then
-	QuestStepIsComplete(NPC,Spawn,armor4,4)
+	SetStepComplete(Spawn,armor4,4)
 elseif GetQuestStep(Spawn,armor5)==5 then
-	QuestStepIsComplete(NPC,Spawn,armor5,5)
+	SetStepComplete(Spawn,armor5,5)
 end
 end
 
@@ -271,7 +271,7 @@ function Dialog4(NPC, Spawn) --AQ6 turnin
 	Dialog.New(NPC, Spawn)
 	Dialog.AddOption( "Thank you.")
 	Dialog.AddOption("That is good news. You exceeded my expectations.   The robe is complete, and I must say it is some of her finest work.  Quite a reward but well deserved.  Again, Qeynos and I thank you for your services.")
-	QuestStepIsComplete(NPC,Spawn,armor6,5)
+	SetStepComplete(Spawn,armor6,5)
 	Dialog.Start()
 end
 

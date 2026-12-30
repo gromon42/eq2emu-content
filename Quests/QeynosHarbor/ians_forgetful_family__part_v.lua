@@ -65,14 +65,14 @@ function CheckProgress(Quest, QuestGiver, Player)
  if QuestStepIsComplete(Player, 5592, 1) and QuestStepIsComplete(Player, 5592, 2) and QuestStepIsComplete(Player, 5592, 3) and QuestStepIsComplete(Player, 5592, 4) then
 	UpdateQuestTaskGroupDescription(Quest, 1, "I've recovered everything Ian needed, I should return to him.")
     UpdateQuestZone(Quest,"Qeynos Harbor")
-	AddQuestStepChat(Quest, 4, "I should return to Ian in Qeynos Harbor.", 1, 100, "I need to speak to Ian Cathlan in the Qeynos Harbor.", 11,2210084)
-	AddQuestStepCompleteAction(Quest, 4, "QuestComplete")
+	AddQuestStepChat(Quest, 5, "I should return to Ian in Qeynos Harbor.", 1, 100, "I need to speak to Ian Cathlan in the Qeynos Harbor.", 11,2210084)
+	AddQuestStepCompleteAction(Quest, 5, "QuestComplete")
 end
 end
 
 function QuestComplete(Quest, QuestGiver, Player)
 	-- The following UpdateQuestStepDescription and UpdateTaskGroupDescription are not needed, parser adds them for completion in case stuff needs to be moved around
-	UpdateQuestStepDescription(Quest, 4, "I have returned to Ian in Qeynos Harbor.")
+	UpdateQuestStepDescription(Quest, 5, "I have returned to Ian in Qeynos Harbor.")
 	UpdateQuestTaskGroupDescription(Quest, 2, "I have spoken with Ian in Qeynos Harbor.")
 
 	UpdateQuestDescription(Quest, "Ian has rewarded me with armor for collecting a few of his lost family's possessions.")

@@ -33,7 +33,7 @@ function Step1Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 1, "I have killed twenty Dervish cutthroats and collected their sashes.")
 	UpdateQuestTaskGroupDescription(Quest, 1, "I have killed twenty Dervish cutthroats.")
 
-	AddQuestStepChat(Quest, 2, "I must speak with Captain Vrondell at the Freeport Militia House.", 1, "I must speak with Captain Vrondell at the Freeport Militia House.", 10, 5590132)
+	AddQuestStepChat(Quest, 2, "I must speak with Captain Vrondell at the Freeport Militia House.", 1, "I must speak with Captain Vrondell at the Freeport Militia House.", 10, 5590132, 1680065)
 	AddQuestStepCompleteAction(Quest, 2, "QuestComplete")
 end
 

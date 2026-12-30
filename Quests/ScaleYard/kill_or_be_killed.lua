@@ -35,7 +35,7 @@ end
 function AnthonyDead(Quest, QuestGiver, Player)
 	UpdateQuestTaskGroupDescription(Quest, 2, "I have relived Anthony of his duty..")
 	
-	AddQuestStepChat(Quest, 3, "I must inform Vrim of my actions.", 1, "I must speak with Vrim.", 0, 1260003)
+	AddQuestStepChat(Quest, 3, "I must inform Vrim of my actions.", 1, "I must speak with Vrim.", 0, 1260003, 8400018)
 	AddQuestStepCompleteAction(Quest, 3, "QuestComplete")
 end
 	

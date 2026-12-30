@@ -7,7 +7,7 @@
 --]]
 
 local BARBARIAN = 0
-local QUEST_FROM_BURK = 66
+local QUEST_FROM_BURK = 292
 local QUEST_1 = 5220
 local QUEST_OAKMYST_LAST = 208
 

@@ -52,7 +52,7 @@ end
 function Step4Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 4, "I have read the old book.")
 
-	AddQuestStepKill(Quest, 5, "I need to kill 6 Sabertooth tacticians.", 6, 100, "I will find additional pages of the book in Blackburrow.", 611, 170043)
+	AddQuestStepKill(Quest, 5, "I need to kill 6 Sabertooth tacticians.", 6, 100, "I will find additional pages of the book in Blackburrow.", 611, 170043, 170097)
 	AddQuestStepCompleteAction(Quest, 5, "Step5Complete")
 end
 
@@ -80,7 +80,7 @@ end
 function Step8Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 8, "I have read the old book.")
 
-	AddQuestStepKill(Quest, 9, "I need to kill 6 stalwart Sabertooths.", 6, 100, "I will find additional pages of the book in Blackburrow.", 611, 170033)
+	AddQuestStepKill(Quest, 9, "I need to kill 6 stalwart Sabertooths.", 6, 100, "I will find additional pages of the book in Blackburrow.", 611, 170033, 170095)
 	AddQuestStepCompleteAction(Quest, 9, "Step9Complete")
 end
 

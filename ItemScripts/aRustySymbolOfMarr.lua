@@ -6,6 +6,7 @@
 	Script Notes	:  
 --]]
 
+local RustySymbol = 584 -- Rusty Symbol of Marr
 
 function examined(Item, Player)
     conversation = CreateConversation()

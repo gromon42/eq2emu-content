@@ -11,7 +11,7 @@
 --]]
 
 function Init(Quest)
-	AddQuestStepChat(Quest, 1, "I need to speak with Arcanist Sonius within the Academy.", 1, "I need to speak with Arcanist Sonius within the Academy of Arcane Sciences.", 11, 0)
+	AddQuestStepChat(Quest, 1, "I need to speak with Arcanist Sonius within the Academy.", 1, "I need to speak with Arcanist Sonius within the Academy of Arcane Sciences.", 11, 1440463)
 	AddQuestStepCompleteAction(Quest, 1, "QuestComplete")
 	UpdateQuestZone(Quest,"North Freeport")
 end

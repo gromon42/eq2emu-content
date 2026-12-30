@@ -30,14 +30,14 @@ end
 function Step1Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 1, "I've found enough leather straps.")
 
-	AddQuestStepKill(Quest, 2, "I need to kill gnolls until I can find enough chain links for the morningstar.", 12, 100, "With a little effort, I believe I can transform this broken morningstar into something better.", 1012, 170017, 170040, 170014, 170023, 170003, 170035, 170083, 170026, 170044, 170019, 170041, 170029, 170022, 170057, 170051, 170018, 170010, 170042, 170002, 170032, 170031, 170043, 170004, 170033, 170039, 170030, 170086, 170056, 170046, 170038, 170027, 170084, 170050, 170028, 170085, 170011)
+	AddQuestStepKill(Quest, 2, "I need to kill gnolls until I can find enough chain links for the morningstar.", 12, 100, "With a little effort, I believe I can transform this broken morningstar into something better.", 1012, 170017, 170040, 170014, 170023, 170003, 170035, 170083, 170026, 170044, 170019, 170041, 170029, 170022, 170057, 170051, 170018, 170010, 170042, 170002, 170032, 170031, 170043, 170004, 170033, 170039, 170030, 170086, 170056, 170046, 170038, 170027, 170084, 170050, 170028, 170085, 170011, 170093, 170090, 170089, 170097, 170095, 170096)
 	AddQuestStepCompleteAction(Quest, 2, "Step2Complete")
 end
 
 function Step2Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 2, "I've collected a number of chain links for the morningstar.")
 
-	AddQuestStepKill(Quest, 3, "I need to obtain sturdy mining pick to break open all of the links.  The Sabertooth miners are the likeliest source.", 1, 100, "With a little effort, I believe I can transform this broken morningstar into something better.", 11, 170010, 170029)
+	AddQuestStepKill(Quest, 3, "I need to obtain sturdy mining pick to break open all of the links.  The Sabertooth miners are the likeliest source.", 1, 100, "With a little effort, I believe I can transform this broken morningstar into something better.", 11, 170010, 170029, 170089, 170090)
 	AddQuestStepCompleteAction(Quest, 3, "Step3Complete")
 end
 

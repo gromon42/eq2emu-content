@@ -17,11 +17,33 @@ function respawn(NPC)
 end
 
 function hailed(NPC, Spawn)
-    if GetLevel(Spawn)<21 then
+    if GetQuestStep(Spawn, 5587) == 4 then
+        SparsStep4(NPC, Spawn)
+    elseif GetQuestStep(Spawn, 5587) == 6 then
+        SparsStep6(NPC, Spawn)
+    elseif GetLevel(Spawn)<21 then
 	RandomGreeting(NPC, Spawn)
     else
     Dialog2(NPC, Spawn)
 end
+end
+
+function SparsStep4(NPC, Spawn)
+	SetStepComplete(Spawn, 5587, 4)
+	FaceTarget(NPC, Spawn)
+	Dialog.New(NPC, Spawn)
+	Dialog.AddDialog("You found them!  The spar, the sail and the map... but not the ship's lamp.  I'd wager them pirates stashed it out in the Thundering Steppes.  Find it, and bring it back to me.")
+	Dialog.AddOption("I'll find the lamp.")
+	Dialog.Start()
+end
+
+function SparsStep6(NPC, Spawn)
+	SetStepComplete(Spawn, 5587, 6)
+	FaceTarget(NPC, Spawn)
+	Dialog.New(NPC, Spawn)
+	Dialog.AddDialog("The lamp!  Ye've done it.  Go and see Drinna, the barmaid near the tavern.  She's holding yer reward for ye.")
+	Dialog.AddOption("Thank you, Dajor.")
+	Dialog.Start()
 end
 
 function Quest(NPC,Spawn)
