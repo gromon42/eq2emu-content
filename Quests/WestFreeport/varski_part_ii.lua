@@ -60,7 +60,7 @@ end
 function CompleteStage1Check(Quest, Player)
 	if QuestStepIsComplete(Player, QuestID, 1) and QuestStepIsComplete(Player, QuestID, 2) and QuestStepIsComplete(Player, QuestID, 3) then
 		UpdateQuestTaskGroupDescription(Quest, 1, "I have all the items for Varski.")
-		AddQuestStepChat(Quest, 4, "I need to return to Varski now with all these items.", 1, "I have done what Varski asked of me.", 11, 121435)
+		AddQuestStepChat(Quest, 4, "I need to return to Varski now with all these items.", 1, "I have done what Varski asked of me.", 11, 1680189)
 		AddQuestStepCompleteAction(Quest, 4, "Step4Complete")
 	end
 end
