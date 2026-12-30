@@ -21,6 +21,6 @@ end
 
 
 function remove(Caster, Target)
-RemoveInvis(2,Target)
+RemoveInvis(Target)
 end
 

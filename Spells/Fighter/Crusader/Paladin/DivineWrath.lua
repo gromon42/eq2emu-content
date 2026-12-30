@@ -6,12 +6,36 @@
                    : 
 --]]
 
---[[ Info from spell_display_effects (remove from script when done)
+-- % of the healed one's max health. Not a group spell, so SpellHealPct heals only the spawn given; dead ones are
+-- skipped (a failed heal would fall back to the spell's own targets)
+local function HealPct(Spawn, MinPct, MaxPct)
+    if Spawn == nil or not IsAlive(Spawn) or MinPct == nil then
+        return
+    end
+    local Pct = MinPct
+    if MaxPct ~= nil and MaxPct > MinPct then
+        Pct = MinPct + math.random() * (MaxPct - MinPct)
+    end
+    SpellHealPct("Heal", Pct, false, false, Spawn, 1, true)
+end
 
-*Inflicts 43 - 72 divine damage on targets in Area of Effect
-*Heals group members (AE) for 1.7 - 2.0% of max health
-	*This effect cannot be critically applied.
-*The healing of this spell cannot be modified except by direct means
+local function HealGroupPct(Caster, MinPct, MaxPct, Range)
+    local Group = GetGroup(Caster)
+    if Group == nil then
+        HealPct(Caster, MinPct, MaxPct)
+        return
+    end
+    local CasterZone = GetZoneID(GetZone(Caster))
+    for _, Member in pairs(Group) do
+        if Member ~= nil and GetZoneID(GetZone(Member)) == CasterZone and GetDistance(Caster, Member) <= Range then
+            HealPct(Member, MinPct, MaxPct)
+        end
+    end
+end
 
---]]
-
+function cast(Caster, Target, DmgType, MinVal, MaxVal, HealMin, HealMax)
+    -- Inflicts divine damage on targets in Area of Effect
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+    -- Heals group members (AE) for a % of max health; cannot be critical or modified
+    HealGroupPct(Caster, HealMin, HealMax, 20)
+end

@@ -35,7 +35,7 @@ end
     
 function remove(Caster, Target)
     SetSpeedMultiplier(Target, 1.0)
-    CastSpell(Target, 2550393, GetSpellTier())
+    CastSpell(Target, 2550393, 1)
 end
 
 

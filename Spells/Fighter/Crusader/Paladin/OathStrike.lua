@@ -6,10 +6,21 @@
                    : 
 --]]
 
---[[ Info from spell_display_effects (remove from script when done)
+local function Roll(MinVal, MaxVal)
+    if MaxVal == nil or MaxVal <= MinVal then
+        return MinVal
+    end
+    return math.random(math.floor(MinVal), math.floor(MaxVal))
+end
 
-*Inflicts 70 - 118 divine damage on target
-*Inflicts 28 - 47 divine damage on target every 4 seconds
+function cast(Caster, Target, DmgType, MinVal, MaxVal, DotType, DotMin, DotMax)
+    -- Inflicts divine damage on target
+    SpellDamage(Target, DmgType, Roll(MinVal, MaxVal))
+end
 
---]]
-
+function tick(Caster, Target, DmgType, MinVal, MaxVal, DotType, DotMin, DotMax)
+    -- Inflicts divine damage on target every 4 seconds
+    if DotMin ~= nil then
+        SpellDamage(Target, DotType, Roll(DotMin, DotMax))
+    end
+end

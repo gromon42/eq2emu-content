@@ -7,7 +7,7 @@
 --]]
 
 function cast(Caster, Target, DmgType, MinVal, MaxVal, Def, OffSkills)
-        Say(Caster, "Fervor Not Implemented.")
+        -- Say(Caster, "Fervor Not Implemented.")
 
 -- On a melee hit this spell may cast Swipe on target of attack.  Triggers about 2.0 times per minute. 
     AddProc(Target, 3, 10)

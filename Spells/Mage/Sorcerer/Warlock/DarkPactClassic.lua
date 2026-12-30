@@ -12,3 +12,15 @@
 
 --]]
 
+
+function cast(Caster, Target, Skills)
+    AddSkillBonus(Target, GetSkillIDByName("Disruption"), Skills)
+    AddSkillBonus(Target, GetSkillIDByName("Subjugation"), Skills)
+    AddSkillBonus(Target, GetSkillIDByName("Ordination"), Skills)
+    AddSkillBonus(Target, GetSkillIDByName("Ministration"), Skills)
+    AddSkillBonus(Target, GetSkillIDByName("Aggression"), Skills)
+end
+
+function remove(Caster, Target)
+    RemoveSkillBonus(Target)
+end

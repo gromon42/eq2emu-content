@@ -19,9 +19,9 @@ end
 
 function cast(Caster, Target, MinDmg, MaxDmg, MinDmg2, MaxDmg2)
     -- Inflicts ranged damage on target x2 if first one hits
-    SpellDamage(Target, MinDmg, MaxDmg)
+    SpellDamage(Target, 2, MinDmg, MaxDmg)
     if LastSpellAttackHit() then
-        SpellDamage(Target, MinDmg2, MaxDmg2)
+        SpellDamage(Target, 2, MinDmg2, MaxDmg2)
     end
     -- Applies Knockdown on termination.  Lasts for 2.5 seconds.
     -- Throws target back
@@ -29,15 +29,21 @@ function cast(Caster, Target, MinDmg, MaxDmg, MinDmg2, MaxDmg2)
     -- Stuns target
     -- Does not affect Epic targets
     if not IsEpic(Target) then
-        AddControlEffect(Target, 4) -- Stun
         Knockback(Caster, Target, 2500)
-        BlurVision(Target, 0.5)
     end
-
+    ApplyKnockdown(Caster, Target, 25)
 end
 
-function remove(Caster, Target, MinDmg, MaxDmg, MinDmg2, MaxDmg2)
-    RemoveControlEffect(Target, 4)
-    BlurVision(Target, 0)
+-- Knockdown 5001 (stun and blur, not on epic targets) cast with this art's duration in tenths of a second:
+-- the art itself has no duration, so an effect put on the target in cast() would end at once
+function ApplyKnockdown(Caster, Target, Tenths)
+    if Caster == nil or Target == nil or not IsAlive(Target) or IsEpic(Target) then
+        return
+    end
+    local Spell = GetSpell(5001, 1)
+    if Spell ~= nil then
+        SetSpellData(Spell, "duration1", Tenths)
+        SetSpellData(Spell, "duration2", Tenths)
+        CastCustomSpell(Spell, Caster, Target)
+    end
 end
-

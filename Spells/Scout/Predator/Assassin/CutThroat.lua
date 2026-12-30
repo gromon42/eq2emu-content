@@ -16,3 +16,25 @@
 
 --]]
 
+
+function precast(Caster, Target)
+    -- You must be sneaking to use this ability.
+    if not IsStealthed(Caster) then
+        SendMessage(Caster, "You must be sneaking to use this ability.", "yellow")
+        return false
+    end
+    return true
+end
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
+    -- Inflicts 123 - 206 slashing damage on target
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+    -- Stifles target, if Target is not Epic
+    if not IsEpic(Target) then
+        AddControlEffect(Target, 2)
+    end
+end
+
+function remove(Caster, Target)
+    RemoveControlEffect(Target, 2)
+end

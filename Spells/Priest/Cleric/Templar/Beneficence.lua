@@ -11,7 +11,7 @@
 function cast(Caster, Target, HealMin, HealMax, Triggers)
 	AddProc(Target, 15, 100, nil, 1)
 	SetSpellTriggerCount(Triggers, 1)
-Say(Caster, "This spell needs a formula")
+-- Say(Caster, "This spell needs a formula")
 
 end
 

@@ -10,7 +10,7 @@
 
 function cast(Caster, Target, BonusAmt)
     AddSpellBonus(Target, 701, BonusAmt)
-    Say(Caster, "Using stat 701... could be wrong")
+    -- Say(Caster, "Using stat 701... could be wrong")
 end
 
 function remove(Caster, Target)

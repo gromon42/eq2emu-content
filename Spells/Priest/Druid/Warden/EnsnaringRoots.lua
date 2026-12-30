@@ -19,3 +19,32 @@
 
 --]]
 
+
+function cast(Caster, Target, Snare)
+    if IsEpic(Target) then
+        return
+    end
+    AddControlEffect(Target, 5)
+    AddProc(Target, 15, 5)
+end
+
+function proc(Caster, Target, Type, Snare)
+    if Type == 15 then
+        CancelSpell()
+    end
+end
+
+function remove(Caster, Target, Reason, Snare)
+    RemoveControlEffect(Target, 5)
+    RemoveProc(Target)
+    if Target == nil or IsEpic(Target) or not IsAlive(Target) or Snare == nil then
+        return
+    end
+    local Spell = GetSpell(5501, 1)
+    if Spell ~= nil then
+        SetSpellData(Spell, "duration1", 120)
+        SetSpellData(Spell, "duration2", 120)
+        SetSpellDataIndex(Spell, 0, Snare)
+        CastCustomSpell(Spell, Caster, Target)
+    end
+end

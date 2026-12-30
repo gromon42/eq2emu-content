@@ -14,3 +14,23 @@
 
 --]]
 
+
+function precast(Caster, Target)
+    -- You must be sneaking to use this ability.
+    if not IsStealthed(Caster) then
+        SendMessage(Caster, "You must be sneaking to use this ability.", "yellow")
+        return false
+    end
+    return true
+end
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal, DoTType, DoTDmg)
+    -- Inflicts 89 - 148 melee damage on targets in Area of Effect
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+    -- Inflicts 27 piercing damage on targets in Area of Effect instantly and every 2 seconds
+    SpellDamage(Target, DoTType, DoTDmg)
+end
+
+function tick(Caster, Target, DmgType, MinVal, MaxVal, DoTType, DoTDmg)
+    SpellDamage(Target, DoTType, DoTDmg)
+end

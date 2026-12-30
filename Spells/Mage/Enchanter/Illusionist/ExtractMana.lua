@@ -10,7 +10,6 @@ function cast(Caster, Target, Pow)
     SpellHeal("Power", Pow)
 end
 
-function tick(Caster, Target)
+function tick(Caster, Target, Pow)
     SpellHeal("Power", Pow)
 end
-

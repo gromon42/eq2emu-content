@@ -15,3 +15,18 @@
 
 --]]
 
+
+function cast(Caster, Target, DoTType, MinVal, MaxVal)
+    Interrupt(Caster, Target)
+    SpellDamage(Target, DoTType, MinVal, MaxVal)
+end
+
+function tick(Caster, Target, DoTType, MinVal, MaxVal)
+    SpellDamage(Target, DoTType, MinVal, MaxVal)
+end
+
+function remove(Caster, Target)
+    if Target ~= nil and IsAlive(Target) then
+        Interrupt(Caster, Target)
+    end
+end

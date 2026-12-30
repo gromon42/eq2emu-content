@@ -10,5 +10,5 @@
 -- Reduces the time needed to gather or forest by .5 seconds.
 
 function cast(Caster, Target)
-    Say(Target, "Hah, nice try! That's not implemented yet!")
+    -- Say(Target, "Hah, nice try! That's not implemented yet!")
 end

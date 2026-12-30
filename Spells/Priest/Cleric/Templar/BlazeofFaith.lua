@@ -8,5 +8,5 @@
 -- Inflicts 350 divine damage on target encounter
 
 function cast(Caster, Target, DmgType, MinVal, MaxVal)
-SpellDamage(Target, DmgType, MinVal, MaxVal)
+SpellDamage(Target, DmgType, MinVal, MaxVal or MinVal)
 end

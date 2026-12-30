@@ -20,9 +20,9 @@ function proc(Caster, Target, Type, Hate)
         else LvlBonus = Mastery - SpellLevel
     end
     HateMod = LvlBonus *2 + Hate
-    Spell = GetSpell(2550383, GetSpellTier())
+    Spell = GetSpell(2550383, 1)
     
-    if Type == 1 then
+    if Type == 1 and Spell ~= nil then
         SetSpellDataIndex(Spell, 0, HateMod)
             CastCustomSpell(Spell, Caster, Target)
     end

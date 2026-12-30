@@ -14,3 +14,12 @@
 
 --]]
 
+
+function cast(Caster, Target, Mit)
+    -- Increases Mitigation of group members (AE) vs arcane damage
+    AddSpellBonus(Target, 203, Mit)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+end

@@ -13,3 +13,19 @@
 
 --]]
 
+
+function precast(Caster, Target)
+    if GetLevel(Target) < 20 then
+        return false, 43
+    end
+    return true
+end
+
+function cast(Caster, Target, Stat)
+    AddSpellBonus(Target, 0, Stat)
+    AddSpellBonus(Target, 4, Stat)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+end

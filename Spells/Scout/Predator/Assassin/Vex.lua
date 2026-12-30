@@ -13,3 +13,15 @@
 
 --]]
 
+
+function cast(Caster, Target, Def, Mit)
+    -- Decreases Defense of target by 5.9
+    AddSkillBonus(Target, GetSkillIDByName("Defense"), Def)
+    -- Decreases Mitigation of target vs physical damage by 99
+    AddSpellBonus(Target, 200, Mit)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+    RemoveSkillBonus(Target)
+end

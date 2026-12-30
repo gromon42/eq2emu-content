@@ -9,7 +9,7 @@
 -- Summons a pet attack hawk
 function cast(Caster, Target, PetID)
    -- Summons a pet
-       Say(Caster, "hate transfer not implemented")
+       -- Say(Caster, "hate transfer not implemented")
    SummonPet(Caster, PetID)
 end
 

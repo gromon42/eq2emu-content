@@ -13,3 +13,15 @@
 
 --]]
 
+
+function cast(Caster, Target, Haste, Skills)
+    AddSpellBonus(Target, 617, Haste)
+    AddSkillBonus(Target, GetSkillIDByName("Slashing"), Skills)
+    AddSkillBonus(Target, GetSkillIDByName("Piercing"), Skills)
+    AddSkillBonus(Target, GetSkillIDByName("Crushing"), Skills)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+    RemoveSkillBonus(Target)
+end

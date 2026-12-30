@@ -14,7 +14,7 @@
 
 function cast(Caster, Target, Hate)
     Interrupt(Caster,Target)
-	Say(Caster, "Threat position not implemented.")
+	-- Say(Caster, "Threat position not implemented.")
 	AddHate(Caster, Target, Hate, 1)
 		if not IsEpic(Target) then 
 			AddControlEffect(Target, 5)

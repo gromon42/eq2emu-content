@@ -13,3 +13,12 @@
 
 --]]
 
+
+function cast(Caster, Target, Haste, Dps)
+    AddSpellBonus(Target, 617, Haste)
+    AddSpellBonus(Target, 629, Dps)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+end

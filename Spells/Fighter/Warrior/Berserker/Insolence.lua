@@ -21,7 +21,7 @@ end
 
 function proc(Caster, Target, Type, DmgType, MinVal, MaxVal, MinHate, MaxHate, ProcMin, ProcMax, Chance)
 if Type == 15 then
-    Say(Caster, "CastCustomSpell needed here")
+    -- Say(Caster, "CastCustomSpell needed here")
 end
 end
 

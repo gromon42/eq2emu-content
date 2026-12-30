@@ -14,3 +14,22 @@
 
 --]]
 
+
+function precast(Caster, Target)
+    -- You must be sneaking to use this ability.
+    if not IsStealthed(Caster) then
+        SendMessage(Caster, "You must be sneaking to use this ability.", "yellow")
+        return false
+    end
+    -- Requires a ranged weapon
+    local item = GetEquippedItemBySlot(Caster, 16)
+    if not item or GetItemType(item) ~= 2 then
+        return false, 68
+    end
+    return true
+end
+
+function cast(Caster, Target, MinVal, MaxVal)
+    -- Inflicts 298 - 497 ranged damage on target
+    SpellDamage(Target, 2, MinVal, MaxVal)
+end

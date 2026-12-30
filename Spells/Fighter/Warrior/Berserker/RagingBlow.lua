@@ -7,13 +7,13 @@
 --]]
 
 
-function cast(Caster, Target, DmgType, MinVal, MaxVal, AddHate)
-
+function cast(Caster, Target, DmgType, MinVal, MaxVal, Hate)
     if MaxVal ~= nil and MinVal < MaxVal then
         SpellDamage(Target, DmgType, math.random(MinVal, MaxVal))
     else
         SpellDamage(Target, DmgType, MinVal)
-
-    AddHate(Caster, Target)
+    end
+    if Hate ~= nil then
+        AddHate(Caster, Target, Hate, 1)
     end
 end

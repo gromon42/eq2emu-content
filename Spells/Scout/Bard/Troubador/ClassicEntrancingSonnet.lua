@@ -15,3 +15,17 @@
 
 --]]
 
+
+function cast(Caster, Target)
+    -- Charms target; does not affect Epic targets
+    if not IsEpic(Target) then
+        Charm(Caster, Target)
+    end
+end
+
+function remove(Caster, Target)
+    local pet = GetCharmedPet(Caster)
+    if pet ~= nil then
+        DismissPet(pet)
+    end
+end

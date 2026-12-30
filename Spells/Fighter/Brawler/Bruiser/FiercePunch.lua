@@ -22,17 +22,25 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal)
     
     SpellDamage(Target, DmgType, MinDmg, MaxDmg)
     
-    if IsEpic(Target) == true then
+    if IsEpic(Target) then
         Interrupt(Target)
     else
-        AddControlEffect(Target, 4)
+        ApplyKnockdown(Caster, Target, 25)
     end
     
-    Say(Caster, "DPS debuff not implemented")
+    -- Say(Caster, "DPS debuff not implemented")
 end
 
-function remove(Caster, Target)
-    if IsEpic(Target) == false then
-        RemoveControlEffect(Target, 4)
+-- Knockdown 5001 (stun and blur, not on epic targets) cast with this art's duration in tenths of a second:
+-- the art itself has no duration, so an effect put on the target in cast() would end at once
+function ApplyKnockdown(Caster, Target, Tenths)
+    if Caster == nil or Target == nil or not IsAlive(Target) or IsEpic(Target) then
+        return
+    end
+    local Spell = GetSpell(5001, 1)
+    if Spell ~= nil then
+        SetSpellData(Spell, "duration1", Tenths)
+        SetSpellData(Spell, "duration2", Tenths)
+        CastCustomSpell(Spell, Caster, Target)
     end
 end

@@ -10,7 +10,7 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal)
     Level = GetLevel(Caster)
     SpellLevel = 29
     Mastery = SpellLevel + 10
-    StatBonus = GetStr(Caster) / 10
+    StatBonus = 0 -- stats-scripts: was GetStr(Caster) / 10; the server adds the stat bonus now
         
     if Level < Mastery then
         LvlBonus = Level - SpellLevel
@@ -22,6 +22,6 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal)
     MinDmg = MinVal + DmgBonus
     
     SpellDamage(Target, DmgType, MinDmg, MaxDmg)
-    Say(Caster, "Slashing debuff not implemented.")
+    -- Say(Caster, "Slashing debuff not implemented.")
  
 end

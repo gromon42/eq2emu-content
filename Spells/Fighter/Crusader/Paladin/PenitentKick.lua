@@ -21,6 +21,6 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal)
     --     Does not affect Epic targets
     if not IsEpic(Target) then
         Knockback(Caster, Target, 1500)
-        Say(Caster, "Not Implemented: Stun and Vision")
+        -- Say(Caster, "Not Implemented: Stun and Vision")
     end
 end

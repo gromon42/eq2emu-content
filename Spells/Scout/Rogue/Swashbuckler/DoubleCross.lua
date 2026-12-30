@@ -7,7 +7,7 @@
 --]]
 
 function cast(Caster, Target, BonusAmt, SkillAmt)
-        Say(Caster, "Missing Elemental damage bonus")
+        -- Say(Caster, "Missing Elemental damage bonus")
 
 -- Decreases WIS of target by 6.1
     AddSpellBonus(Target, 600, BonusAmt)

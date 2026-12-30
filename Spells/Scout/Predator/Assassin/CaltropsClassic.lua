@@ -16,3 +16,25 @@
 
 --]]
 
+
+function cast(Caster, Target, Slow, Mit)
+    -- Slows target by 31.1%
+    SetSpellSnareValue(Slow, Target)
+    AddControlEffect(Target, 11)
+    -- 5% chance to dispel when target receives hostile action / takes damage
+    AddProc(Target, 2, 5)
+    -- Decreases Mitigation of target vs noxious damage by 414
+    AddSpellBonus(Target, 202, Mit)
+end
+
+function proc(Self, Attacker, Type)
+    if Type == 2 then
+        CancelSpell()
+    end
+end
+
+function remove(Caster, Target)
+    RemoveControlEffect(Target, 11)
+    RemoveProc(Target)
+    RemoveSpellBonus(Target)
+end

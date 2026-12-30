@@ -13,3 +13,15 @@
 
 --]]
 
+
+function cast(Caster, Target, Def, Agi)
+    -- Decreases AGI of target by 15.7
+    AddSpellBonus(Target, 2, Agi)
+    -- Decreases Defense of target by 5.9
+    AddSkillBonus(Target, GetSkillIDByName("Defense"), Def)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+    RemoveSkillBonus(Target)
+end

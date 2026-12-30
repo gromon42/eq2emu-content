@@ -8,7 +8,7 @@
 
 function cast(Caster, Target)
 Resurrect(25, 25, 1)
-    Say(Caster, "Rez Sickness not implemented")
+    -- Say(Caster, "Rez Sickness not implemented")
 
 end
 

@@ -20,13 +20,9 @@ end
 
 -- Inflicts 170 - 284 ranged damage on target
 
-function cast(Caster, Target, DmgType, MinVal, MaxVal)
-    if MaxVal ~= nil and MinVal < MaxVal then
-        SpellDamage(Target, DmgType, math.random(MinVal, MaxVal))
-    else
-        SpellDamage(Target, DmgType, MinVal)
-    end
-
+function cast(Caster, Target, MinVal, MaxVal)
+    -- ranged arts: the data holds min and max only; the damage is piercing
+    SpellDamage(Target, 2, MinVal, MaxVal or MinVal)
 end
 
 

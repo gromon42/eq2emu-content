@@ -6,12 +6,31 @@
                    : 
 --]]
 
---[[ Info from spell_display_effects (remove from script when done)
+function cast(Caster, Target, MaxHealth, HealMin, HealMax)
+    -- Increases Max Health of group members (AE)
+    AddSpellBonus(Target, 606, MaxHealth)
+    -- Heals group members (AE) for a % of their max health; cannot be critical or modified
+    if HealMin == nil then
+        return
+    end
+    local Targets = GetSpellTargets()
+    if Targets == nil then
+        return
+    end
+    for _, Spawn in pairs(Targets) do
+        if Spawn ~= nil and IsAlive(Spawn) then
+            local Pct = HealMin
+            if HealMax ~= nil and HealMax > HealMin then
+                Pct = HealMin + math.random() * (HealMax - HealMin)
+            end
+            local Amount = math.floor(GetMaxHP(Spawn) * Pct / 100)
+            if Amount > 0 then
+                ModifyHP(Spawn, Amount)
+            end
+        end
+    end
+end
 
-*Heals group members (AE) for 6.9 - 8.5% of max health
-	*This effect cannot be critically applied.
-*Increases Max Health of group members (AE) by 155.7
-*The healing of this spell cannot be modified except by direct means
-
---]]
-
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+end

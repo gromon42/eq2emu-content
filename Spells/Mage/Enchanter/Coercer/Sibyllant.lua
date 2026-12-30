@@ -14,3 +14,23 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
+    SetSpellTriggerCount(3, 1)
+    AddProc(Target, 4, 100)
+end
+
+function proc(Owner, Attacker, Type, DmgType, MinVal, MaxVal)
+    if Type == 4 and Owner ~= nil and IsAlive(Owner) then
+        local Source = GetSpellCaster()
+        if Source == nil then
+            Source = Attacker
+        end
+        ProcDamage(Source, Owner, "Convulsions", DmgType, MinVal, MaxVal)
+        RemoveTriggerFromSpell()
+    end
+end
+
+function remove(Caster, Target)
+    RemoveProc(Target)
+end

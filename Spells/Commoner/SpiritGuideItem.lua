@@ -11,5 +11,5 @@
 
 function cast(Caster, Target)
 Resurrect(15, 15, 1)
-    Say(Caster, "Summoning Sickness not implemented.")
+    -- Say(Caster, "Summoning Sickness not implemented.")
 end

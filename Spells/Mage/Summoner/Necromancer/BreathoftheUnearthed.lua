@@ -13,3 +13,11 @@
 
 --]]
 
+
+function cast(Caster, Target, Heal, DmgType, Dmg)
+    SpellDamage(Target, DmgType, Dmg)
+    local First = GetSpellInitialTarget()
+    if First ~= nil and GetID(First) == GetID(Target) then
+        SpellHeal("Heal", Heal, Heal, Caster)
+    end
+end

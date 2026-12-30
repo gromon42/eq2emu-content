@@ -6,31 +6,44 @@
                    : 
 --]]
 
--- Decreases Defense of caster by 1.8
--- Increases Slashing, Piercing and Crushing of caster by 2.4
--- The caster may not benefit from any stoneskin, death prevent, or 100% avoidance abilities while under this effect and for 5 seconds after the effect has been removed.
--- Increases the amount of Potency gained by 20%
--- On a melee hit this spell may cast Furious Assault on target of attack.  Triggers about 2.0 times per minute. 
---     Inflicts 5 - 9 melee damage on target encounter
+-- Skill bonuses go through AddSpellBonus (item stats): combat does not read AddSkillBonus (fighter-stance-effects)
+local STAT_STA = 1
+local STAT_AGGRESSION = 101
+local STAT_CRUSHING = 105
+local STAT_DEFENSE = 106
+local STAT_DEFLECTION = 107
+local STAT_PARRY = 119
+local STAT_PIERCING = 120
+local STAT_RANGED = 121
+local STAT_SLASHING = 125
+local STAT_VS_PHYSICAL = 200
+local STAT_VS_ELEMENTAL = 201
+local STAT_VS_NOXIOUS = 202
+local STAT_VS_ARCANE = 203
+local STAT_HASTE = 617
+local STAT_DEFLECT_CHANCE = 670
+local STAT_ARMOR_EFFECTIVENESS = 678
+local STAT_BASE_AVOIDANCE = 696
 
 function cast(Caster, Target, Def, OffSkills, DmgType, MinVal, MaxVal)
-    Say(Caster, "ProcDamage needs an override to hit encounter")
-	Say(Caster, "Fervor and stoneskin/death/avoid component not implemented.")
-	AddSkillBonus(Target, GetSkillIDByName("Defense"), Def)
-    AddSkillBonus(Target, GetSkillIDByName("Slashing"), OffSkills)
-    AddSkillBonus(Target, GetSkillIDByName("Crushing"), OffSkills)
-    AddSkillBonus(Target, GetSkillIDByName("Piercing"), OffSkills)
-	AddProc(Target, 3, 10)
+    -- Decreases Defense of caster
+    AddSpellBonus(Target, STAT_DEFENSE, Def)
+    -- Increases Slashing, Piercing and Crushing of caster
+    AddSpellBonus(Target, STAT_SLASHING, OffSkills)
+    AddSpellBonus(Target, STAT_PIERCING, OffSkills)
+    AddSpellBonus(Target, STAT_CRUSHING, OffSkills)
+    -- On a melee hit this spell may cast Furious Assault on target of attack (about 2 times a minute)
+    AddProc(Target, 3, 10)
 end
 
-function proc(Caster, Target, Type, Def, Offskills, DmgType, MinVal, MaxVal)
-	if Type == 3 then
-	ProcDamage(Caster, Target, "Furious Assault", DmgType, DmgMin, DmgType)	
-end
-
+function proc(Caster, Target, Type, Def, OffSkills, DmgType, MinVal, MaxVal)
+    if Type == 3 and Target ~= nil and IsAlive(Target) and MinVal ~= nil then
+        ProcDamage(Caster, Target, "Furious Assault", DmgType, MinVal, MaxVal or MinVal)
+    end
 end
 
 function remove(Caster, Target)
+    RemoveSpellBonus(Target)
     RemoveSkillBonus(Target)
-	RemoveProc(Target)
+    RemoveProc(Target)
 end

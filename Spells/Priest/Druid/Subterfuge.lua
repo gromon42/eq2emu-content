@@ -27,8 +27,10 @@ end
 
 function endroot(Caster, Target)
     --Casts RootImmunity on target.
-    Spell = GetSpell(5504, GetSpellTier())
-	CastCustomSpell(Spell, Caster, Target)
+    Spell = GetSpell(5504, 1)
+	if Spell ~= nil then
+		CastCustomSpell(Spell, Caster, Target)
+	end
     
     --Cancels Subterfuge
     CancelSpell()

@@ -12,3 +12,8 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
+    -- Inflicts 84 - 140 mental damage on targets in Area of Effect
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+end

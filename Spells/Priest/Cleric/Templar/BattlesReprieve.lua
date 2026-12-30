@@ -8,7 +8,7 @@
 
 function cast(Caster, Target)
 Resurrect(15, 15, 1)
-    Say(Caster, "2 subspells needed")
+    -- Say(Caster, "2 subspells needed")
 
 end
 -- Applies Battle's Reprieve on termination.  Lasts for 1 minute.

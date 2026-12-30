@@ -12,3 +12,11 @@
 * While this spell is in effect, enemies may take Disease damage when they hit you.
 --]]
 
+
+function cast(Caster, Target)
+    BreatheUnderwater(Target, true)
+end
+
+function remove(Caster, Target)
+    BreatheUnderwater(Target, false)
+end

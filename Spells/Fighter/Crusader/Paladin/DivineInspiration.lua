@@ -22,7 +22,7 @@ function proc(Caster, Target, Type, DmgType, MinVal, MaxVal)
 
         --     Inflicts 17 - 28 divine damage on target
         --         If target is undead
-        Say(Caster, "Not Implemented: Bonus damage to undead")
+        -- Say(Caster, "Not Implemented: Bonus damage to undead")
     end
 end
 

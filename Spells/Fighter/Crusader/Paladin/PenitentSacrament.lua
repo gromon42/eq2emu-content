@@ -6,12 +6,26 @@
                    : 
 --]]
 
---[[ Info from spell_display_effects (remove from script when done)
+-- % of the healed one's max health. Not a group spell, so SpellHealPct heals only the spawn given; dead ones are
+-- skipped (a failed heal would fall back to the spell's own targets)
+local function HealPct(Spawn, MinPct, MaxPct)
+    if Spawn == nil or not IsAlive(Spawn) or MinPct == nil then
+        return
+    end
+    local Pct = MinPct
+    if MaxPct ~= nil and MaxPct > MinPct then
+        Pct = MinPct + math.random() * (MaxPct - MinPct)
+    end
+    SpellHealPct("Heal", Pct, false, false, Spawn, 1, true)
+end
 
-*Heals caster for 31.6 - 38.6% of max health
-	*This effect cannot be critically applied.
-*Increases Max Health of caster by 124.4
-*The healing of this spell cannot be modified except by direct means
+function cast(Caster, Target, MaxHealth, HealMin, HealMax)
+    -- Increases Max Health of caster
+    AddSpellBonus(Target, 606, MaxHealth)
+    -- Heals caster for a % of max health; cannot be critical or modified
+    HealPct(Caster, HealMin, HealMax)
+end
 
---]]
-
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+end

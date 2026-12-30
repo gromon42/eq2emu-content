@@ -21,7 +21,8 @@ SpellDamage(Target, DmgType, MinVal, MaxVal)
 --     Slows target by 37.7%
 --     5% chance to dispel when target receives hostile action
 --     5% chance to dispel when target takes damage
-    SetSpeedMultiplier(Target, Snare)
+    SetSpellSnareValue(Snare, Target)
+    AddControlEffect(Target, 11)
     AddProc(Target, 2, 5.0)
 
 end
@@ -33,7 +34,6 @@ function proc(Caster, Target, Type)
 end
 
 function remove(Caster, Target)
-    -- code to remove the spell
-    SetSpeedMultiplier(Target, 1.0)
+    RemoveControlEffect(Target, 11)
 
 end

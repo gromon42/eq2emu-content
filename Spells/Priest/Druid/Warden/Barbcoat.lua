@@ -13,3 +13,17 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
+    AddProc(Target, 4, 100)
+end
+
+function proc(Caster, Target, Type, DmgType, MinVal, MaxVal)
+    if Type == 4 then
+        ProcDamage(Caster, Target, "Thorns", DmgType, MinVal, MaxVal)
+    end
+end
+
+function remove(Caster, Target)
+    RemoveProc(Target)
+end

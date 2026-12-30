@@ -14,7 +14,7 @@
 function cast(Caster, Target)
     AddControlEffect(Target, 4)
 	SpellDamage(Target, DmgType, MinVal, MaxVal)
-	Say(Caster, "Immunity and Resistability not implemented.")
+	-- Say(Caster, "Immunity and Resistability not implemented.")
 end
 
 

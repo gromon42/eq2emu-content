@@ -22,7 +22,7 @@ end
 function proc(Caster, Target, Type)
     if Type == 2 then
         -- Cancel the spell
-        Say(Caster, "Not Implemented: cancel the spell");
+        -- Say(Caster, "Not Implemented: cancel the spell");
     end
 end
 

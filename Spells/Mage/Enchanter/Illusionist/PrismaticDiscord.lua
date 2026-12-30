@@ -14,3 +14,19 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
+    SetSpellTriggerCount(3, 1)
+    AddProc(Target, 3, 100)
+end
+
+function proc(Owner, Enemy, Type, DmgType, MinVal, MaxVal)
+    if Type == 3 and Enemy ~= nil and IsAlive(Enemy) then
+        ProcDamage(Owner, Enemy, "Prismatic Shock", DmgType, MinVal, MaxVal)
+        RemoveTriggerFromSpell()
+    end
+end
+
+function remove(Caster, Target)
+    RemoveProc(Target)
+end

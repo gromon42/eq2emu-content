@@ -7,11 +7,9 @@
 --]]
 
 function cast(Caster, Target, Defense)
-    -- Increases Defense of group members (AE)
-    AddSkillBonus(Target, 609880714, Defense)
+    AddSkillBonus(Target, GetSkillIDByName("Defense"), Defense)
 end
 
-function remove(Caster, Target, Defense)
-    RemoveSkillBonus(Caster)
+function remove(Caster, Target)
+    RemoveSkillBonus(Target)
 end
-

@@ -8,7 +8,7 @@
 
 function cast(Caster, Target)
     -- code to cast the spell
-    Say(Caster, "Whoops! Guess this is not implemented yet!")
+    -- Say(Caster, "Whoops! Guess this is not implemented yet!")
 
 -- Info from spell_display_effects (remove from script when done)
 -- When target falls below 30% health this spell will cast Frost Ward on target.  Lasts for 12.0 seconds.  

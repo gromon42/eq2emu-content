@@ -21,7 +21,7 @@ function precast(Caster, Target)
 end
 
 function cast(Caster, Target, Triggers)
-    Say(Caster, "Procs need work")
+    -- Say(Caster, "Procs need work")
 SetSpellTriggerCount(Triggers, 1)
 AddProc(Target, 16, 100)
 AddProc(Target, 17, 100)

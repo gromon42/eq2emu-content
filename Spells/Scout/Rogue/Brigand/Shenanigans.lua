@@ -14,7 +14,7 @@
 --     Grants a total of 1 trigger of the spell.
 
 function cast(Caster, Target, SkillAmt, DmgType, MinVal, MaxVal, Triggers)
-    Say(Caster, "Threat Position not implemented.")
+    -- Say(Caster, "Threat Position not implemented.")
 	AddSkillBonus(Target, GetSkillIDByName("Defense"), SkillAmt)
     AddSkillBonus(Target, GetSkillIDByName("Parry"), SkillAmt)
     AddControlEffect(Target, 4)

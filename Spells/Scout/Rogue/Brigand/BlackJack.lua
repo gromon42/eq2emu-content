@@ -13,3 +13,18 @@
 -- Roots target
 --     If Target is not Epic
 -- Resistibility increases against targets higher than level 29.
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
+    -- Inflicts crushing damage on target
+    if MinVal ~= nil then
+        SpellDamage(Target, DmgType, MinVal, MaxVal)
+    end
+    -- Roots target, if Target is not Epic ("prevents changing direction" is part of the root here)
+    if not IsEpic(Target) then
+        AddControlEffect(Target, 5)
+    end
+end
+
+function remove(Caster, Target)
+    RemoveControlEffect(Target, 5)
+end

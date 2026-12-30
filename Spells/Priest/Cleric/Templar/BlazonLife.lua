@@ -23,3 +23,7 @@
 -- Resurrects target with 15% health and power
 -- If outside an arena
 -- If outside an arena
+
+function cast(Caster, Target)
+    Resurrect(15, 15, 1, nil, "", 0, 0, 130199, 1)
+end

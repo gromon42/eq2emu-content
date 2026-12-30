@@ -10,7 +10,7 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal)
     Level = GetLevel(Caster)
     SpellLevel = 22
     Mastery = SpellLevel + 10
-    StatBonus = GetStr(Caster) / 10
+    StatBonus = 0 -- stats-scripts: was GetStr(Caster) / 10; the server adds the stat bonus now
         
     if Level < Mastery then
         LvlBonus = Level - SpellLevel
@@ -22,6 +22,6 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal)
     MinDmg = MinVal + math.floor(DmgBonus * 2.5)
     
     SpellDamage(Target, DmgType, MinDmg, MaxDmg)
-    Say(Caster, "Slow not implemented")
+    -- Say(Caster, "Slow not implemented")
 
 end

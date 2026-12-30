@@ -11,7 +11,7 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal, Triggers)
     AddProc(Target, 4, 5)
 
     --         Grants a total of 5 triggers of the spell.
-    SetSpellTriggerCount(Triggers, 1)
+    SetSpellTriggerCount(Triggers or 5, 1)
 end
 
 function proc(Caster, Target, Type, DmgType, MinVal, MaxVal, Triggers)

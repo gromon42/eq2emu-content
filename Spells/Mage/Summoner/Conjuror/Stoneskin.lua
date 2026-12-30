@@ -12,7 +12,7 @@ end
 function cast(Caster, Target, Hate)
 	AddWard(0,0,0,0,0,0,0,3)
 	AddHate(Caster, Target, Hate, 1)
-	Say(Caster, "Should proc 'Settle' for the hate component")
+	-- Say(Caster, "Should proc 'Settle' for the hate component")
 -- Will absorb all damage.  This spell will absorb a total of 3 attacks.
 -- Applies Settle.
 -- Decreases Threat to targets in Area of Effect by 694 

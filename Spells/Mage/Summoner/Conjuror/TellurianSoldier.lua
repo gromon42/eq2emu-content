@@ -12,3 +12,14 @@
 
 --]]
 
+
+function cast(Caster, Target, PetID)
+    SummonPet(Caster, PetID)
+end
+
+function remove(Caster, Target)
+    local Pet = GetPet(Caster)
+    if Pet ~= nil then
+        DismissPet(Pet)
+    end
+end

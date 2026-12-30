@@ -14,17 +14,15 @@
 --     Except Epic
 
 
-function cast(Caster, Target, Timer)
-if not IsEpic(Target) then
-        --Knockback(Caster, Target, Timer)
+function cast(Caster, Target)
+    if not IsEpic(Target) then
         PlayAnimation(Target, 72)
-		AddControlEffect(Target, 4)
+        AddControlEffect(Target, 4)
         BlurVision(Target, 1.0)
-        AddSpellTimer(Timer, "RemoveStunBlur")
     end
 end
 
-function RemoveStunBlur(Caster, Target)
+function remove(Caster, Target)
     RemoveControlEffect(Target, 4)
     BlurVision(Target, 0)
 end

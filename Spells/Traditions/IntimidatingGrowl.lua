@@ -10,5 +10,5 @@
 -- Increases Defense of target by 0.0
 
 function cast(Caster, Target)
-    Say(Target, "Hah, nice try! That's not implemented yet!")
+    -- Say(Target, "Hah, nice try! That's not implemented yet!")
 end

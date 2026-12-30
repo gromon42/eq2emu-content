@@ -14,3 +14,13 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgPct, Mit)
+    Interrupt(Caster, Target)
+    AddSpellBonus(Target, 201, Mit)
+    AddSpellBonus(Target, 202, Mit)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+end

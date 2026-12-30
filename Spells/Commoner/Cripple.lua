@@ -7,19 +7,18 @@
 --]]
 
 function cast(Caster, Target, Snare)
-    local Slow = 1.0 - Snare
-	SetSpeedMultiplier(Target, Slow)
-	AddProc(Target, 1, 5)
-	AddProc(Target, 15, 5)
+	SetSpellSnareValue(Snare, Target)
+	AddControlEffect(Target, 11)
+	AddProc(Target, 2, 5)
 end
 
-function proc(Caster, Target, Type, SlowMod)
-	if type == 1 or type == 15 then
+function proc(Caster, Target, Type)
+	if Type == 2 then
 		CancelSpell()
-			end
+	end
 end
 
 function remove(Caster, Target)
-	SetSpeedMultiplier(Target, 1)
+	RemoveControlEffect(Target, 11)
 	RemoveProc(Target)
 end

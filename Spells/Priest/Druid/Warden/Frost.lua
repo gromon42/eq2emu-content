@@ -14,3 +14,10 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal, DmgType2, MinVal2, MaxVal2)
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+    if MinVal2 ~= nil and GetRaceBaseType(Target) == 250 then
+        SpellDamage(Target, DmgType2, MinVal2, MaxVal2)
+    end
+end

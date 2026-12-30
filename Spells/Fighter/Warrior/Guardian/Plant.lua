@@ -10,8 +10,12 @@
 -- Forces targets in Area of Effect to change their selected target to caster.
 -- Increases Threat to targets in Area of Effect by 44 
 -- Prevents targets in Area of Effect from changing targets
-function cast(Caster, Target, AddHate)
-    AddHate(Caster, Target, AddHate, 1)
-    Say(Caster, "Missing forced aggro")
-
+function cast(Caster, Target, Hate)
+    -- Forces targets in Area of Effect to change their selected target to caster
+    if Target ~= nil and GetID(Target) ~= GetID(Caster) and IsAlive(Target) and not IsPlayer(Target) then
+        SetTarget(Target, Caster)
+    end
+    -- Increases Threat to targets in Area of Effect
+    AddHate(Caster, Target, Hate, 1)
+    -- "Prevents targets from changing targets": needs the server (target lock), not in the script
 end

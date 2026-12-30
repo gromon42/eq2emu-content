@@ -14,7 +14,7 @@
 function cast(Caster, Target)
     AddProc(Caster, 5, 100)
     AddSpellBonus(Caster, 664, 10)
-    Say(Caster, "spell bonus 664 temporarily")
+    -- Say(Caster, "spell bonus 664 temporarily")
 end
 
 function proc(Caster, Target, DmgType, Dmg, Hate)

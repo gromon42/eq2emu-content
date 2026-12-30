@@ -7,7 +7,7 @@
 --]]
 
 function cast(Caster, Target, Def, OffSkills, ProcDmgType, ProcDmgMin, ProcDmgMax)
-        Say(Caster, "potency and Stoneskin/deathprevention/avoid not implemented.")
+        -- Say(Caster, "potency and Stoneskin/deathprevention/avoid not implemented.")
 
 -- Decreases Defense of caster by 1.8
     AddSkillBonus(Target, GetSkillIDByName("Defense"), Def)

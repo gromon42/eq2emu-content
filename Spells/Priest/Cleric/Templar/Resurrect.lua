@@ -15,6 +15,6 @@
 
 function cast(Caster, Target)
 Resurrect(15, 15, 1)
-    Say(Caster, "Subspells needed")
+    -- Say(Caster, "Subspells needed")
 
 end

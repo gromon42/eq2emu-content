@@ -27,3 +27,7 @@
 
 --]]
 
+
+function cast(Caster, Target)
+    Resurrect(15, 15, 1, nil, "", 0, 0, 5162, 1)
+end

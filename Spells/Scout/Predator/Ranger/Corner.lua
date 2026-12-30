@@ -12,3 +12,12 @@
 
 --]]
 
+
+function cast(Caster, Target, Def)
+    -- Decreases Defense of target by 8.9
+    AddSkillBonus(Target, GetSkillIDByName("Defense"), Def)
+end
+
+function remove(Caster, Target)
+    RemoveSkillBonus(Target)
+end

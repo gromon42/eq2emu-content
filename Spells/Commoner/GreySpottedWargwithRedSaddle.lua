@@ -20,7 +20,7 @@ function cast(Caster, Target, Speed)
 -- Summons a mount
 SetMount(Caster, 7218)
 SetMountColor(Caster, 255, 255, 255, 255, 0, 0)
-    Say(Caster, "Model might not be accurate")
+    -- Say(Caster, "Model might not be accurate")
 
 --Increases your ground speed by 130%
     AddSpellBonus(Caster, 611, Speed)

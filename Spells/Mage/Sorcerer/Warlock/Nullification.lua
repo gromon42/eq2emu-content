@@ -16,3 +16,17 @@
 
 --]]
 
+
+function cast(Caster, Target, HateA, HateB)
+    Interrupt(Caster, Target)
+    if HateA ~= nil and HateB ~= nil then
+        AddHate(Caster, Target, math.random(math.min(HateA, HateB), math.max(HateA, HateB)), 1)
+    end
+    if not IsEpic(Target) then
+        AddControlEffect(Target, 3, 1)
+    end
+end
+
+function remove(Caster, Target)
+    RemoveControlEffect(Target, 3, 1)
+end

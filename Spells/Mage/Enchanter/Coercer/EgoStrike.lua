@@ -13,3 +13,8 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
+    Interrupt(Caster, Target)
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+end

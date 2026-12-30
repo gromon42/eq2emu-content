@@ -13,3 +13,12 @@
 
 --]]
 
+
+function cast(Caster, Target, Mit, DmgType, MinVal, MaxVal)
+    AddSpellBonus(Target, 202, Mit)
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+end

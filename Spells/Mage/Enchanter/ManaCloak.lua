@@ -13,7 +13,7 @@
 
 function cast(Caster, Target, Pwr)
 	AddProc(Target, 15, 100, nil, 1)
-		Say(Caster, "need to pass Breeze for the heal name")
+		-- Say(Caster, "need to pass Breeze for the heal name")
 		SetSpellTriggerCount(3, 1)
 end
 

@@ -17,7 +17,7 @@
 --     Inflicts 39 - 65 mental damage on target
 
 function cast(Caster, Target, Agi, Avoid, Phys, EleMit, DmgType, MinVal, MaxVal)
-        Say(Caster, "Fervor not Implemented")
+        -- Say(Caster, "Fervor not Implemented")
 
 AddSpellBonus(Caster, 2, Agi)
     AddSpellBonus(Caster, 696, Avoid)

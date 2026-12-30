@@ -6,10 +6,14 @@
                    : 
 --]]
 
---[[ Info from spell_display_effects (remove from script when done)
+local function Roll(MinVal, MaxVal)
+    if MaxVal == nil or MaxVal <= MinVal then
+        return MinVal
+    end
+    return math.random(math.floor(MinVal), math.floor(MaxVal))
+end
 
-*Interrupts target
-*Inflicts 68 - 114 divine damage on target
-
---]]
-
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
+    Interrupt(Caster, Target)
+    SpellDamage(Target, DmgType, Roll(MinVal, MaxVal))
+end

@@ -11,12 +11,11 @@
 -- Grants Fish Vision to group members (AE)
 
 function cast(Caster, Target)
-SetVision(Target, 4)
-    Say(Caster, "See Invis Not Implemented.")
-
+    SetSeeInvis(Target, 1)
+    SetVision(Target, 4)
 end
 
-
 function remove(Caster, Target)
-SetVision(Target, 0)
+    SetSeeInvis(Target, 0)
+    SetVision(Target, 0)
 end

@@ -12,7 +12,7 @@
 
 function cast(Caster, Target, Hate)
     AddSpellBonus(Target, 624, Hate)
-    Say(Caster, "Threat Position not implemented.")
+    -- Say(Caster, "Threat Position not implemented.")
 
 end
 

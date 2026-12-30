@@ -7,23 +7,27 @@
 --]]
 
 function cast(Caster, Target, DmgType, MinVal, MaxVal)
-    -- Inflicts 54 - 90 melee damage on target
     if MaxVal ~= nil and MinVal < MaxVal then
         SpellDamage(Target, DmgType, math.random(MinVal, MaxVal))
     else
         SpellDamage(Target, DmgType, MinVal)
     end
-
     if not IsEpic(Target) then
-        Knockback(Caster, Target, 4000)
-        BlurVision(Target, 1.0)
-        AddControlEffect(Target, 4)
-        AddSpellTimer(1500, "RemoveKnockback")
+        Knockback(Caster, Target, 1500)
+        ApplyKnockdown(Caster, Target, 15)
     end
 end
 
-function RemoveKnockback(Caster, Target)
-    BlurVision(Target, 0.0)
-    RemoveControlEffect(Target, 4)
+-- Knockdown 5001 (stun and blur, not on epic targets) cast with this art's duration in tenths of a second:
+-- the art itself has no duration, so an effect put on the target in cast() would end at once
+function ApplyKnockdown(Caster, Target, Tenths)
+    if Caster == nil or Target == nil or not IsAlive(Target) or IsEpic(Target) then
+        return
+    end
+    local Spell = GetSpell(5001, 1)
+    if Spell ~= nil then
+        SetSpellData(Spell, "duration1", Tenths)
+        SetSpellData(Spell, "duration2", Tenths)
+        CastCustomSpell(Spell, Caster, Target)
+    end
 end
-

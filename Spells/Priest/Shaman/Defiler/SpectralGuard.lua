@@ -12,3 +12,11 @@
 
 --]]
 
+
+function cast(Caster, Target, Ward)
+    AddWard(Ward)
+end
+
+function remove(Caster, Target)
+    RemoveWard()
+end

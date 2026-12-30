@@ -14,3 +14,12 @@
 
 --]]
 
+
+function cast(Caster, Target, Mit)
+    -- Increases Mitigation of group members (AE) vs noxious damage
+    AddSpellBonus(Target, 202, Mit)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+end

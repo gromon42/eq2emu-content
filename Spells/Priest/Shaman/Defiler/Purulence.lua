@@ -6,20 +6,18 @@
                    : 
 --]]
 
-function cast(Caster, Target)
-    -- code to cast the spell
-    Say(Caster, "Whoops! Guess this is not implemented yet!")
-
--- Info from spell_display_effects (remove from script when done)
--- Wards group members (AE) collectively against 1528 total points of all damage
-
-end
-
-function tick(Caster, Target)
-    -- code to process each call_frequency (tick) set in spell_tiers
+function cast(Caster, Target, Ward)
+    if Ward == nil then
+        return
+    end
+    local Count = 1
+    local Targets = GetSpellTargets()
+    if Targets ~= nil and #Targets > 0 then
+        Count = #Targets
+    end
+    AddWard(math.floor(Ward / Count))
 end
 
 function remove(Caster, Target)
-    -- code to remove the spell
+    RemoveWard()
 end
-

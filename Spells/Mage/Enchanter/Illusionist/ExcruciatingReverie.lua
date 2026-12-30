@@ -12,3 +12,11 @@
 
 --]]
 
+
+function cast(Caster, Target, Power)
+    SpellHeal("Power", Power, Power, Caster)
+end
+
+function tick(Caster, Target, Power)
+    SpellHeal("Power", Power, Power, Caster)
+end

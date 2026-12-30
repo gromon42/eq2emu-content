@@ -11,20 +11,14 @@
 
 
 function cast(Caster, Target, WardValue, MitValue)
-    -- Wards group members (AE) against 4 points of physical damage
-    AddWard(WardValue)
-
-    -- Increases Mitigation of group members (AE) vs physical damage by 93
-    --     If not fighter
-    local group = GetGroup(Caster)
-    if group ~= nil then
-        for key, value in pairs(group) do
-            if value and GetArchetypeName(value) ~= "fighter" then
-                -- AddSpellBonus(value, 204, MitValue)
-                -- AddSpellBonus(value, 205, MitValue)
-                -- AddSpellBonus(value, 206, MitValue)
-            end
-        end
+    -- Wards group members (AE) against physical damage (one ward for every target of the spell)
+    if GetID(Target) == GetID(Caster) then
+        AddWard(WardValue, 0, 1)
+    end
+    -- Increases Mitigation of group members (AE) vs physical damage, if not fighter
+    local arch = GetArchetypeName(Target)
+    if arch == nil or string.lower(arch) ~= "fighter" then
+        AddSpellBonus(Target, 200, MitValue)
     end
 end
 

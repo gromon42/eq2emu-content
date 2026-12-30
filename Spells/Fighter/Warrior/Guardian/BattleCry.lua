@@ -8,7 +8,9 @@
 
 function cast(Caster, Target, Mit, Sta)
     AddSpellBonus(Target, 200, Mit)
-    AddSpellBonus(Target, 1, Sta)
+    if Sta ~= nil then
+        AddSpellBonus(Target, 1, Sta)
+    end
 end
 
 function remove(Caster, Target)

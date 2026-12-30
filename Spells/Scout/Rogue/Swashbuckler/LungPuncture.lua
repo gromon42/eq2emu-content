@@ -16,7 +16,7 @@ end
 function cast(Caster, Target, DmgType, MinVal, MaxVal, Strike, Skill)
         SpellDamage(Target, DmgType, MinVal, MaxVal)
 -- Decreases strikethrough chance of target by 5.8%.    
-AddSpellBonus(Target, 680, Strike)
+-- AddSpellBonus(Target, 680, Strike): strikethrough is not a 2006 stat, removed
 -- Decreases Slashing, Crushing, Piercing, Ranged, Focus, Disruption, Subjugation and Ordination of target by 56.5
     AddSkillBonus(Target, GetSkillIDByName("Crushing"), Skill)
     AddSkillBonus(Target, GetSkillIDByName("Piercing"), Skill)

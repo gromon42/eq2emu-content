@@ -10,5 +10,5 @@
 -- Must not be targeted by an enemy
 
 function cast(Caster, Target)
-    Say(Caster, "Destroying not implemented yet")
+    -- Say(Caster, "Destroying not implemented yet")
 end

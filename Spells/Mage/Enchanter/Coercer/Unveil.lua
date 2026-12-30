@@ -11,7 +11,7 @@
 function cast(Caster, Target)
 	SetSeeInvis(Target,1)
 	SetVision(Target, 1)
-    Say(Caster, "may be the wrong vision set")
+    -- Say(Caster, "may be the wrong vision set")
 
 end
 

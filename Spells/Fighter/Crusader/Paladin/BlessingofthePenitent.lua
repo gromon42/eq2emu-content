@@ -6,11 +6,15 @@
                    : 
 --]]
 
---[[ Info from spell_display_effects (remove from script when done)
+function cast(Caster, Target, Sta, Str, Mit)
+    AddSpellBonus(Target, 1, Sta)
+    AddSpellBonus(Target, 0, Str)
+    -- Increases Mitigation of caster vs elemental, noxious and arcane damage
+    AddSpellBonus(Target, 201, Mit)
+    AddSpellBonus(Target, 202, Mit)
+    AddSpellBonus(Target, 203, Mit)
+end
 
-*Increases STA of caster by 5.4
-*Increases STR of caster by 12.7
-*Increases Mitigation of caster vs elemental, noxious and arcane damage by 345
-
---]]
-
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+end

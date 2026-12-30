@@ -11,22 +11,17 @@
 --         This effect cannot be critically applied.
 --     This effect can only trigger once every 0.2 seconds.
 
-function cast(Caster, Target, pctHealMin, pctHealMax, Chance)
-	AddProc(Caster, 16, Chance)
-    Say(Caster, "trigger limit not implemented. this spell also no longer has higher level versions, it scales instead and heals for a formula based amount.")
+function cast(Caster, Target, HealMin, HealMax, Chance)
+    -- "when damaged with a melee weapon": 16 fires only for player attackers until the server fix, so 15 (damaged)
+    AddProc(Caster, 15, Chance or 33)
 end
 
-function proc(Caster, Target, Type, pctHealMin, pctHealMax, Chance)
-	local Val1 = pctHealMin
-	local Val2 = pctHealMax
-	local HealAmt = randomFloat(Val1, Val2)
-		SpellHealPct("Heal", HealAmt, false, true, Caster, 1, true, "Adrenal Flow")
-end
-
-function randomFloat(Val1, Val2)
-    return Val1 + math.random()  * (Val2 - Val1);
+function proc(Caster, Target, Type, HealMin, HealMax, Chance)
+    if Type == 15 then
+        SpellHeal("Heal", HealMin, HealMax, Caster, 0, 0, "Adrenal Flow")
+    end
 end
 
 function remove(Caster, Target)
-	RemoveProc(Target)
+    RemoveProc(Caster)
 end

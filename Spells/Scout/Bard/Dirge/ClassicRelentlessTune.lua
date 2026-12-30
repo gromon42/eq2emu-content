@@ -13,3 +13,12 @@
 
 --]]
 
+
+function cast(Caster, Target, Multi)
+    -- Increases Multi Attack of group members (AE) by 11.2 (Fervor is not from 2006)
+    AddSpellBonus(Target, 641, Multi)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+end

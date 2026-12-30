@@ -13,3 +13,15 @@
 
 --]]
 
+
+function cast(Caster, Target, Stat, Avoid)
+    -- Increases STR and AGI of group members (AE) by 16.9
+    AddSpellBonus(Target, 0, Stat)
+    AddSpellBonus(Target, 2, Stat)
+    -- Adds 1.4% to base avoidance.
+    AddSpellBonus(Target, 696, Avoid)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+end

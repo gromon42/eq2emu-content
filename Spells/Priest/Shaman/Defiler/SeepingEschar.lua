@@ -12,3 +12,19 @@
 
 --]]
 
+
+function cast(Caster, Target, Ward)
+    if Ward == nil then
+        return
+    end
+    local Count = 1
+    local Targets = GetSpellTargets()
+    if Targets ~= nil and #Targets > 0 then
+        Count = #Targets
+    end
+    AddWard(math.floor(Ward / Count))
+end
+
+function remove(Caster, Target)
+    RemoveWard()
+end

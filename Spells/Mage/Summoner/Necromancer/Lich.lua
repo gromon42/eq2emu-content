@@ -17,7 +17,7 @@ function cast(Caster, Target, Pwr, DmgType, Dmg, HealAmt, Illu)
 	SetIllusion(Target, Illu)
 	AddProc(Target, 5, 100)
 	SpellHeal("Power", Pwr)
-	Say(Caster, "Need % of power and no crits for the spellheal")
+	-- Say(Caster, "Need % of power and no crits for the spellheal")
 end
 
 function tick(Caster, Target, Pwr, DmgType, Dmg, HealAmt, Illu)

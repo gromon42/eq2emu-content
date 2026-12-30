@@ -10,7 +10,7 @@
 -- Inflicts 249 - 415 melee damage on target
 
 function cast(Caster, Target, DmgType, MinVal, MaxVal)
-	Say(Caster, "This spell cannot be parried, riposted, blocked, or deflected. if you see this happen, bug report it.")
+	-- Say(Caster, "This spell cannot be parried, riposted, blocked, or deflected. if you see this happen, bug report it.")
 	Interrupt(Caster, Target)
 	SpellDamage(Target, DmgType, MinVal, MaxVal)
 end

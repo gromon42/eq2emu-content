@@ -12,3 +12,7 @@
 
 --]]
 
+
+function cast(Caster, Target, Power)
+    SpellHeal("Power", Power, Power, Caster)
+end

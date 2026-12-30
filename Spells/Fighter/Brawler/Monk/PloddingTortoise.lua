@@ -7,6 +7,9 @@
 --]]
 
 function cast(Caster, Target, DmgType, MinVal, MaxVal)
+    if MinVal == nil or MaxVal == nil then
+        return
+    end
     Level = GetLevel(Caster)
     SpellLevel = 25
     Mastery = SpellLevel + 10

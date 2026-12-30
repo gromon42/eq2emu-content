@@ -26,7 +26,7 @@ function cast(Caster, Target, Stat, Avoid, Resist)
     AddSpellBonus(Target, 203, Resist)
 
     -- Grants See Stealth to caster
-    Say(Caster, "Not Implemented: see stealth")
+    -- Say(Caster, "Not Implemented: see stealth")
 end
 
 function remove(Caster, Target)

@@ -12,9 +12,8 @@
 
 
 function cast(Caster, Target, Dmg, SlowAmt, Mit)
-local Slow = 100 - SlowAmt
     AddSpellBonus(Target, 685, Dmg)
-	SetSpeedMultiplier(Target, Slow)
+	SetSpeedMultiplier(Target, SlowAmt) -- above 1: slowed by this percent
     AddSpellBonus(Target, 200, Mit)
 
 end

@@ -10,5 +10,5 @@
 
 function cast(Caster, Target, DmgType, MinVal, MaxVal)
 SpellDamage(Target, DmgType, MinVal, MaxVal)
-    Say(Caster, "May need dmg formula")
+    -- Say(Caster, "May need dmg formula")
 end

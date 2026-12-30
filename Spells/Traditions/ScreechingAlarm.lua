@@ -11,5 +11,5 @@
 -- Increases Crushing, Piercing, Slashing, Ranged and Defense of group members (AE) by 0.0
 
 function cast(Caster, Target)
-    Say(Target, "Hah, nice try! That's not implemented yet!")
+    -- Say(Target, "Hah, nice try! That's not implemented yet!")
 end

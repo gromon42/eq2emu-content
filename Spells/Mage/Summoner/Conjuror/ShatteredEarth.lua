@@ -16,7 +16,7 @@ if not IsEpic(Target) then
         AddControlEffect(Target, 3)
 end
 end
-function tick(Caster, Target, Dmgtype, MinVal, MaxVal)
+function tick(Caster, Target, DmgType, MinVal, MaxVal)
 -- Inflicts 211 - 258 magic damage on target encounter instantly and every second  
 SpellDamage(Target, DmgType, MinVal, MaxVal)
 end

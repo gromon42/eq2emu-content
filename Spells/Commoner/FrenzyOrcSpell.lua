@@ -14,7 +14,7 @@
         end
         
     function proc(Caster, Target, Type)
-        if Type == 15 then Say(Caster, "Test")
+        if Type == 15 then -- Say(Caster, "Test")
             end
     end
     

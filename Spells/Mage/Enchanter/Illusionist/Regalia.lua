@@ -14,7 +14,7 @@
 -- Resistibility increases against targets higher than level 29.
 function cast(Caster, Target)
     AddControlEffect(Target, 1)
-    Say(Caster, "Resistability + immunity not implemented")
+    -- Say(Caster, "Resistability + immunity not implemented")
 end
 
 function remove(Caster, Target)

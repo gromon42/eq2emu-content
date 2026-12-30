@@ -18,7 +18,8 @@ function cast(Caster, Target, Hate, Snare)
     AddHate(Caster, Target, Hate, 1)
 
     -- Slows targets in Area of Effect by 31.5%
-    SetSpeedMultiplier(Target, (100 - Snare))
+    SetSpellSnareValue(Snare, Target)
+    AddControlEffect(Target, 11)
 
     -- 10% chance to dispel when target receives hostile action
     -- 10% chance to dispel when target takes damage
@@ -27,11 +28,12 @@ end
 
 function proc(Caster, Target, Type)
     if Type == 2 then
-        Say(Caster, "Not Implemented: cancel spell")
+        CancelSpell()
     end
 end
 
 function remove(Caster, Target)
     RemoveControlEffect(Target, 2)
-    SetSpeedMultiplier(Target, 1.0)
+    RemoveControlEffect(Target, 11)
+    RemoveProc(Target)
 end

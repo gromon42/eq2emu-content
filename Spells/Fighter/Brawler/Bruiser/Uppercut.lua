@@ -14,14 +14,21 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal)
         SpellDamage(Target, DmgType, MinVal)
     end
     if not IsEpic(Target) then
-        AddControlEffect(Target, 4)
-        BlurVision(Target, 1.0)
-        Knockback(Caster, Target, 1500)
-        AddSpellTimer(1500, "RemoveKnockdown")
+        Knockback(Caster, Target, 2500)
+        ApplyKnockdown(Caster, Target, 25)
     end
 end
 
-function RemoveKnockdown(Caster, Target)
-    RemoveControlEffect(Target, 4)
-    BlurVision(Target, 0.0)
+-- Knockdown 5001 (stun and blur, not on epic targets) cast with this art's duration in tenths of a second:
+-- the art itself has no duration, so an effect put on the target in cast() would end at once
+function ApplyKnockdown(Caster, Target, Tenths)
+    if Caster == nil or Target == nil or not IsAlive(Target) or IsEpic(Target) then
+        return
+    end
+    local Spell = GetSpell(5001, 1)
+    if Spell ~= nil then
+        SetSpellData(Spell, "duration1", Tenths)
+        SetSpellData(Spell, "duration2", Tenths)
+        CastCustomSpell(Spell, Caster, Target)
+    end
 end

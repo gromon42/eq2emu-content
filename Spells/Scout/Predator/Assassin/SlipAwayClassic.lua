@@ -15,3 +15,14 @@
 
 --]]
 
+
+function cast(Caster, Target)
+    -- Grants See Invisibility and stealth to caster
+    SetSeeInvis(Target, 1)
+    Stealth(1)
+end
+
+function remove(Caster, Target)
+    RemoveStealth()
+    SetSeeInvis(Target, 0)
+end

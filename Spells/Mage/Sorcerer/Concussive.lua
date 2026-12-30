@@ -12,5 +12,5 @@
 function cast(Caster, Target, HateLow, HateHigh)
     Interrupt(Caster, Target)
 AddHate(Caster, Target, math.random(HateLow, HateHigh), 1)
-    Say(Caster, "This spell needs a formula based on level")
+    -- Say(Caster, "This spell needs a formula based on level")
 end

@@ -17,7 +17,7 @@ function cast(Caster, Target, DmgType1, MinVal1, MaxVal1, DmgType2, MinVal2, Max
     -- Applies Glorious Strike on termination.  Lasts for 2.0 seconds.
     --     Stuns target
     --         If Target is not Epic
-    Say(Caster, "Not Implemented: Stun and bonus damage to undead")
+    -- Say(Caster, "Not Implemented: Stun and bonus damage to undead")
 
     --     Inflicts 47 - 79 divine damage on target
     if MaxVal2 ~= nil and MinVal2 < MaxVal2 then

@@ -18,8 +18,11 @@ end
 
 function cast(Caster, Target, DmgType, MinVal, MaxVal, SpellLevel)
     Level = GetLevel(Caster)
+    if SpellLevel == nil then
+        SpellLevel = 41
+    end
     Mastery = SpellLevel + 27
-    StatBonus = GetStr(Caster) / 10
+    StatBonus = 0 -- stats-scripts: was GetStr(Caster) / 10; the server adds the stat bonus now
         
     if Level < Mastery then
         LvlBonus = Level - SpellLevel

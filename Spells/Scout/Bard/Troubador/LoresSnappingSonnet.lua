@@ -16,3 +16,18 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal, CastSpeed, Def)
+    -- Inflicts 14 - 23 magic damage on target
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+    -- Decreases Ability Casting Speed of target by 18.0%
+    AddSpellBonus(Target, 664, CastSpeed)
+    -- Decreases Defense of target by 5.9
+    AddSkillBonus(Target, GetSkillIDByName("Defense"), Def)
+    -- "Target will lose 11% more power / power consumed drained from health" needs the server
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+    RemoveSkillBonus(Target)
+end

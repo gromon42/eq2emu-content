@@ -13,3 +13,14 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal, DoTType, DoTMin, DoTMax)
+    -- Inflicts 42 - 71 piercing damage on target
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+    -- Inflicts 12 - 19 piercing damage on target instantly and every 4 seconds
+    SpellDamage(Target, DoTType, DoTMin, DoTMax)
+end
+
+function tick(Caster, Target, DmgType, MinVal, MaxVal, DoTType, DoTMin, DoTMax)
+    SpellDamage(Target, DoTType, DoTMin, DoTMax)
+end

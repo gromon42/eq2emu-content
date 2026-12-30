@@ -14,7 +14,7 @@
 function cast(Caster, Target, DmgType, MinVal, MaxVal, Triggers)
 	AddProc(Target, 17, 100)
 	SetSpellTriggerCount(Triggers, 1)
-    Say(Caster, "This spell may need a based on level formula. also needs a trigger to lock out proc")
+    -- Say(Caster, "This spell may need a based on level formula. also needs a trigger to lock out proc")
 
 end
 

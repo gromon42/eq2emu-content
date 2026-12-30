@@ -17,7 +17,7 @@ end
 function cast(Caster, Target, Speed, SkillAmt)
 --Summons a mount to ride    
 SetMount(Caster, 16130)
-Say(Caster, "Incorrect Model")
+-- Say(Caster, "Incorrect Model")
 
 
 

@@ -7,7 +7,7 @@
 --]]
 
 function cast(Caster, Target, DmgType1, DmgLow1, DmgHigh1, DmgType2, DmgLow2, DmgHigh2)
-    Say(Caster, "races by model type not added yet")
+    -- Say(Caster, "races by model type not added yet")
 -- Inflicts 31 - 38 cold damage on target
 -- Inflicts 31 - 38 cold damage on target
 -- If target is elemental (need to add model races first)

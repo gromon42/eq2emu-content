@@ -7,7 +7,7 @@
 --]]
 
 function cast(Caster, Target, BonusAmt)
-    Say(Caster, "This Spell costs health overtime - not implemented.")
+    -- Say(Caster, "This Spell costs health overtime - not implemented.")
   
 AddSpellBonus(Target, 200, BonusAmt)
 end

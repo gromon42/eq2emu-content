@@ -12,6 +12,6 @@
 -- Slows target by 27.0%
 
 function cast(Caster, Target)
-    Say(Caster, "Spell needs to be created")
+    -- Say(Caster, "Spell needs to be created")
 
 end

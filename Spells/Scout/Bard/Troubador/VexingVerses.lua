@@ -16,7 +16,7 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal, Debuff)
 	SpellDamage(Target, DmgType, MinVal, MaxVal)
     AddSpellBonus(Target, 664, CastSpeed)
     AddSkillBonus(Target, GetSkillIDByName("Defense"), Debuff)
-    Say(Caster, "Target will lose % more power + % of target's power consumed drained from target's health not implemented.")
+    -- Say(Caster, "Target will lose % more power + % of target's power consumed drained from target's health not implemented.")
 
 end
 
