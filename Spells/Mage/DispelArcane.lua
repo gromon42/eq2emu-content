@@ -6,10 +6,14 @@
                    :
 --]]
 
--- Dispels Levels levels of arcane beneficial effects on the target.
--- The 2006 text gives no number ("X levels"): with no Levels in spell_data the spell dispels nothing.
+-- Dispels arcane beneficial effects on the target, up to the caster's level in spell levels.
+-- The 2006 text gives no number ("X levels"); spell_data index 0, if ever set, overrides it.
 function cast(Caster, Target, Levels)
-    if DispelByType ~= nil and Levels ~= nil then
-        DispelByType(Levels, 2, Target)
+    if DispelByType == nil then
+        return
     end
+    if Levels == nil then
+        Levels = GetLevel(Caster)
+    end
+    DispelByType(Levels, 2, Target)
 end
