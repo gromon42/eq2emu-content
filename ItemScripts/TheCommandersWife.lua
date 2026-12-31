@@ -18,7 +18,7 @@ end
 
 function Page1(Item, Player)
 conversation = CreateConversation()
-if not HasQuest(Spawn,Wife) and not HasCompletedQuest(Spawn,Wife)then
+if not HasQuest(Player,Wife) and not HasCompletedQuest(Player,Wife)then
 QuestStart(Item,Player)
 end
 if GetQuestStep(Player,Wife) >=2 then
@@ -31,7 +31,7 @@ end
 function Page2(Item, Player)
 conversation = CreateConversation()
 if GetQuestStep(Player,Wife)==2 then
-    QuestStepIsComplete(Player,Wife,2)
+    SetStepComplete(Player, Wife, 2)
 end
 if GetQuestStep(Player,Wife) >=4 then
 AddConversationOption(conversation, "Entry Three","Page3")
@@ -44,7 +44,7 @@ end
 function Page3(Item, Player)
 conversation = CreateConversation()
 if GetQuestStep(Player,Wife)==4 then
-    QuestStepIsComplete(Player,Wife,4)
+    SetStepComplete(Player, Wife, 4)
 end
 if GetQuestStep(Player,Wife) >=6 then
 AddConversationOption(conversation, "Entry Four","Page4")
@@ -57,7 +57,7 @@ end
 function Page4(Item, Player)
 conversation = CreateConversation()
 if GetQuestStep(Player,Wife)==6 then
-    QuestStepIsComplete(Player,Wife,6)
+    SetStepComplete(Player, Wife, 6)
 end
 if GetQuestStep(Player,Wife) >=8 then
 AddConversationOption(conversation, "Entry Five","Page5")
@@ -70,7 +70,7 @@ end
 function Page5(Item, Player)
 conversation = CreateConversation()
 if GetQuestStep(Player,Wife)==8 then
-    QuestStepIsComplete(Player,Wife,8)
+    SetStepComplete(Player, Wife, 8)
 end
 if GetQuestStep(Player,Wife) >=10 then
 AddConversationOption(conversation, "Entry Six","Page6")
@@ -83,7 +83,7 @@ end
 function Page6(Item, Player)
 conversation = CreateConversation()
 if GetQuestStep(Player,Wife)==10 then
-    QuestStepIsComplete(Player,Wife,10)
+    SetStepComplete(Player, Wife, 10)
 end
 if GetQuestStep(Player,Wife) >=12 then
 AddConversationOption(conversation, "Entry Seven","Page7")
@@ -96,7 +96,7 @@ end
 function Page7(Item, Player)
 conversation = CreateConversation()
 if GetQuestStep(Player,Wife)==12 then
-    QuestStepIsComplete(Player,Wife,12)
+    SetStepComplete(Player, Wife, 12)
 end
 if GetQuestStep(Player,Wife) >=14 then
 AddConversationOption(conversation, "Entry Eight","Page8")
@@ -109,7 +109,7 @@ end
 function Page8(Item, Player)
 conversation = CreateConversation()
 if GetQuestStep(Player,Wife)==14 then
-    QuestStepIsComplete(Player,Wife,14)
+    SetStepComplete(Player, Wife, 14)
 end
 if GetQuestStep(Player,Wife) >=16 then
 AddConversationOption(conversation, "Entry Nine","Page9")
@@ -122,7 +122,7 @@ end
 function Page9(Item, Player)
 conversation = CreateConversation()
 if GetQuestStep(Player,Wife)==16 then
-    QuestStepIsComplete(Player,Wife,16)
+    SetStepComplete(Player, Wife, 16)
 end
 if GetQuestStep(Player,Wife) >=18 then
 AddConversationOption(conversation, "Entry Ten","Page10")
@@ -135,7 +135,7 @@ end
 function Page10(Item, Player)
 conversation = CreateConversation()
 if GetQuestStep(Player,Wife)==18 then
-    QuestStepIsComplete(Player,Wife,18)
+    SetStepComplete(Player, Wife, 18)
 end
 AddConversationOption(conversation, "Turn back to previous entry.","Page9")
 AddConversationOption(conversation, "Close the book.","CloseItemConversation")
