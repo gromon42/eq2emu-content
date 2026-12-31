@@ -250,7 +250,7 @@ end
 function Step23Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 23, "I have recovered the seal from the legendary dragoon.")
 
-	AddQuestStepKill(Quest, 24, "The legendary dragoon E'Tru holds the third seal.", 1, 100, "The third seal is held by a legendary dragoon.", 474, 1)
+	AddQuestStepKill(Quest, 24, "The legendary dragoon E'Tru holds the third seal.", 1, 100, "The third seal is held by a legendary dragoon.", 474, 6420067)
 	AddQuestStepCompleteAction(Quest, 24, "Step30Complete")
 end
 

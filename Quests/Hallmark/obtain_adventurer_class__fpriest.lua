@@ -11,7 +11,7 @@
 --]]
 
 function Init(Quest)
-	AddQuestStepChat(Quest, 1, "I need to speak with Priest Kelian within the Temple of War.", 1, "I need to speak with Priest Kelian within the Temple of War.", 11, 0)
+	AddQuestStepChat(Quest, 1, "I need to speak with Priest Kelian within the Temple of War.", 1, "I need to speak with Priest Kelian within the Temple of War.", 11, 1440466)
 	AddQuestStepCompleteAction(Quest, 1, "QuestComplete")
 	UpdateQuestZone(Quest,"North Freeport")
 end

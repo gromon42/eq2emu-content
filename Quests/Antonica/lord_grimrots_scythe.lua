@@ -74,7 +74,7 @@ function Step6Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 6, "I've spoken with Ignar.")
 	UpdateQuestTaskGroupDescription(Quest, 4, "I've spoken with Ignar.")
 
-	AddQuestStepKill(Quest, 7, "This piece is with the Darkpaw rune casters in Bramble Woods in Antonica.", 1, 100, "I must destroy the remaining piece of Lord Grimrot's war scythe.", 640, 120309, 121415)
+	AddQuestStepKill(Quest, 7, "This piece is with the Darkpaw rune casters in Bramble Woods in Antonica.", 1, 100, "I must destroy the remaining piece of Lord Grimrot's war scythe.", 640, 120309, 121415, 121833)
 	AddQuestStepCompleteAction(Quest, 7, "Step7Complete")
 end
 

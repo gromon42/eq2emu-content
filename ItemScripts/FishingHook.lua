@@ -6,7 +6,7 @@
                    : 
 --]]
 
-local BlowingOffSteam = 5387 -- Blowing off Steam quest
+local BlowingOffSteam = 5386 -- Blowing off Steam quest
 
 function examined(Item, Player)
 if not HasQuest(Player, BlowingOffSteam) then

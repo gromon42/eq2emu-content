@@ -13,7 +13,7 @@
 
 
 function Init(Quest)
-	AddQuestStepObtainItem(Quest, 1, "I'm going to need some elephant hide to begin with.  I'll need a big patch if this is going to work.", 5, 100, "If these boots are going to be repaired, I'm going to have to do some work.", 129, 13570,  1521,  1499)
+	AddQuestStepKill(Quest, 1, "I'm going to need some elephant hide to begin with.  I'll need a big patch if this is going to work.", 5, 100, "If these boots are going to be repaired, I'm going to have to do some work.", 129, 330274, 330343, 330141, 330142, 331150, 330203)
 	AddQuestStepCompleteAction(Quest, 1, "Step1Complete")
 end
 

@@ -11,7 +11,7 @@
 --]]
 
 function Init(Quest)
-	AddQuestStepKill(Quest, 1, "I should kill the burly Sabertooths to see if they have any kind of buckle on them.", 1, 25, "With a little effort, I believe I can transform this spiked strip of leather into something better.", 758, 170017)
+	AddQuestStepKill(Quest, 1, "I should kill the burly Sabertooths to see if they have any kind of buckle on them.", 1, 25, "With a little effort, I believe I can transform this spiked strip of leather into something better.", 758, 170017, 170093)
 	AddQuestStepCompleteAction(Quest, 1, "QuestComplete")
 end
 

@@ -47,7 +47,7 @@ function Step3Complete(Quest, QuestGiver, Player)
 end
 
 function CheckProgress(Quest, QuestGiver, Player)
- if QuestStepIsComplete(Player, 5387, 1) and QuestStepIsComplete(Player, 5387, 2)  and QuestStepIsComplete(Player, 5387, 3)  then
+ if QuestStepIsComplete(Player, 5587, 1) and QuestStepIsComplete(Player, 5587, 2)  and QuestStepIsComplete(Player, 5587, 3)  then
 	UpdateQuestTaskGroupDescription(Quest, 1, "I've recovered several stolen items.")
 	AddQuestStepChat(Quest, 4, "I need to speak with Dajor Botswein in Qeynos Harbor.", 1, "There are still some loose ends to tie up in this mystery.", 11,2210115)
 	AddQuestStepCompleteAction(Quest, 4, "Step4Complete")

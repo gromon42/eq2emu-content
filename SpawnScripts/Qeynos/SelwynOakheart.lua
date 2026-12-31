@@ -92,9 +92,9 @@ if  GetClass(Spawn)== MONK or GetClass(Spawn)== BRUISER or GetClass(Spawn)== WAR
     elseif HasQuest(Spawn,armor1) and GetQuestStep(Spawn,armor1)~=3 then --INBETWEEN QUESTS (no ready to turn in)
     PlayFlavor(NPC,"","Oh, you're back so soon?  I'm sorry those adjustments aren't quite done yet, but I'm getting close.  Come back in a little while, and I should have them finished.","ponder", 0, 0, Spawn)
     
-    elseif GetQuestStep(Spawn,armor1)==3 or GetQuestStep(Spawn,armor2)==4 or GetQuestStep(Spawn,armor3)==4 or GetQuestStep(Spawn,armor4)==4 or  GetQuestStep(Spawn,armor5)==5 then
+    elseif GetQuestStep(Spawn,armor1)==3 or GetQuestStep(Spawn,armor2)==4 or GetQuestStep(Spawn,armor3)==3 or GetQuestStep(Spawn,armor4)==4 or  GetQuestStep(Spawn,armor5)==5 then
     Dialog2(NPC,Spawn) -- DEFAULT QUEST TURN-IN AQ1-5
-    elseif GetQuestStep(Spawn,armor6)==4 then      
+    elseif GetQuestStep(Spawn,armor6)==5 then      
     Dialog4(NPC,Spawn) -- AQ6 TURN-IN   
         
     elseif HasCompletedQuest(Spawn,armor1) and not HasQuest(Spawn,armor2) then
@@ -201,15 +201,15 @@ function Option4(NPC, Spawn)
 	Dialog.AddOption("Oh, wonderful!  And just in time, I finished with this piece. Try it on and see what you think.  If you need any other adjustments, just let me know. Okay, dear?")
 	Dialog.Start()
 if GetQuestStep(Spawn,armor1)==3 then
-	QuestStepIsComplete(NPC,Spawn,armor1,3)
+	SetStepComplete(Spawn,armor1,3)
 elseif GetQuestStep(Spawn,armor2)==4 then
-	QuestStepIsComplete(NPC,Spawn,armor2,4)
+	SetStepComplete(Spawn,armor2,4)
 elseif GetQuestStep(Spawn,armor3)==3 then
-	QuestStepIsComplete(NPC,Spawn,armor3,3)
+	SetStepComplete(Spawn,armor3,3)
 elseif GetQuestStep(Spawn,armor4)==4 then
-	QuestStepIsComplete(NPC,Spawn,armor4,4)
+	SetStepComplete(Spawn,armor4,4)
 elseif GetQuestStep(Spawn,armor5)==5 then
-	QuestStepIsComplete(NPC,Spawn,armor5,5)
+	SetStepComplete(Spawn,armor5,5)
 end
 end
 
@@ -270,6 +270,6 @@ function Dialog4(NPC, Spawn) --AQ6 turnin
 	Dialog.New(NPC, Spawn)
 	Dialog.AddOption( "Thank you again Selwyn.")
 	Dialog.AddOption("Oh!  I almost forgot, I finished this last piece for you. The new straps and buckles should be a lot better than before. Make sure it's snug. We can't have such nice people like you getting hurt out there in the wilds.  You remind me so much of my old friend Erwyn.  Well anyway, thank you again.")
-	QuestStepIsComplete(NPC,Spawn,armor6,5)
+	SetStepComplete(Spawn,armor6,5)
 	Dialog.Start()
 end

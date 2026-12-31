@@ -37,7 +37,7 @@ function Step1Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 1, "I've found the trinket.")
 	UpdateQuestTaskGroupDescription(Quest, 1, "I've killed many Darkblades and have recovered the trinket.")
 
-	AddQuestStepChat(Quest, 2, "Return to Zatzy with the trinket.", 1, "Now that I've got the trinket I should return to Zatzy.", 11, 1540001)
+	AddQuestStepChat(Quest, 2, "Return to Zatzy with the trinket.", 1, "Now that I've got the trinket I should return to Zatzy.", 11, 1540001, 8430023)
 	AddQuestStepCompleteAction(Quest, 2, "Step2Complete")
 end
 
@@ -45,7 +45,7 @@ function Step2Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 2, "I've given Zatzy the trinket.")
 	UpdateQuestTaskGroupDescription(Quest, 2, "I've returned to Zatzy and given her the trinket.")
 
-	AddQuestStepKill(Quest, 3, "I must kill Zatzy.", 1, 100, "Zatzy betrayed me. She must pay with her life.", 611, 1540001)
+	AddQuestStepKill(Quest, 3, "I must kill Zatzy.", 1, 100, "Zatzy betrayed me. She must pay with her life.", 611, 1540001, 8430023)
 	AddQuestStepCompleteAction(Quest, 3, "QuestComplete")
 end
 

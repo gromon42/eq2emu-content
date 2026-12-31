@@ -38,7 +38,7 @@ end
 function Step2Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 2, "I've found a mold on the constructs.")
 
-	AddQuestStepZoneLoc(Quest, 3, "I need to find the Bull's Pit and hope some of the strength from the place imbues itself into the ring.", 10, "With a little effort, I believe I can transform this snapped ring into something better.", 11, 0, -25, -200, 199)
+	AddQuestStepZoneLoc(Quest, 3, "I need to find the Bull's Pit and hope some of the strength from the place imbues itself into the ring.", 10, "With a little effort, I believe I can transform this snapped ring into something better.", 11, 0, -25, -200, 199, 0, -25, -200, 834)
 	AddQuestStepCompleteAction(Quest, 3, "QuestComplete")
 end
 

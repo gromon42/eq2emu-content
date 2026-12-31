@@ -15,10 +15,10 @@ function Init(Quest)
 	SetQuestRepeatable(Quest)
 	local RandomChoice = MakeRandomInt(1, 3)
 	if RandomChoice == 1 then
-	AddQuestStepKill(Quest, 1, "Gather ore samples from Sabertooth miners and excavators in Blackburrow.", 5, 50, "I need to gather the items required by Sergeant Tillin.", 1164, 170010)
+	AddQuestStepKill(Quest, 1, "Gather ore samples from Sabertooth miners and excavators in Blackburrow.", 5, 50, "I need to gather the items required by Sergeant Tillin.", 1164, 170010, 170089)
 	AddQuestStepCompleteAction(Quest, 1, "Step1Complete_OreSamples")
 	elseif RandomChoice == 2 then
-		AddQuestStepKill(Quest, 1, "Find a set of the plans the Sabertooth tacticians in Blackburrow are going to use.", 1, 50, "I need to gather the items required by Sergeant Tillin.", 185, 170043)
+		AddQuestStepKill(Quest, 1, "Find a set of the plans the Sabertooth tacticians in Blackburrow are going to use.", 1, 50, "I need to gather the items required by Sergeant Tillin.", 185, 170043, 170097)
 	AddQuestStepCompleteAction(Quest, 1, "Step1Complete_Plans")    
 	elseif RandomChoice == 3 then
 		AddQuestStepKill(Quest, 1, "Gather three of the rune stones from the Sabertooth Diviners in Blackburrow.", 3, 100, "I need to gather the items required by Sergeant Tillin.", 373, 170019)

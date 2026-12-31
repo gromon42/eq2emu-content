@@ -13,7 +13,7 @@
 
 
 function Init(Quest)
-	AddQuestStepChat(Quest, 1, "I need to speak with Matsy Rollingpin in Antonica.", 1, "I am to speak with Matsy Rollingpin in Antonica. She can be found upstairs at Sayer's Outfitters.", 374)
+	AddQuestStepChat(Quest, 1, "I need to speak with Matsy Rollingpin in Antonica.", 1, "I am to speak with Matsy Rollingpin in Antonica. She can be found upstairs at Sayer's Outfitters.", 374, 120280)
 	AddQuestStepCompleteAction(Quest, 1, "QuestComplete")
 end
 

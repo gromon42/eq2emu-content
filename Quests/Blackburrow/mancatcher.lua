@@ -11,7 +11,7 @@
 --]]
 
 function Init(Quest)
-	AddQuestStepKill(Quest, 1, "I should try to find the staff tip on the gnolls of Blackburrow", 1, 25, "I need to find a part of this staff that might connect to the end of the ropes.  I'm not sure what I'm looking for, but I'm certain I'll know what it is once I see it.", 1671, 170010)
+	AddQuestStepKill(Quest, 1, "I should try to find the staff tip on the gnolls of Blackburrow", 1, 25, "I need to find a part of this staff that might connect to the end of the ropes.  I'm not sure what I'm looking for, but I'm certain I'll know what it is once I see it.", 1671, 170010, 170089)
 	AddQuestStepCompleteAction(Quest, 1, "Step1Complete")
 end
 
@@ -31,7 +31,7 @@ function Step1Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 1, "I have found the clawed staff tip on the gnolls")
 	UpdateQuestTaskGroupDescription(Quest, 1, "I've found a trident tip that appears to be articulated in several places.  At each end of the tips, there are small hoops to run ropes through.  You're pretty sure this is intended to be attached to the roped staff.")
 
-	AddQuestStepKill(Quest, 2, "I need to find braided rope on the Sabertooth excavators.", 1, 25, "I need to find some type of rope to attach to the central pulley system.  I don't think any rope will do, though.  Maybe I should check with the gnoll excavators to see if they have a rope strong enough to use.", 2329, 170029)
+	AddQuestStepKill(Quest, 2, "I need to find braided rope on the Sabertooth excavators.", 1, 25, "I need to find some type of rope to attach to the central pulley system.  I don't think any rope will do, though.  Maybe I should check with the gnoll excavators to see if they have a rope strong enough to use.", 2329, 170029, 170090)
 	AddQuestStepCompleteAction(Quest, 2, "Step2Complete")
 end
 

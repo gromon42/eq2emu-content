@@ -41,7 +41,7 @@ function Step2Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 2, "I have found Qalantir.")
 	UpdateQuestTaskGroupDescription(Quest, 2, "I have spoken to Qalantir.")
 
-	AddQuestStepKill(Quest, 3, "I must kill some diseased ratongas.", 5, 100, "I need to fill the vials for Qalantir.", 179, 1540002, 1540021, 1540022, 1540024, 1540028, 1540072, 1540073)
+	AddQuestStepKill(Quest, 3, "I must kill some diseased ratongas.", 5, 100, "I need to fill the vials for Qalantir.", 179, 1540002, 1540021, 1540022, 1540024, 1540028, 1540072, 1540073, 8430010)
 	AddQuestStepCompleteAction(Quest, 3, "Step3Complete")
 end
 

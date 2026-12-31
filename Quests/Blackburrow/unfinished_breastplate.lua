@@ -11,7 +11,7 @@
 --]]
 
 function Init(Quest)
-	AddQuestStepKill(Quest, 1, "I'm going to need to kill Sabertooth miners in Blackburrow and collect the buckles to repair this armor.", 4, 100, "With a little effort, I believe I can transform this unfinished breastplate into something better.", 761, 170010)
+	AddQuestStepKill(Quest, 1, "I'm going to need to kill Sabertooth miners in Blackburrow and collect the buckles to repair this armor.", 4, 100, "With a little effort, I believe I can transform this unfinished breastplate into something better.", 761, 170010, 170089)
 	AddQuestStepCompleteAction(Quest, 1, "Step1Complete")
 end
 
@@ -51,7 +51,7 @@ end
 function Step4Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 4, "I've collected some rivets from the Tunnel")
 
-	AddQuestStepKill(Quest, 5, "I want to see how the armor holds up against some gnolls.", 15, 100, "With a little effort, I believe I can transform this unfinished breastplate into something better.", 11, 170017, 170040, 170014, 170023, 170003, 170035, 170083, 170026, 170044, 170019, 170041, 170029, 170022, 170057, 170051, 170018, 170010, 170042, 170002, 170032, 170031, 170043, 170004, 170033, 170039, 170030, 170086, 170056, 170046, 170038, 170027, 170084, 170050, 170028, 170085, 170011)
+	AddQuestStepKill(Quest, 5, "I want to see how the armor holds up against some gnolls.", 15, 100, "With a little effort, I believe I can transform this unfinished breastplate into something better.", 11, 170017, 170040, 170014, 170023, 170003, 170035, 170083, 170026, 170044, 170019, 170041, 170029, 170022, 170057, 170051, 170018, 170010, 170042, 170002, 170032, 170031, 170043, 170004, 170033, 170039, 170030, 170086, 170056, 170046, 170038, 170027, 170084, 170050, 170028, 170085, 170011, 170093, 170090, 170089, 170097, 170095, 170096)
 	AddQuestStepCompleteAction(Quest, 5, "QuestComplete")
 end
 

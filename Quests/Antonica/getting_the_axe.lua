@@ -12,7 +12,7 @@
 require "SpawnScripts/Generic/DialogModule"
 
 function Init(Quest)
-	AddQuestStepKill(Quest, 1, "I need to hunt Sabertooth miners.", 10, 100, "I need to hunt Sabertooth miners inside of Blackburrow.", 1643, 170010)
+	AddQuestStepKill(Quest, 1, "I need to hunt Sabertooth miners.", 10, 100, "I need to hunt Sabertooth miners inside of Blackburrow.", 1643, 170010, 170089)
 	AddQuestStepCompleteAction(Quest, 1, "Step1Complete")
 end
 

@@ -13,7 +13,7 @@
 
 
 function Init(Quest)
-	AddQuestStepKill(Quest, 1, "I must hunt down an ash owlbear to collect one grizzly feather.", 1, 15, "I must gather the items on the list.", 96, 8520118)
+	AddQuestStepKill(Quest, 1, "I must hunt down an ash owlbear to collect one grizzly feather.", 1, 15, "I must gather the items on the list.", 96, 8520118, 1790131, 1790132, 1790133)
 	AddQuestStepCompleteAction(Quest, 1, "Step1Complete")
 	UpdateQuestZone(Quest, "Nektulos Forest")
 end
@@ -33,14 +33,14 @@ end
 function Step1Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 1, "I have slain an ash owlbear.")
 
-	AddQuestStepKill(Quest, 2, "I must hunt Asilian fairies for five rare shimmering blue wings.", 5, 15, "I must gather the items on the list.", 152, 8520175, 8520174, 8520176, 8520177)
+	AddQuestStepKill(Quest, 2, "I must hunt Asilian fairies for five rare shimmering blue wings.", 5, 15, "I must gather the items on the list.", 152, 8520175, 8520174, 8520176, 8520177, 1790175, 1790176, 1790211)
 	AddQuestStepCompleteAction(Quest, 2, "Step2Complete")
 end
 
 function Step2Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 2, "I have slain some Asilian fairies and collected the rare shimmering blue wings.")
 
-	AddQuestStepKill(Quest, 3, "I must hunt Arachneidae hatchlings to collect five rare Arachneidae blood hairs.", 5, 15, "I must gather the items on the list.", 97, 8520178)
+	AddQuestStepKill(Quest, 3, "I must hunt Arachneidae hatchlings to collect five rare Arachneidae blood hairs.", 5, 15, "I must gather the items on the list.", 97, 8520178, 1790127, 1790123)
 	AddQuestStepCompleteAction(Quest, 3, "Step3Complete")
 end
 

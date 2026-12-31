@@ -12,7 +12,7 @@
 
 
 function Init(Quest)
-	AddQuestStepChat(Quest, 1, "I need to speak with Emissary Millia inside the Jade Tiger Inn.", 1, "I need to speak with Emissary Millia within the Jade Tiger's Den.", 11, 0)
+	AddQuestStepChat(Quest, 1, "I need to speak with Emissary Millia inside the Jade Tiger Inn.", 1, "I need to speak with Emissary Millia within the Jade Tiger's Den.", 11, 1440464)
 	AddQuestStepCompleteAction(Quest, 1, "QuestComplete")
 	UpdateQuestZone(Quest,"North Freeport")
 end

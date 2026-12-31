@@ -11,7 +11,7 @@ local LoreAndLegendEfreeti = 5416
 function examined(Item, Player)
     local LnLAccept = GetRuleFlagFloat("R_World", "LoreAndLegendAccept")
 if LnLAccept > 0 and not HasQuest(Player, LoreAndLegendEfreeti) and not HasCompletedQuest(Player, LoreAndLegendEfreeti) then
-    OfferQuest(nil, Player, LoreAndLegendEvileye)
+    OfferQuest(nil, Player, LoreAndLegendEfreeti)
 else
     conversation = CreateConversation()    
 if  HasQuest(Player, LoreAndLegendEfreeti) and  GetQuestStepProgress(Player, LoreAndLegendEfreeti, 7)==0 then

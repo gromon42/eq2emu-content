@@ -13,7 +13,7 @@
 
 
 function Init(Quest)
-	AddQuestStepKill(Quest, 1, "I need to disrupt the southern Bloodskull offensive encampment", 1, 100, "I need to disrupt the orc encampments south of the kerran and ratonga communities.", 11, 330290) -- a Bloodskull orc in Southern camp
+	AddQuestStepKill(Quest, 1, "I need to disrupt the southern Bloodskull offensive encampment", 1, 100, "I need to disrupt the orc encampments south of the kerran and ratonga communities.", 11, 330290, 330268) -- a Bloodskull orc in Southern camp
 	AddQuestStepCompleteAction(Quest, 1, "Step1Complete")
 end
 

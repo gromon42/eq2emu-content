@@ -24,10 +24,12 @@ function hailed(NPC, Spawn)
     local count_Giant = GetQuestCompleteCount(Spawn, 5933) 
     local count_Gutter = GetQuestCompleteCount(Spawn, 5934) 
 	
-	if HasCompletedQuest(Spawn, QUEST_1) then
-		YouveDoneWell(NPC, Spawn, conversation)
-	elseif HasQuest(Spawn, QUEST_1) then
+	if HasQuest(Spawn, QUEST_1) then
 		OnQuest1(NPC, Spawn, conversation)
+	elseif HasQuest(Spawn, QUEST_2) then
+		OnQuest2(NPC, Spawn, conversation)
+	elseif HasCompletedQuest(Spawn, QUEST_1) then
+		YouveDoneWell(NPC, Spawn, conversation)
 	else
 		Greetings(NPC, Spawn, conversation)
 	end
@@ -165,7 +167,7 @@ function OfferQuest1(NPC, Spawn)
 end
 
 function OnQuest1(NPC, Spawn, conversation)
-	if GetQuestStep(Spawn, QUEST_1) == 2 then
+	if GetQuestStep(Spawn, QUEST_1) == 3 then
 		AddConversationOption(conversation, "I taught those crooks a lesson.", "dlg_15_1")
 	end
 	AddConversationOption(conversation, "Not yet.")
@@ -173,7 +175,7 @@ function OnQuest1(NPC, Spawn, conversation)
 end
 
 function dlg_15_1(NPC, Spawn)
-	SetStepComplete(Spawn, QUEST_1, 2)
+	SetStepComplete(Spawn, QUEST_1, 3)
 	
 	FaceTarget(NPC, Spawn)
 	conversation = CreateConversation()
@@ -185,6 +187,24 @@ end
 ---------------------------------------------------------------------------------------------------------
 --						QUEST 2
 ---------------------------------------------------------------------------------------------------------
+
+function OnQuest2(NPC, Spawn, conversation)
+	if GetQuestStep(Spawn, QUEST_2) == 3 then
+		AddConversationOption(conversation, "I taught those crooks a lesson.", "dlg_quest2_done")
+	end
+	AddConversationOption(conversation, "Not yet.")
+	StartConversation(conversation, NPC, Spawn, "So, did you strike some fear into the hearts of the rabble out here?")
+end
+
+function dlg_quest2_done(NPC, Spawn)
+	SetStepComplete(Spawn, QUEST_2, 3)
+
+	FaceTarget(NPC, Spawn)
+	conversation = CreateConversation()
+
+	AddConversationOption(conversation, "I will return.")
+	StartConversation(conversation, NPC, Spawn, "Well done. You show some potential as a worthy servant of the Freeport Militia. Return to me when you are ready for another assignment.")
+end
 
 function YouveDoneWell(NPC, Spawn, conversation)
 	AddConversationOption(conversation, "I'm ready for a new assignment.", "dlg_6_3")

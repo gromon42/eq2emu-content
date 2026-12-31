@@ -93,7 +93,7 @@ end
 function Step10Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 10, "I've read the latest page of the book.")
 
-	AddQuestStepKill(Quest, 11, "I need to kill 7 Sabertooth miners.", 7, 100, "I'll find more of these pages in Blackburrow.", 611, 170010)
+	AddQuestStepKill(Quest, 11, "I need to kill 7 Sabertooth miners.", 7, 100, "I'll find more of these pages in Blackburrow.", 611, 170010, 170089)
 	AddQuestStepCompleteAction(Quest, 11, "Step11Complete")
 end
 
@@ -107,7 +107,7 @@ end
 function Step12Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 12, "I've read the latest page of the book.")
 
-	AddQuestStepKill(Quest, 13, "I need to kill 10 Sabertooth miners.", 10, 100, "I'll find more of these pages in Blackburrow.", 611, 170010)
+	AddQuestStepKill(Quest, 13, "I need to kill 10 Sabertooth miners.", 10, 100, "I'll find more of these pages in Blackburrow.", 611, 170010, 170089)
 	AddQuestStepCompleteAction(Quest, 13, "Step13Complete")
 end
 
@@ -121,7 +121,7 @@ end
 function Step14Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 14, "I've read the latest page of the book.")
 
-	AddQuestStepKill(Quest, 15, "I need to kill 5 Sabertooth excavators.", 5, 100, "I'll find more of these pages in Blackburrow.", 611, 170029)
+	AddQuestStepKill(Quest, 15, "I need to kill 5 Sabertooth excavators.", 5, 100, "I'll find more of these pages in Blackburrow.", 611, 170029, 170090)
 	AddQuestStepCompleteAction(Quest, 15, "Step15Complete")
 end
 
@@ -135,7 +135,7 @@ end
 function Step16Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 16, "I've read the latest page of the book.")
 
-	AddQuestStepKill(Quest, 17, "I need to kill 8 Sabertooth miners.", 8, 100, "I'll find more of these pages in Blackburrow.", 611, 170010)
+	AddQuestStepKill(Quest, 17, "I need to kill 8 Sabertooth miners.", 8, 100, "I'll find more of these pages in Blackburrow.", 611, 170010, 170089)
 	AddQuestStepCompleteAction(Quest, 17, "Step17Complete")
 end
 
