@@ -51,6 +51,8 @@ function init_zone_script(Zone)
     SetLocationProximityFunction(Zone,-1755, -14, 521, 80, "GnollslayerHighlands","LeaveLocation")
     SetLocationProximityFunction(Zone,-1973.00, -20.08, 640.00, 80, "ScarecrowFields","LeaveLocation")
     SetLocationProximityFunction(Zone,-2082.70, 47.26, 1029.12, 100, "HiddenVale","LeaveLocation")
+    -- Eternal Pigs 30/12/2026: Unraveling the Bloodsaber Plots (5519) step 5, the courier ambush on the Qeynos Highway (2006, eq2 wiki loc -907, -32, 228)
+    SetLocationProximityFunction(Zone, -907, -32, 228, 25, "BloodsaberCourier", "Leave")
 	
 end
 
@@ -229,3 +231,14 @@ end
 function Leave(zone, Spawn)
 end
 
+-- Eternal Pigs 30/12/2026: a player on step 5 of Unraveling the Bloodsaber Plots (5519) who walks the Qeynos Highway
+-- near -907, 228 meets the Bloodsaber courier (99100100), who attacks. One courier at a time in the zone; it leaves
+-- after 5 minutes out of combat (SpawnScripts/Antonica/aBloodsabercourier.lua).
+function BloodsaberCourier(Zone, Player)
+    if HasQuest(Player, 5519) and GetQuestStep(Player, 5519) == 5 and GetSpawn(Player, 99100100) == nil then
+        local courier = SpawnMob(Zone, 99100100, false, -900, -32.05, 232, 225)
+        if courier ~= nil then
+            Attack(courier, Player)
+        end
+    end
+end
