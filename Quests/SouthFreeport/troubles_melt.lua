@@ -15,7 +15,7 @@
 function Init(Quest)
 	SetQuestFeatherColor(Quest, 3)
 	SetQuestRepeatable(Quest)
-	AddQuestStepKill(Quest, 1, "I need to kill Frosthorn minotaurs.", 21, 100, "I need to weaken the defenses by slaying Frosthorn minotaurs within Everfrost.", 611, 410268)
+	AddQuestStepKill(Quest, 1, "I need to kill Frosthorn minotaurs.", 21, 100, "I need to weaken the defenses by slaying Frosthorn minotaurs within Everfrost.", 611, 410045, 410046, 410053, 410149, 410150, 410151, 410159, 410268)
 	AddQuestStepCompleteAction(Quest, 1, "QuestComplete")
 end
 
