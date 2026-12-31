@@ -13,8 +13,9 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal)
 end
 
 function proc(Caster, Target, Type, DmgType, MinVal, MaxVal)
-Spell = GetSpell(5434, GetSpellTier())
 	if Type == 3 then
+		-- Flametongue (5436) has the same tiers as this spell
+		local Spell = GetSpell(5436, GetSpellTier())
 		SetSpellDataIndex(Spell, 0, DmgType)
 		SetSpellDataIndex(Spell, 1, MinVal)
 		SetSpellDataIndex(Spell, 2, MaxVal)
