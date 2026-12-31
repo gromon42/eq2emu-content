@@ -305,3 +305,32 @@ function AutoAttack(Caster, Target)
     SetInfoStructUInt(Pet, "primary_weapon_damage_high", HighDmg)
     SetInfoStructUInt(Pet, "primary_weapon_delay", 3000)
 end
+
+-- Owner level-up (server hook pet_level_up, eternal-pigs PR #104; the pet's level is already the new one):
+-- recompute its stats for that level the way cast() does at summon. The summon's HP and power bonuses are
+-- removed first (SetMaxHP/SetMaxPower replace this spell's bonus but compute it from the current total),
+-- and the pet keeps its health and power percentage instead of being refilled.
+function pet_level_up(Caster, Target, PetID, Dif, Sz, SList, MaxLvl)
+    Pet = GetPet(Caster)
+    if Pet == nil then
+        return
+    end
+    local hpPct = GetHP(Pet) / math.max(GetMaxHP(Pet), 1)
+    local pwPct = GetPower(Pet) / math.max(GetMaxPower(Pet), 1)
+
+    level = GetLevel(Pet)
+    difficulty = Dif
+    RemoveSpellBonus(Pet)
+    Attributes(Caster, Target)
+    HealthPower(Caster, Target)
+    AutoAttack(Caster, Target)
+
+    local hp = math.max(math.floor(GetMaxHP(Pet) * hpPct), 1)
+    if hp ~= GetHP(Pet) then
+        ModifyHP(Pet, hp - GetHP(Pet))
+    end
+    local pw = math.floor(GetMaxPower(Pet) * pwPct)
+    if pw ~= GetPower(Pet) then
+        ModifyPower(Pet, pw - GetPower(Pet))
+    end
+end
