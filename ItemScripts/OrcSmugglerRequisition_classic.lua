@@ -25,6 +25,5 @@ function Study(Item,Player)
     else
         RemoveItem(Player,10202,1) --smuggler requisition
         SummonItem(Player,13529)-- studied smuggler requisition
-	    CloseItemConversation(Item,Player)
 	end
 end

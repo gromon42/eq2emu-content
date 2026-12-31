@@ -51,7 +51,7 @@ function hailed(NPC, Spawn)
 	    Dialog.AddOption("Aren't I going to get pa-- Umm... I mean, yes mistress.")
 	    Dialog.Start()
 	    SetStepComplete(Spawn, AWorthyTeacher, 2)
-	else
+	end
 end
 
 function RandomVoice(NPC, Spawn)

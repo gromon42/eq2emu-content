@@ -11,7 +11,7 @@ local pond = 5565
 
 function InRange(NPC,Spawn)
  if GetFactionAmount(Spawn,11) <0 then
-     FactionCheckCallout(NPC,Spawn,faction)
+     FactionCheckingCallout(NPC,Spawn,faction)
      else
     end
 end
@@ -30,7 +30,7 @@ end
 
 function hailed(NPC, Spawn)
  if GetFactionAmount(Spawn,11) <0 then
-     FactionCheckHail(NPC,Spawn,faction)
+     FactionChecking(NPC,Spawn,faction)
     else
     Dialog1(NPC, Spawn)
 end

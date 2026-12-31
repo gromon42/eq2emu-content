@@ -46,7 +46,7 @@ end
 function ReturnHome(NPC)
 
     local x = GetOrigX(NPC)
-    local y = GetORigY(NPC)
+    local y = GetOrigY(NPC)
     local z = GetOrigZ(NPC)
 
     if IsInCombat(NPC) == false then

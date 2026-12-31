@@ -5,6 +5,7 @@
     Script Purpose : 
                    : 
 --]]
+dofile("SpawnScripts/Generic/GenericEcologyVoiceOvers.lua")
 require "SpawnScripts/Generic/DialogModule"
 dofile("SpawnScripts/Generic/UnknownLanguage.lua")
 
@@ -20,7 +21,7 @@ end
 
 function InRange(NPC,Spawn)
 if GetFactionAmount(Spawn,12)<0 then
-    FactionCheckCallout(NPC,Spawn,faction)
+    FactionCheckingCallout(NPC,Spawn,faction)
     else
 end
 end

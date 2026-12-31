@@ -14,7 +14,7 @@ end
 
 function hailed(NPC, Spawn)
 	FaceTarget(NPC, Spawn)
-	GenericEcologyHail2(NPC,Spawn,faction)
+	GenericEcology2Hail(NPC, Spawn, faction)
 end
 
 function respawn(NPC)
@@ -22,7 +22,7 @@ function respawn(NPC)
 end
 
 function InRange(NPC, Spawn)
-    GenericEcologyCallout2(NPC, Spawn, faction)
+    GenericEcology2Callout(NPC, Spawn, faction)
 end
 
 function waypoints(NPC)

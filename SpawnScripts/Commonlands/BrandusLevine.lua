@@ -71,7 +71,7 @@ function hailed(NPC, Spawn)
     AddConversationOption(conversation, "Not enough, there were still some left.", "dlg14")
     AddConversationOption(conversation, "I just want to get this over with and get what is due to me.", "dlg14")
     StartConversation(conversation, NPC, Spawn, "That was faster than I expected, you're quite the dangerous one aren't you?  Well done, I applaud you and your efforts in our partnership here.  Keep it up and we might get very rich together.  Tell me, how many did you get rid of before coming back?")
-    elseif HasCompletedQuest(Spawn, TheMysteriousMissingShipment) and HasCompletedQuest(Spawn, StartingtheNegotiations) and not HasQuest(Spawn, FinishingtheNegotiations) and NotHasCompletedQuest(Spawn,  FinishingtheNegotiations)  then
+    elseif HasCompletedQuest(Spawn, TheMysteriousMissingShipment) and HasCompletedQuest(Spawn, StartingtheNegotiations) and not HasQuest(Spawn, FinishingtheNegotiations) and not HasCompletedQuest(Spawn, FinishingtheNegotiations)  then
     PlayFlavor(NPC, "voiceover/english/voice_emotes/greetings/greetings_2_1034.mp3", "", "", 0, 0, Spawn)
     AddConversationOption(conversation, "Yes, I'm ready to continue.", "dlg15")
     AddConversationOption(conversation, "Not right now, I'll return later.")

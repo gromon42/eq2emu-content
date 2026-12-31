@@ -5,6 +5,7 @@
 	Script Date	: 2022.01.26
 	Script Notes	: 
 --]]
+dofile("SpawnScripts/Generic/GenericEcologyVoiceOvers.lua")
 require "SpawnScripts/Generic/DialogModule"
 dofile("SpawnScripts/Generic/GenericWeaponsmithVoiceOvers.lua")
 

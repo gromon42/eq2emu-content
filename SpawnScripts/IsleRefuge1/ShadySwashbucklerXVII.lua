@@ -346,3 +346,16 @@ function LeaveIslandFP(NPC, Spawn)
 
     end
 end
+
+
+function HumanQNettleville(NPC, Spawn)
+    PlaySound(Spawn, "sounds/objectsandparticlesounds/amb_marinersbell_005.wav", GetX(NPC), GetY(NPC), GetZ(NPC))
+    ZoneRef = GetZone("Nettleville")
+    Zone(ZoneRef, Spawn)
+end
+
+function HumanQStarcrest(NPC, Spawn)
+    PlaySound(Spawn, "sounds/objectsandparticlesounds/amb_marinersbell_005.wav", GetX(NPC), GetY(NPC), GetZ(NPC))
+    ZoneRef = GetZone("Starcrest")
+    Zone(ZoneRef, Spawn)
+end

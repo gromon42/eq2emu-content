@@ -6,5 +6,5 @@ Script Name		:	ItemScripts/ParadeSteppesPony.lua
 	Script Notes	:	
 --]]
 function used(Item, Player)
-    Castspell(Player, 5120, 1)
+    CastSpell(Player, 5120, 1)
 end

@@ -5,6 +5,7 @@
 	Script Date	: 2022.01.29
 	Script Notes	:
 --]]
+dofile("SpawnScripts/Generic/GenericEcologyVoiceOvers.lua")
 require "SpawnScripts/Generic/DialogModule"
 
 local Book = 5468

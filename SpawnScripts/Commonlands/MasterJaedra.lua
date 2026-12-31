@@ -45,7 +45,8 @@ end
 function QuestComplete(NPC, Spawn)
     	FaceTarget(NPC, Spawn)
 SetStepComplete(Spawn, TheStolenSupplies, 6)
-ddConversationOption(conversation, "You? At a party?")
+conversation = CreateConversation()
+AddConversationOption(conversation, "You? At a party?")
 StartConversation(conversation, NPC, Spawn, "Thank you, it seems that the ball at the Academy of Arcane Sciences will go on. We have plenty of ale and bread now... Here, take your reward!")
 end
 
