@@ -15,7 +15,7 @@
 function Init(Quest)
 	SetQuestFeatherColor(Quest, 3)
 	SetQuestRepeatable(Quest)
-	AddQuestStep(Quest, 1, "I need to kill thulian skaters.", 23, 100, "I need to cleanse the waters by killing thulian skaters within the Feerrott.", 611, 1210174)
+	AddQuestStepKill(Quest, 1, "I need to kill thulian skaters.", 23, 100, "I need to cleanse the waters by killing thulian skaters within the Feerrott.", 611, 1210174)
 	AddQuestStepCompleteAction(Quest, 1, "QuestComplete")
 end
 

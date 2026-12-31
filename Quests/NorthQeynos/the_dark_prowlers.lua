@@ -15,7 +15,7 @@
 function Init(Quest)
 	SetQuestFeatherColor(Quest, 3)
 	SetQuestRepeatable(Quest)
-	AddQuestStepKill(Quest, 1, "I need to kill gorge huntresses.", 18, 100, "I need to defend the missionaries by killing gorge huntresses within the Orcish Wastes.", 611, 1900437)
+	AddQuestStepKill(Quest, 1, "I need to kill gorge huntresses.", 18, 100, "I need to defend the missionaries by killing gorge huntresses within the Orcish Wastes.", 611, 1900438, 1900437)
 	AddQuestStepCompleteAction(Quest, 1, "QuestComplete")
 end
 

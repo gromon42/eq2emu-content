@@ -15,7 +15,7 @@
 function Init(Quest)
 	SetQuestFeatherColor(Quest, 3)
 	SetQuestRepeatable(Quest)
-	AddQuestStepKill(Quest, 1, "I need to kill basalt sliders in Lavastorm's Dagger Spires Pass.", 24, 100, "I need to protect the gatherers by slaying monstrous lizards within Lavastorm.", 611, 1710371)
+	AddQuestStepKill(Quest, 1, "I need to kill magma worms or flame walkers.", 24, 100, "I need to protect the gatherers by slaying monstrous lizards within Lavastorm.", 611, 1710171, 1710172, 1710371)
 	AddQuestStepCompleteAction(Quest, 1, "QuestComplete")
 end
 
@@ -33,7 +33,7 @@ end
 
 function QuestComplete(Quest, QuestGiver, Player)
 	-- The following UpdateQuestStepDescription and UpdateTaskGroupDescription are not needed, parser adds them for completion in case stuff needs to be moved around
-	UpdateQuestStepDescription(Quest, 1, "I killed enough basalt sliders.")
+	UpdateQuestStepDescription(Quest, 1, "I killed enough magma worms and flame walkers.")
 	UpdateQuestTaskGroupDescription(Quest, 1, "I protected the gatherers by slaying monstrous lizards.")
 
 	UpdateQuestDescription(Quest, "The collection of diamonds within Lavastorm has resumed now that I have slain a number of the monstrous lizards within the searing landscape.")

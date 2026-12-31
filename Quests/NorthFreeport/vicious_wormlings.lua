@@ -15,7 +15,7 @@
 function Init(Quest)
 	SetQuestFeatherColor(Quest, 3)
 	SetQuestRepeatable(Quest)
-	AddQuestStep(Quest, 1, "I need to kill magma wormlings.", 21, 100, "I need to remove a threat by killing magma wormlings within Lavastorm.", 611, 1710043)
+	AddQuestStepKill(Quest, 1, "I need to kill magma wormlings.", 21, 100, "I need to remove a threat by killing magma wormlings within Lavastorm.", 611, 1710043)
 	AddQuestStepCompleteAction(Quest, 1, "QuestComplete")
 end
 

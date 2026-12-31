@@ -15,7 +15,7 @@
 function Init(Quest)
 	SetQuestFeatherColor(Quest, 3)
 	SetQuestRepeatable(Quest)
-	AddQuestStepCraft(Quest, 1, "I need to kill Sullon lumberjacks.", 21, 100, "I need to prevent an assault by slaying Sullon lumberjacks within the Orcish Wastes.", 611, 1900434) --Needs ID updated.
+	AddQuestStepKill(Quest, 1, "I need to kill Sullon lumberjacks.", 21, 100, "I need to prevent an assault by slaying Sullon lumberjacks within the Orcish Wastes.", 611, 1900434)
 	AddQuestStepCompleteAction(Quest, 1, "QuestComplete")
 end
 
