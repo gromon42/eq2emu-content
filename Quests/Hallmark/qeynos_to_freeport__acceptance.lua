@@ -1,49 +1,56 @@
 --[[
     Script Name    : Quests/Hallmark/qeynos_to_freeport__acceptance.lua
-    Script Author  : Dorbin
-    Script Date    : 2023.09.30 03:09:17
-    Script Purpose : 
+    Script Author  : Dorbin, finished for Eternal Pigs (feedback #85)
+    Script Date    : 2023.09.29 03:09:16
+    Script Purpose : Freeport citizenship: sign the registry at a village inn of Freeport. Signing sets the alignment,
+                   : the city factions and the bind point (SpawnScripts/Generic/PigsBetrayal.lua).
 
         Zone       : Hallmark
-        Quest Giver: 
-        Preceded by: None
-        Followed by: 
+        Quest Giver: Matthias Siegemaker (Commonlands)
+        Preceded by: Qeynos to Freeport - Conversion
+        Followed by: None
 --]]
 require "SpawnScripts/Generic/DialogModule"
+require "SpawnScripts/Generic/PigsBetrayal"
+
+local CITY = "Freeport"
 
 function Init(Quest)
---	AddStepZoneLoc(Quest, 1, "Travel to the inn and sign the registry.", 10, "\"Your new home awaits within the walls of Freeport.  I have arranged for a room to be made yours to house you.  Sign the book on the dotted line and the room will be yours.\"", 11, 1)
+	AddQuestPrereqQuest(Quest, 5897)
+	UpdateQuestZone(Quest, "Freeport")
+	PigsBetrayal.AddInnStep(Quest, 1, "Travel to the inn and sign the registry.", "\"Your new home awaits within the walls of Freeport. I have arranged for a room to be made yours. Sign the book and take what is rightfully yours.\"", 11, CITY)
 	AddQuestStepCompleteAction(Quest, 1, "QuestComplete")
 end
 
 function Accepted(Quest, QuestGiver, Player)
-    FaceTarget(QuestGiver, Player)
-	Dialog.New(QuestGiver, Player)   
- 	--Dialog.AddDialog("Then I welcome you into our fold, friend.  We need someone like you. Talk with the resistance leader here in Freeport, Kenjedeau.  You can find him in the sewers below. Seek him out and tell him our motto, \"nobility comes from personal sacrifice.\"")
-	--Dialog.AddVoiceover("voiceover/english/stilus_graphium/fprt_east/qst_stilusgraphium007.mp3", 1086694102, 636478984)
-   -- Dialog.AddOption("Thank you. I'll make my way to him.")	
-	Dialog.Start()
+	PigsBetrayal.WelcomeFactions(Player, CITY)
+
+	if QuestGiver ~= nil then
+		FaceTarget(QuestGiver, Player)
+		Dialog.New(QuestGiver, Player)
+		Dialog.AddDialog("Freeport will open its gates to you now.  I have arranged for a room to be made yours.  Sign the book at the inn and take what is rightfully yours. " .. PigsBetrayal.HomeVillage(Player, CITY) .. " would suit you, but any inn of Freeport will take your name.")
+		Dialog.AddOption("Thank you, Matthias.")
+		Dialog.Start()
+	end
 end
 
 function Declined(Quest, QuestGiver, Player)
-	-- Add dialog here for when the quest is declined
 end
 
 function Deleted(Quest, QuestGiver, Player)
-	-- Remove any quest specific items here when the quest is deleted
 end
 
 function QuestComplete(Quest, QuestGiver, Player)
-	-- The following UpdateQuestStepDescription and UpdateTaskGroupDescription are not needed, parser adds them for completion in case stuff needs to be moved around
 	UpdateQuestStepDescription(Quest, 1, "I have found the registry.")
 	UpdateQuestTaskGroupDescription(Quest, 1, "I have found my new residence within Freeport.")
 
 	UpdateQuestDescription(Quest, "I have begun a new life in Freeport with the help of my mentor, Matthias.  No longer will this world keep from me what is rightfully mine.  Those that stand against me will show themselves to be my enemies.   ...May the gods grant them the mercy that I can not...")
+	PigsBetrayal.GrantCitizenship(Player, CITY)
 	GiveQuestReward(Quest, Player)
 end
 
 function Reload(Quest, QuestGiver, Player, Step)
 	if Step == 1 then
-		QuestComplete(Quest, QuestGiver, Player)
+		UpdateQuestStepDescription(Quest, 1, "I have found the registry.")
 	end
 end

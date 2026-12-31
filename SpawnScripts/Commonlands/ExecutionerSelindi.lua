@@ -2,10 +2,11 @@
     Script Name    : SpawnScripts/Commonlands/ExecutionerSelindi.lua
     Script Author  : Premierio015
     Script Date    : 2021.05.24 06:05:32
-    Script Purpose : 
+    Script Purpose : Freeport to Qeynos - Exile giver. Step 1 makes the player an exile of Freeport (Eternal Pigs, feedback #85).
                    : 
 --]]
 require "SpawnScripts/Generic/DialogModule"
+require "SpawnScripts/Generic/PigsBetrayal"
 
 function spawn(NPC)
 	SetPlayerProximityFunction(NPC,22, "InRange", "LeaveRange")
@@ -55,6 +56,7 @@ function Dialog2(NPC,Spawn)
 end
 
 function Dialog3(NPC,Spawn)
+    PigsBetrayal.Exile(Spawn, "Freeport")
     SetStepComplete(Spawn,5891,1)
     FaceTarget(NPC, Spawn)
 	Dialog.New(NPC, Spawn)   

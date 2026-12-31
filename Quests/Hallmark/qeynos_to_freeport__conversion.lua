@@ -5,13 +5,15 @@
     Script Purpose : 
 
         Zone       : Hallmark
-        Quest Giver: 
-        Preceded by: None
-        Followed by: 
+        Quest Giver: Matthias Siegemaker (Commonlands)
+        Preceded by: Qeynos to Freeport - Exile
+        Followed by: Qeynos to Freeport - Acceptance
 --]]
 
 function Init(Quest)
-	AddQuestStepKill(Quest, 1, "Slay the orc Commander Du'Nar", 1, 100, "\"There is no salvation other than death for the Orcs.  The blood of their officers will be added to the mortar used to cement the walls of our fair city.\" - Matthias", 611, 1)
+	AddQuestPrereqQuest(Quest, 5896)
+	UpdateQuestZone(Quest, "The Commonlands")
+	AddQuestStepKill(Quest, 1, "Slay the orc Commander Du'Nar", 1, 100, "\"There is no salvation other than death for the Orcs.  The blood of their officers will be added to the mortar used to cement the walls of our fair city.\" - Matthias", 611, 330124)
 	AddQuestStepCompleteAction(Quest, 1, "Step1Complete")
 end
 
@@ -30,21 +32,21 @@ end
 function Step1Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 1, "I have slain Commander Du'Nar")
 
-	AddQuestStepKill(Quest, 2, "Slay the orc Commander Grik'Sna", 1, 100, "\"There is no salvation other than death for the Orcs.  The blood of their officers will be added to the mortar used to cement the walls of our fair city.\" - Matthias", 611,1)
+	AddQuestStepKill(Quest, 2, "Slay the orc Commander Grik'Sna", 1, 100, "\"There is no salvation other than death for the Orcs.  The blood of their officers will be added to the mortar used to cement the walls of our fair city.\" - Matthias", 611, 330324)
 	AddQuestStepCompleteAction(Quest, 2, "Step2Complete")
 end
 
 function Step2Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 2, "I have slain Commander Grik'Sna")
 
-	AddQuestStepKill(Quest, 3, "Slay the orc Lieutenant Vrah'Kna", 1, 100,"\"There is no salvation other than death for the Orcs.  The blood of their officers will be added to the mortar used to cement the walls of our fair city.\" - Matthias", 611, 1)
+	AddQuestStepKill(Quest, 3, "Slay the orc Lieutenant Vrah'Kna", 1, 100,"\"There is no salvation other than death for the Orcs.  The blood of their officers will be added to the mortar used to cement the walls of our fair city.\" - Matthias", 611, 330325)
 	AddQuestStepCompleteAction(Quest, 3, "Step3Complete")
 end
 
 function Step3Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 3, "I have slain Lieutenant Vrah'Kna")
 
-	AddQuestStepKill(Quest, 4, "Slay the orc General Vhar'Taug", 1, 100,"\"There is no salvation other than death for the Orcs.  The blood of their officers will be added to the mortar used to cement the walls of our fair city.\" - Matthias", 611,1)
+	AddQuestStepKill(Quest, 4, "Slay the orc General Vhar'Taug", 1, 100,"\"There is no salvation other than death for the Orcs.  The blood of their officers will be added to the mortar used to cement the walls of our fair city.\" - Matthias", 611, 330333)
 	AddQuestStepCompleteAction(Quest, 4, "Step4Complete")
 end
 
