@@ -8,7 +8,7 @@
 
 -- Increases Piercing and Ranged of caster by 5.0
 
-function cast(Caster, Target)
+function cast(Caster, Target, SkillAmt)
     AddSkillBonus(Target, GetSkillIDByName("Piercing"), SkillAmt)
     AddSkillBonus(Target, GetSkillIDByName("Ranged"), SkillAmt)
 end

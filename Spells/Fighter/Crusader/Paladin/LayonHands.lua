@@ -17,7 +17,7 @@ function cast(Caster, Target, statBonus, mitBonus, HealMin, HealMax)
 
     -- Heals target for 42.1 - 51.5% of max health
     --     This effect cannot be critically applied.
-   SpellHeal(Heal, GetPCTOfHP(Target, HealMin), GetPCTOfHP(Target, HealMax), nil, 2, 1)
+   SpellHeal("Heal", GetPCTOfHP(Target, HealMin), GetPCTOfHP(Target, HealMax), nil, 2, 1)
 end
 function remove(Caster, Target)
     RemoveSpellBonus(Target)

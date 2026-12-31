@@ -7,10 +7,10 @@
 --]]
 
 -- Inflicts 216 - 400 poison damage on target  
-function cast(Caster, Target, DmgType, MinVal, MaxVal)  
-SpellDamage(Target, DmgType, MinVal, MaxVal, Power)
+function cast(Caster, Target, DmgType, MinVal, MaxVal, Pwr)  
+SpellDamage(Target, DmgType, MinVal, MaxVal)
 -- Increases power of caster by 21
-SpellHeal(Power, Pwr, nil, Caster)
+SpellHeal("Power", Pwr, Pwr, Caster)
 
 
 

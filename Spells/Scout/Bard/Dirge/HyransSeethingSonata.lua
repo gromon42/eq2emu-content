@@ -9,7 +9,7 @@
 -- Increases Hate Gain of target by 17.4%
 -- Increases Aggression of target by 12.4
 
-function cast(Caster, Target)
+function cast(Caster, Target, Hate, Aggro)
     AddSpellBonus(Target, 624, Hate)
     AddSkillBonus(Target, GetSkillIDByName("Aggression"), Aggro)
 

@@ -21,7 +21,7 @@ function cast(Caster, Target, MinVal, MaxVal, MinPow, MaxPow)
     Level = GetLevel(Caster)
     SpellLevel = 16
     Mastery = SpellLevel + 10
-    StatBonus = GetAgi(Caster) / 10
+    StatBonus = 0 -- stats-scripts: was GetAgi(Caster) / 10; the server adds the stat bonus now
         
     if Level < Mastery then
         LvlBonus = Level - SpellLevel
@@ -33,7 +33,7 @@ function cast(Caster, Target, MinVal, MaxVal, MinPow, MaxPow)
     MinDmg = math.floor(DmgBonus) * 2 + MinVal
     
     SpellDamage(Target, 2, MinDmg, MaxDmg)
-    SpellHeal(Target, "Power", MinPow, MaxPow)
+    ModifyPower(Target, math.random(math.min(MinPow, MaxPow), math.max(MinPow, MaxPow)))
 
 end
 

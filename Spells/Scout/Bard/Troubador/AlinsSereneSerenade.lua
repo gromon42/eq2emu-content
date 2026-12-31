@@ -18,9 +18,9 @@ function cast(Caster, Target, HateGain, Decrease)
 	AddProc(Target, 15, 100, nil, 1)
 end
 
-function proc(Caster, Target, HateGain, Decrease)
+function proc(Caster, Target, Type, HateGain, Decrease)
 	if Type == 15 then    
-		ProcHate(Caster, Target, Hate, "Serenade")
+		ProcHate(Caster, Target, Decrease, "Serenade")
 			end
 end
 

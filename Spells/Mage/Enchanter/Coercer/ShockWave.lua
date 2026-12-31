@@ -11,7 +11,7 @@
 -- Epic targets gain an immunity to Stun effects of 15.0 seconds and duration is reduced to 1.7 seconds.
 -- Resistibility increases against targets higher than level 29.
 
-function cast(Caster, Target)
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
     AddControlEffect(Target, 4)
 	SpellDamage(Target, DmgType, MinVal, MaxVal)
 	-- Say(Caster, "Immunity and Resistability not implemented.")

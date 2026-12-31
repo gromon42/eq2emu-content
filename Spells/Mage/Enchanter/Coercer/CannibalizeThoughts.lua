@@ -16,7 +16,7 @@ local group = GetGroup(Caster)
 if group == nil then
     SpellHeal("Power", GrpPwr, 0, Caster)
 else
-    for k,v in ipairs(GetGroup(Spawn)) do
+    for k,v in ipairs(group) do
         SpellHeal("Power", GrpPwr, 0, v)
     end
 end
@@ -28,7 +28,7 @@ local group = GetGroup(Caster)
 if group == nil then
     SpellHeal("Power", GrpPwr, 0, Caster)
 else
-    for k,v in ipairs(GetGroup(Spawn)) do
+    for k,v in ipairs(group) do
         SpellHeal("Power", GrpPwr, 0, v)
     end
 end

@@ -12,7 +12,7 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal, DotType, MinVal2, MaxVal2
  SpellDamage(Target, DmgType, MinVal, MaxVal)  
 end
 
-function tick(Caster, Target)
+function tick(Caster, Target, DmgType, MinVal, MaxVal, DotType, MinVal2, MaxVal2)
 -- Inflicts 2 - 3 poison damage on target instantly and every 4 seconds
   SpellDamage(Target, DotType, MinVal2, MaxVal2)
 end

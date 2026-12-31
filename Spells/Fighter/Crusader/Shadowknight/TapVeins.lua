@@ -7,7 +7,7 @@
 --]]
 --this needs to hit everything and tap each mob
 
-function cast(Caster, Target, DmgType, MinVal, HealType, pctHealMin, pctHealMax)
+function cast(Caster, Target, DmgType, MinVal, pctHealMin, pctHealMax)
     -- Say(Caster, "spell heals a portion of total amount of damage... not implemented.")
 
 -- Applies Tap on termination.

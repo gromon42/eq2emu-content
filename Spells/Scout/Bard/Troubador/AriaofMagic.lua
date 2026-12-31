@@ -13,7 +13,7 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal)
 	AddProc(Target, 5, 30, nil, 1)
 end
 
-function proc(Caster, Target, Type, DmgType, Minval, MaxVal)
+function proc(Caster, Target, Type, DmgType, MinVal, MaxVal)
 	ProcDamage(Caster, Target, "Dissonant Note", DmgType, MinVal, MaxVal)
 end
 

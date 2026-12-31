@@ -17,7 +17,7 @@ function cast(Caster, Target, DmgType, DmgLow, DmgHigh)
     end
 end
 
-function remove(Caster, Target, DmgType, DmgLow, DmgHigh)
+function remove(Caster, Target, Reason, DmgType, DmgLow, DmgHigh)
     RemoveControlEffect(Target, 3)
     SpellDamage(Target, DmgType, DmgLow, DmgHigh)
 end

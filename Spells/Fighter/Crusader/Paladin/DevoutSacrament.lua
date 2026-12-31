@@ -12,7 +12,7 @@
 -- The healing of this spell cannot be modified except by direct means
 function cast(Caster, Target, BonusAmt, pctHealMin, pctHealMax)
 AddSpellBonus(Target, 606, BonusAmt)
-SpellHeal(Heal, GetPCTOfHP(Target, pctHealMin), GetPCTOfHP(Target, pctHealMax), nil, 2, 1)
+SpellHeal("Heal", GetPCTOfHP(Target, pctHealMin), GetPCTOfHP(Target, pctHealMax), nil, 2, 1)
 end
 
 function remove(Caster, Target)

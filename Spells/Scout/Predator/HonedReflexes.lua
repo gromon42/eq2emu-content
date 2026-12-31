@@ -8,7 +8,7 @@
 
 -- Increases Haste of caster by 23.7
 
-function cast(Caster, Target)
+function cast(Caster, Target, Haste)
     AddSpellBonus(Target, 617, Haste)
 
 end

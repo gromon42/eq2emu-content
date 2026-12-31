@@ -8,7 +8,7 @@
 
 -- Increases Crushing, Slashing, Piercing and Ranged of caster by 4.5
 
-function cast(Caster, Target)
+function cast(Caster, Target, SkillAmt)
     AddSkillBonus(Target, GetSkillIDByName("Crushing"), SkillAmt)
     AddSkillBonus(Target, GetSkillIDByName("Slashing"), SkillAmt)
     AddSkillBonus(Target, GetSkillIDByName("Piercing"), SkillAmt)

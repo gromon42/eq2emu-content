@@ -9,7 +9,7 @@
 function cast(Caster, Target, MinVal, MaxVal, PhyBonus)
     -- Heals target for 15.4 - 18.8% of max health
     --     This effect cannot be critically applied.
-  SpellHeal(Heal, GetPCTOfHP(Caster, MinVal), GetPCTOfHP(Caster, MaxVal),Caster, 2, 1)
+  SpellHeal("Heal", GetPCTOfHP(Caster, MinVal), GetPCTOfHP(Caster, MaxVal),Caster, 2, 1)
 
     -- Increases Mitigation of target vs physical damage by 76
     AddSpellBonus(Target, 200, PhyBonus)

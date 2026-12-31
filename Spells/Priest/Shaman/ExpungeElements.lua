@@ -8,7 +8,7 @@
 
 function cast(Caster, Target, Ward)
     CureByType(1, 3, "", (GetLevel(Caster) * 1.08) + 1)
-    AddWard(Target, Ward, 1)
+    AddWard(Ward, 0, 2)
 end
 
 function remove(Caster, Target)

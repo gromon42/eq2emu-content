@@ -7,7 +7,7 @@
 --]]
 
 function cast(Caster, Target, Male, Female)
-	if GetGender(Spawn) == 1 then
+	if GetGender(Target) == 1 then
         SetIllusion(Target, Male)
     else
         SetIllusion(Target, Female)

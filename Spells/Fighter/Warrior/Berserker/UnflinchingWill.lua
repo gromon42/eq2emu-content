@@ -23,7 +23,7 @@ function cast(Caster, Target, OffSkillAmt, Agro, DefSkillAmt, MitAmt)
     AddSkillBonus(Target, GetSkillIDByName("Parry"), DefSkillAmt)
 
     -- Increases Mitigation of caster vs Elemental damage by 138
-    AddSpellBonus(Target, 201, ResistAmt)
+    AddSpellBonus(Target, 201, MitAmt)
 
     -- Increases the caster's effectiveness of worn armor vs physical damage by 15%
     AddSpellBonus(Target, 678, 15)

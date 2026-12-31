@@ -17,7 +17,7 @@ end
 
 function proc(Caster, Target, Type, HealLow, HealHigh)
 if Type == 15 then    
-SpellHeal(Spawn, "heal", min, max, Target, 0, 0, "Supplicant's Prayer")
+SpellHeal("Heal", HealLow, HealHigh, Target, 0, 0, "Supplicant's Prayer")
     RemoveTriggerFromSpell()
 end
 end

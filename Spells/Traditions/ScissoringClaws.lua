@@ -9,7 +9,7 @@
 -- Inflicts 1 - 2 crushing damage on target
 -- Inflicts 1 - 2 slashing damage on target
 
-function cast(Caster, Target)
+function cast(Caster, Target, DmgType, MinVal, MaxVal, DmgType2, Minval2, MaxVal2)
     SpellDamage(Target, DmgType, MinVal, MaxVal)
     SpellDamage(Target, DmgType2, Minval2, MaxVal2)
 end

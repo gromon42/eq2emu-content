@@ -10,7 +10,7 @@
 -- Decreases Slashing, Crushing and Piercing of target by 1.5
 
 function cast(Caster, Target, DmgType, MinVal, MaxVal, SkillAmt)
-	SpellDamage(Target, DmgType, MinVal, Maxval)
+	SpellDamage(Target, DmgType, MinVal, MaxVal)
 		if LastSpellAttackHit() then
 			AddSkillBonus(Target, GetSkillIDByName("Slashing"), SkillAmt)
 

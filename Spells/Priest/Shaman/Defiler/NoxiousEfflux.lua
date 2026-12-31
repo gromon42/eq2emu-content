@@ -8,7 +8,7 @@
 
 function cast(Caster, Target, Sta, Nox)
     -- Increases STA of group members (AE) by 3.0
-    AddSpellBonus(Target, 1, BonusAmt)
+    AddSpellBonus(Target, 1, Sta)
 
     -- Increases Mitigation of group members (AE) vs noxious damage by 194
     AddSpellBonus(Target, 202, Nox)

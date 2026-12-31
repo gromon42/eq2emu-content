@@ -12,7 +12,7 @@
 -- Target will lose 8% more power when power is consumed
 -- 8% of target's power consumed will also be drained from target's health
 
-function cast(Caster, Target, DmgType, MinVal, MaxVal, Debuff)
+function cast(Caster, Target, DmgType, MinVal, MaxVal, CastSpeed, Debuff)
 	SpellDamage(Target, DmgType, MinVal, MaxVal)
     AddSpellBonus(Target, 664, CastSpeed)
     AddSkillBonus(Target, GetSkillIDByName("Defense"), Debuff)

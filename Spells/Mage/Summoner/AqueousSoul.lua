@@ -14,5 +14,5 @@ end
 
 
 function remove(Caster, Target)
-BreatheUnderwater(Target, False)
+BreatheUnderwater(Target, false)
 end

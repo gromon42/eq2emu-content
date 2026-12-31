@@ -7,9 +7,9 @@
 --]]
 
 
-function cast(Caster, Target)
+function cast(Caster, Target, DmgType, MinVal, MaxVal, Mit)
 -- Inflicts 40 - 67 melee damage on target
-SpellDamage(Target, DmgType, MinVal, MaxVal, Mit)
+SpellDamage(Target, DmgType, MinVal, MaxVal)
 -- Inflicts 40 - 67 melee damage on target
 if LastSpellAttackHit() then
 SpellDamage(Target, DmgType, MinVal, MaxVal)

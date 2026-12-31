@@ -16,7 +16,7 @@ SpellDamage(Target, DmgType, MinVal, MaxVal)
 -- Decreases Mitigation of target encounter vs noxious damage by 414
     AddSpellBonus(Target, 202, Nox)
 end
-function tick(Caster, Target)
+function tick(Caster, Target, DmgType, MinVal, MaxVal)
   SpellDamage(Target, DmgType, MinVal, MaxVal)
 end
 

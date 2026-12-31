@@ -13,6 +13,6 @@ end
 
 
 -- Inflicts 45 - 75 divine damage on target every 4 seconds
-function tick(Caster, Target)
+function tick(Caster, Target, DmgType, MinVal, MaxVal, DotType, DotMin, DotMax)
   SpellDamage(Target, DotType, DotMin, DotMax)
 end
