@@ -16,12 +16,14 @@ function precast(Caster, Target)
     return true
 end
 
+-- Proc type 4 (physical defensive) fires on any melee hit taken; 16 (damaged melee) only when the attacker
+-- is a player.
 function cast(Caster, Target, Chance)
-    AddProc(Target, 16, Chance)
+    AddProc(Target, 4, Chance)
 end
 
 function proc(Caster, Target, Type, Chance)
-    if Type == 16 and IsAlive(Caster) then
+    if Type == 4 and IsAlive(Caster) then
         CastSpell(Caster, 5850, 1, Caster)
     end
 end
