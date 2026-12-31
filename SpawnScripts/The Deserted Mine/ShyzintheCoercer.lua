@@ -44,11 +44,11 @@ end
 
 function spawnfirstwaveisalive(NPC) -- If add alive display warning text / if not go to second wave
     local zone = GetZone(NPC)
-	local firstwavegrp = GetGroup(GetSpawnGroupByID(zone, 4120))
-    if not firstwavegrp == nil then
+	local firstwavegrp = WaveMembers(zone, 4120)
+    if firstwavegrp ~= nil then
 		SetTempVariable(NPC, "combat_notfinish", "0")
         for k,v in ipairs(firstwavegrp) do
-			if IsAlive(GetSpawnByLocationID(zone, v)) then
+			if IsAlive(v) then
 				SetTempVariable(NPC, "combat_notfinish", "1")
 				break
 			end
@@ -68,11 +68,11 @@ end
 
 function spawnfirstwaveisalivefinal(NPC) -- If add alive display fail text and continue pop / if not go to second wave
     local zone = GetZone(NPC)
-	local firstwavegrp = GetGroup(GetSpawnGroupByID(zone, 4120))
-    if not firstwavegrp == nil then
+	local firstwavegrp = WaveMembers(zone, 4120)
+    if firstwavegrp ~= nil then
 		SetTempVariable(NPC, "combat_notfinish", "0")
         for k,v in ipairs(firstwavegrp) do
-			if IsAlive(GetSpawnByLocationID(zone, v)) then
+			if IsAlive(v) then
 				SetTempVariable(NPC, "combat_notfinish", "1")
 				break
 			end
@@ -99,11 +99,11 @@ end
 
 function spawnsecondwaveisalive(NPC) -- If add alive display warning text / if not go to second wave
     local zone = GetZone(NPC)
-	local firstwavegrp = GetGroup(GetSpawnGroupByID(zone, 4121))
-    if not firstwavegrp == nil then
+	local firstwavegrp = WaveMembers(zone, 4121)
+    if firstwavegrp ~= nil then
 		SetTempVariable(NPC, "combat_notfinish", "0")
         for k,v in ipairs(firstwavegrp) do
-			if IsAlive(GetSpawnByLocationID(zone, v)) then
+			if IsAlive(v) then
 				SetTempVariable(NPC, "combat_notfinish", "1")
 				break
 			end
@@ -124,11 +124,11 @@ end
 
 function spawnsecondwaveisalivefinal(NPC)
     local zone = GetZone(NPC)
-	local firstwavegrp = GetGroup(GetSpawnGroupByID(zone, 4121))
-    if not firstwavegrp == nil then
+	local firstwavegrp = WaveMembers(zone, 4121)
+    if firstwavegrp ~= nil then
 		SetTempVariable(NPC, "combat_notfinish", "0")
         for k,v in ipairs(firstwavegrp) do
-			if IsAlive(GetSpawnByLocationID(zone, v)) then
+			if IsAlive(v) then
 				SetTempVariable(NPC, "combat_notfinish", "1")
 				break
 			end
@@ -143,23 +143,23 @@ function spawnsecondwaveisalivefinal(NPC)
 	else
 		Say(NPC, "Good work with those symbiants.  I should be done here soon.")
 		SetTempVariable(NPC, "combat_finish", "0")
-		AddTimer(NPC, 300000, "spawnsecondwave")
+		AddTimer(NPC, 300000, "spawnthirdwave")
 	end
 end
 
 function spawnthirdwave(NPC)
     local zone = GetZone(NPC)
 	SpawnGroupByID(zone, 4122) -- Greather Symbiant
-	AddTimer(NPC, 120000, "spawnthirdisalive")
+	AddTimer(NPC, 120000, "spawnthirdwaveisalive")
 end
 
 function spawnthirdwaveisalive(NPC) -- If add alive display warning text / if not go to second wave
     local zone = GetZone(NPC)
-	local firstwavegrp = GetGroup(GetSpawnGroupByID(zone, 4122))
-    if not firstwavegrp == nil then
+	local firstwavegrp = WaveMembers(zone, 4122)
+    if firstwavegrp ~= nil then
 		SetTempVariable(NPC, "combat_notfinish", "0")
         for k,v in ipairs(firstwavegrp) do
-			if IsAlive(GetSpawnByLocationID(zone, v)) then
+			if IsAlive(v) then
 				SetTempVariable(NPC, "combat_notfinish", "1")
 				break
 			end
@@ -174,17 +174,17 @@ function spawnthirdwaveisalive(NPC) -- If add alive display warning text / if no
 	else
 		Say(NPC, "Good work with those symbiants.  I should be done here soon.")
 		SetTempVariable(NPC, "combat_finish", "0")
-		AddTimer(NPC, 300000, "spawnbehemoth")
+		AddTimer(NPC, 300000, "spawnbehemot")
 	end
 end
 
 function spawnthirdwaveisalivefinal(NPC)
     local zone = GetZone(NPC)
-	local firstwavegrp = GetGroup(GetSpawnGroupByID(zone, 4122))
-    if not firstwavegrp == nil then
+	local firstwavegrp = WaveMembers(zone, 4122)
+    if firstwavegrp ~= nil then
 		SetTempVariable(NPC, "combat_notfinish", "0")
         for k,v in ipairs(firstwavegrp) do
-			if IsAlive(GetSpawnByLocationID(zone, v)) then
+			if IsAlive(v) then
 				SetTempVariable(NPC, "combat_notfinish", "1")
 				break
 			end
@@ -246,4 +246,12 @@ function CombatReset(NPC)
 end
 
 function randomchat(NPC, Message)
+end
+
+function WaveMembers(zone, group_id) -- the spawns of a spawn group still in the zone, or nil
+	local member = GetSpawnByGroupID(zone, group_id)
+	if member == nil then
+		return nil
+	end
+	return GetGroup(member)
 end
