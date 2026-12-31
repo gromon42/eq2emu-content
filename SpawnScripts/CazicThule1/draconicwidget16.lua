@@ -15,7 +15,7 @@ end
 
 function casted_on(NPC, Spawn, SpellName)
 	if SpellName == 'open the book' then
-    QuestStepIsComplete(Spawn,Drag,18)
+    SetStepComplete(Spawn, Drag, 18)
 end
 end
 

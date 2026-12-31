@@ -14,7 +14,7 @@ end
 
 function casted_on(NPC, Spawn, SpellName)
 	if SpellName == 'open the scroll' then
-    QuestStepIsComplete(Spawn,Drag,3)
+    SetStepComplete(Spawn, Drag, 3)
 end
 end
 

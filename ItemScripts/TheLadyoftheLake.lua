@@ -17,7 +17,7 @@ end
 
 function Page1(Item, Player)
 conversation = CreateConversation()
-if not HasQuest(Spawn,Lake) and not HasCompletedQuest(Spawn,Lake)then
+if not HasQuest(Player,Lake) and not HasCompletedQuest(Player,Lake)then
 QuestStart(Item,Player)
 end
 if GetQuestStep(Player,Lake) >=2 then
@@ -30,7 +30,7 @@ end
 function Page2(Item, Player)
 conversation = CreateConversation()
 if GetQuestStep(Player,Lake)==2 then
-    QuestStepIsComplete(Player,Lake,2)
+    SetStepComplete(Player, Lake, 2)
 end
 if GetQuestStep(Player,Lake) >=4 then
 AddConversationOption(conversation, "Entry Three","Page3")
@@ -43,7 +43,7 @@ end
 function Page3(Item, Player)
 conversation = CreateConversation()
 if GetQuestStep(Player,Lake)==4 then
-    QuestStepIsComplete(Player,Lake,4)
+    SetStepComplete(Player, Lake, 4)
 end
 if GetQuestStep(Player,Lake) >=6 then
 AddConversationOption(conversation, "Entry Four","Page4")
@@ -56,7 +56,7 @@ end
 function Page4(Item, Player)
 conversation = CreateConversation()
 if GetQuestStep(Player,Lake)==6 then
-    QuestStepIsComplete(Player,Lake,6)
+    SetStepComplete(Player, Lake, 6)
 end
 if GetQuestStep(Player,Lake) >=8 then
 AddConversationOption(conversation, "Entry Five","Page5")
@@ -69,7 +69,7 @@ end
 function Page5(Item, Player)
 conversation = CreateConversation()
 if GetQuestStep(Player,Lake)==8 then
-    QuestStepIsComplete(Player,Lake,8)
+    SetStepComplete(Player, Lake, 8)
 end
 if GetQuestStep(Player,Lake) >=10 then
 AddConversationOption(conversation, "Entry Six","Page6")
@@ -82,7 +82,7 @@ end
 function Page6(Item, Player)
 conversation = CreateConversation()
 if GetQuestStep(Player,Lake)==10 then
-    QuestStepIsComplete(Player,Lake,10)
+    SetStepComplete(Player, Lake, 10)
 end
 if GetQuestStep(Player,Lake) >=12 then
 AddConversationOption(conversation, "Entry Seven","Page7")
@@ -95,7 +95,7 @@ end
 function Page7(Item, Player)
 conversation = CreateConversation()
 if GetQuestStep(Player,Lake)==12 then
-    QuestStepIsComplete(Player,Lake,12)
+    SetStepComplete(Player, Lake, 12)
 end
 if GetQuestStep(Player,Lake) >=14 then
 AddConversationOption(conversation, "Entry Eight","Page8")
@@ -108,7 +108,7 @@ end
 function Page8(Item, Player)
 conversation = CreateConversation()
 if GetQuestStep(Player,Lake)==14 then
-    QuestStepIsComplete(Player,Lake,14)
+    SetStepComplete(Player, Lake, 14)
 end
 if GetQuestStep(Player,Lake) >=16 then
 AddConversationOption(conversation, "Entry Nine","Page9")
@@ -121,7 +121,7 @@ end
 function Page9(Item, Player)
 conversation = CreateConversation()
 if GetQuestStep(Player,Lake)==16 then
-    QuestStepIsComplete(Player,Lake,16)
+    SetStepComplete(Player, Lake, 16)
 end
 if GetQuestStep(Player,Lake) >=18 then
 AddConversationOption(conversation, "Entry Ten","Page10")
@@ -134,7 +134,7 @@ end
 function Page10(Item, Player)
 conversation = CreateConversation()
 if GetQuestStep(Player,Lake)==18 then
-    QuestStepIsComplete(Player,Lake,18)
+    SetStepComplete(Player, Lake, 18)
 end
 AddConversationOption(conversation, "Turn back to previous entry.","Page9")
 AddConversationOption(conversation, "Close the book.","CloseItemConversation")

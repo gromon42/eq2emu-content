@@ -52,6 +52,6 @@ function Dialog2(NPC, Spawn)
 	Dialog.AddLanguage(25)
 	Dialog.AddOption("I'll be back. ")
 	Dialog.Start()
-	QuestStepIsComplete(Spawn,Drag,1)
+	SetStepComplete(Spawn, Drag, 1)
 end
 

@@ -3,14 +3,22 @@
 	Script Purpose	: Deputy Nettlebrine 
 	Script Author	: Cynnar/Patrick_Boyd
 	Script Date	: 2020.9.7
-	Script Notes	: Updated to include WatchYourStepInTheTSPartIV quest complete. Still has bugs
+	Script Notes	: Updated to include WatchYourStepInTheTSPartIV quest complete. Eternal Pigs 2026.12.31: the
+			  Enchanted Lands deputy quests 5777-5780 (offers and turn-ins).
 --]]
 
 local WatchYourStepInTheTSPartIV = 102
-local StartofSomethingBig = 118
+local StartofSomethingBig = 5777
+local SurveyorSays = 5778
+local WhatsThisThingDo = 5779
+local SanityCheck = 5780
+local UnusualObject = 3829
 
 function spawn(NPC)
-
+	ProvidesQuest(NPC, StartofSomethingBig)
+	ProvidesQuest(NPC, SurveyorSays)
+	ProvidesQuest(NPC, WhatsThisThingDo)
+	ProvidesQuest(NPC, SanityCheck)
 end
 
 function respawn(NPC)
@@ -20,22 +28,61 @@ end
 function hailed(NPC, Spawn)
 	FaceTarget(NPC, Spawn)
 	conversation = CreateConversation()
-
-	if HasQuest(Spawn, StartofSomethingBig) then
-		PlayFlavor(NPC, "", "Greetings, stranger!", "", 1689589577, 4560189, Spawn)
-		AddConversationOption(conversation, "No, not yet.")
-		StartConversation(conversation, NPC, Spawn, "How's it going? Any luck getting back the artifacts?")
-	elseif HasQuest(Spawn, WatchYourStepInTheTSPartIV) and GetQuestStep(Spawn, WatchYourStepInTheTSPartIV) == 1 then
+	if HasQuest(Spawn, WatchYourStepInTheTSPartIV) and GetQuestStep(Spawn, WatchYourStepInTheTSPartIV) == 1 then
 		PlayFlavor(NPC, "", "Greetings, stranger!", "", 1689589577, 4560189, Spawn)
 		AddConversationOption(conversation, "I have a letter for you.", "dlg_5_0")
 		StartConversation(conversation, NPC, Spawn, "How can I help you?")
-	else
-		-- This seems to be a bug... anyone know what the default conversation is supposed to be?
+	elseif GetQuestStep(Spawn, StartofSomethingBig) == 7 then
+		SetStepComplete(Spawn, StartofSomethingBig, 7)
+		AddConversationOption(conversation, "Glad I could help.")
+		StartConversation(conversation, NPC, Spawn, "You found them! The mask, the gladius, the old Bravefoot helm... all of it! The museum committee will have to listen to me now. Thank you, friend!")
+	elseif HasQuest(Spawn, StartofSomethingBig) then
 		PlayFlavor(NPC, "", "Greetings, stranger!", "", 1689589577, 4560189, Spawn)
 		AddConversationOption(conversation, "No, not yet.")
 		StartConversation(conversation, NPC, Spawn, "How's it going? Any luck getting back the artifacts?")
-	end	
-
+	elseif GetQuestStep(Spawn, SurveyorSays) == 5 then
+		SetStepComplete(Spawn, SurveyorSays, 5)
+		AddConversationOption(conversation, "You're welcome.")
+		StartConversation(conversation, NPC, Spawn, "The Fae Isle, the Riverwatch, Granary Hill and the Runnyeye Ward... this survey is just what the committee asked for! Here, this is for your trouble.")
+	elseif HasQuest(Spawn, SurveyorSays) then
+		AddConversationOption(conversation, "Not yet.")
+		StartConversation(conversation, NPC, Spawn, "Have you finished the survey? The committee needs to see the Fae Isle, the Riverwatch, Granary Hill and the Runnyeye Ward.")
+	elseif GetQuestStep(Spawn, WhatsThisThingDo) == 1 then
+		if not HasItem(Spawn, UnusualObject, 1) then
+			SummonItem(Spawn, UnusualObject, 1)
+		end
+		SetStepComplete(Spawn, WhatsThisThingDo, 1)
+		AddConversationOption(conversation, "I'll see what I can do.")
+		StartConversation(conversation, NPC, Spawn, "Here it is. We found it in the wreck of my wagon. It looks like part of something, but none of us can tell what. Some pieces must be missing. Those briarpaw cubs drag off anything shiny...")
+	elseif GetQuestStep(Spawn, WhatsThisThingDo) == 5 then
+		SetStepComplete(Spawn, WhatsThisThingDo, 5)
+		AddConversationOption(conversation, "Thank you!")
+		StartConversation(conversation, NPC, Spawn, "So it was a weapon all along! Well, a weapon doesn't belong in a museum of peaceful halfling life. You rebuilt it, you keep it.")
+	elseif HasQuest(Spawn, WhatsThisThingDo) then
+		AddConversationOption(conversation, "Not yet.")
+		StartConversation(conversation, NPC, Spawn, "Any luck figuring out what that thing is?")
+	elseif not HasQuest(Spawn, StartofSomethingBig) and not HasCompletedQuest(Spawn, StartofSomethingBig) then
+		PlayFlavor(NPC, "", "Greetings, stranger!", "", 1689589577, 4560189, Spawn)
+		AddConversationOption(conversation, "Are you having a hard day, Deputy?", "dlg_4_1")
+		AddConversationOption(conversation, "Farewell.")
+		StartConversation(conversation, NPC, Spawn, "Oh, hello there. Don't mind me, I'm just thinking about all we've lost.")
+	elseif HasCompletedQuest(Spawn, StartofSomethingBig) and CanReceiveQuest(Spawn, SurveyorSays) then
+		AddConversationOption(conversation, "What do you need?", "OfferSurveyorSays")
+		AddConversationOption(conversation, "Perhaps later.")
+		StartConversation(conversation, NPC, Spawn, "The committee loved the artifacts! Now they want to know how the land lies before they decide where the museum goes. Would you survey a few places for me?")
+	elseif HasCompletedQuest(Spawn, SurveyorSays) and CanReceiveQuest(Spawn, WhatsThisThingDo) then
+		AddConversationOption(conversation, "Show me.", "OfferWhatsThisThingDo")
+		AddConversationOption(conversation, "Perhaps later.")
+		StartConversation(conversation, NPC, Spawn, "Say, you're good at finding things. I have an unusual object here, and nobody can tell me what it is. Want to take a look?")
+	elseif HasCompletedQuest(Spawn, WhatsThisThingDo) and CanReceiveQuest(Spawn, SanityCheck) then
+		AddConversationOption(conversation, "How is the museum coming along?", "dlg_2_1")
+		AddConversationOption(conversation, "Perhaps later.")
+		StartConversation(conversation, NPC, Spawn, "Greetings, friend!")
+	else
+		PlayFlavor(NPC, "", "Greetings, stranger!", "", 1689589577, 4560189, Spawn)
+		AddConversationOption(conversation, "Farewell.")
+		StartConversation(conversation, NPC, Spawn, "Thanks again for all your help. The village won't forget it.")
+	end
 end
 
 function dlg_0_1(NPC, Spawn)
@@ -89,7 +136,7 @@ function dlg_2_3(NPC, Spawn)
 	conversation = CreateConversation()
 
 	PlayFlavor(NPC, "", "", "", 0, 0, Spawn)
-		AddConversationOption(conversation, "No problem.", "dlg_2_4")
+		AddConversationOption(conversation, "No problem.", "OfferSanityCheck")
 	StartConversation(conversation, NPC, Spawn, "You don't have to bake it yourself, of course.  Just pick one up on your way to see Deputy Kegie.  He's in the wagon alongside the Drain, this side of the wall.")
 end
 
@@ -108,8 +155,24 @@ function dlg_4_2(NPC, Spawn)
 	conversation = CreateConversation()
 
 	PlayFlavor(NPC, "", "", "", 0, 0, Spawn)
-		AddConversationOption(conversation, "I'll see what I can do.", "dlg_4_3")
+		AddConversationOption(conversation, "I'll see what I can do.", "OfferStartofSomethingBig")
 	StartConversation(conversation, NPC, Spawn, "Terrific!  You see, I'm trying to gather up some of the artifacts from the old days.  The wagon I'd been storing the items in was smashed to bits and those mischievous fairies and sirens conspired to get all my artifacts!  I've been able to get most of them, but there's still a few missing.  Could you look around and get them back for me?")
+end
+
+function OfferStartofSomethingBig(NPC, Spawn)
+	OfferQuest(NPC, Spawn, StartofSomethingBig)
+end
+
+function OfferSurveyorSays(NPC, Spawn)
+	OfferQuest(NPC, Spawn, SurveyorSays)
+end
+
+function OfferWhatsThisThingDo(NPC, Spawn)
+	OfferQuest(NPC, Spawn, WhatsThisThingDo)
+end
+
+function OfferSanityCheck(NPC, Spawn)
+	OfferQuest(NPC, Spawn, SanityCheck)
 end
 
 function dlg_5_0(NPC, Spawn)

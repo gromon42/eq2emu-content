@@ -105,6 +105,9 @@ function Page14(Item, Player)
 end
 
 function Page15(Item, Player)
+    if GetQuestStep(Player, 5931) == 1 then
+        SetStepComplete(Player, 5931, 1)
+    end
     conversation = CreateConversation()
     AddConversationOption(conversation, "Close", "CloseItemConversation")
     StartDialogConversation(conversation, 2, Item, Player, "In secret, several of our strongest broke free and are repeating the journey made so long ago when we first sent word to Freeport and Qeynos that the Rallosians were on the move. Surely we have atoned for our offenses against the gods and will be saved.")

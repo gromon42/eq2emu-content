@@ -19,7 +19,10 @@ end
 
 function hailed(NPC, Spawn)
 	FaceTarget(NPC, Spawn)
-    if not HasQuest(Spawn, Trash) and not HasCompletedQuest(Spawn, Trash) then Dialog1(NPC, Spawn) else
+    if GetQuestStep(Spawn, Trash) == 2 then
+        SetStepComplete(Spawn, Trash, 2)
+        Dialog6(NPC, Spawn)
+    elseif not HasQuest(Spawn, Trash) and not HasCompletedQuest(Spawn, Trash) then Dialog1(NPC, Spawn) else
 	RandomGreeting(NPC, Spawn)
 end
 end

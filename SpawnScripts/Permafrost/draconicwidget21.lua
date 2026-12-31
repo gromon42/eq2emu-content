@@ -15,7 +15,7 @@ end
 
 function casted_on(NPC, Spawn, SpellName)
 	if SpellName == 'open the rucksack' then
-    QuestStepIsComplete(Spawn,Drag,23)
+    SetStepComplete(Spawn, Drag, 23)
 end
 end
 

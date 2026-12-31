@@ -9,8 +9,6 @@
 local TheStoriesofEverfrost = 167
 local A_Pioneer_Without_A_Wagon = 168
 
-local 
-
 function spawn(NPC)
      ProvidesQuest(NPC, A_Pioneer_Without_A_Wagon)
 
@@ -27,6 +25,8 @@ function hailed(NPC, Spawn)
           Quest1Chat_1(NPC, Spawn)
      elseif HasQuest(Spawn, A_Pioneer_Without_A_Wagon) == true and GetQuestStep(Spawn, 168) == 1 then
           Quest1Chat_5(NPC, Spawn)
+     elseif HasQuest(Spawn, A_Pioneer_Without_A_Wagon) == true and GetQuestStep(Spawn, 168) == 2 then
+          Quest1Chat_6(NPC, Spawn)
      end
 
 end
@@ -83,6 +83,15 @@ function Quest1Chat_5(NPC, Spawn)
 
     AddConversationOption(conversation, "No, I will keep searching though.")
     StartConversation(conversation, NPC, Spawn, "Well? Have you managed to find all of it? Or even just some?")
+end
+
+function Quest1Chat_6(NPC, Spawn)
+    FaceTarget(NPC, Spawn)
+    SetStepComplete(Spawn, A_Pioneer_Without_A_Wagon, 2)
+    conversation = CreateConversation()
+
+    AddConversationOption(conversation, "You're welcome.")
+    StartConversation(conversation, NPC, Spawn, "You found them! Samuel's things, our things... Thank you, thank you. Please, take this for your trouble. Now I can finally leave this frozen place.")
 end
 
 function Offer_Quest_APWOAW(NPC, Spawn)

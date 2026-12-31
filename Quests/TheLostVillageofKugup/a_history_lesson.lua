@@ -18,7 +18,9 @@ function Init(Quest)
 end
 
 function Accepted(Quest, QuestGiver, Player)
-	-- Add dialog here for when the quest is accepted
+	if not HasItem(Player, 14112, 1) then
+		SummonItem(Player, 14112, 1)
+	end
 end
 
 function Declined(Quest, QuestGiver, Player)

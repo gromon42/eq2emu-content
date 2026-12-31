@@ -31,7 +31,7 @@ function Step1Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 1, "I was given the fleshbound tome.")
 	UpdateQuestTaskGroupDescription(Quest, 1, "I gained an awful looking fleshbound tome from a vagabond named Theeral. This tome details the path of a fortune hunter.")
 
-	AddQuestStepZoneLoc(Quest, 2, "Follow the path of the fortune hunter.", 1, "I must follow the path of the fortune hunter detailed in the fleshbound tome.", 11, 198, -16, 14, 178)
+	AddQuestStepZoneLoc(Quest, 2, "Follow the path of the fortune hunter.", 15, "I must follow the path of the fortune hunter detailed in the fleshbound tome.", 11, 174, -13.5, 10, 178, 198, -16, 14, 178)
 	AddQuestStepCompleteAction(Quest, 2, "Step2Complete")
 end
 
