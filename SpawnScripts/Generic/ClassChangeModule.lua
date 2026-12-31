@@ -1075,3 +1075,48 @@ function RemoveSkills(Player, skill_ids)
         end
     end
 end
+
+
+------------------------------
+-- Subclasses at level 20 (Eternal Pigs)
+-- The level 19 choice (SpawnScripts/Generic/SubclassChoice.lua) stores "sub-<class id>";
+-- the class change adds the subclass starting skills in the server.
+------------------------------
+
+SUBCLASS_PARENT = {
+    [3] = 2, [4] = 2, [6] = 5, [7] = 5, [9] = 8, [10] = 8,
+    [13] = 12, [14] = 12, [16] = 15, [17] = 15, [19] = 18, [20] = 18,
+    [23] = 22, [24] = 22, [26] = 25, [27] = 25, [29] = 28, [30] = 28,
+    [33] = 32, [34] = 32, [36] = 35, [37] = 35, [39] = 38, [40] = 38,
+}
+
+SUBCLASS_NAMES = {
+    [3] = "Guardian", [4] = "Berserker", [6] = "Monk", [7] = "Bruiser",
+    [9] = "Paladin", [10] = "Shadowknight", [13] = "Templar", [14] = "Inquisitor",
+    [16] = "Warden", [17] = "Fury", [19] = "Mystic", [20] = "Defiler",
+    [23] = "Wizard", [24] = "Warlock", [26] = "Illusionist", [27] = "Coercer",
+    [29] = "Conjuror", [30] = "Necromancer", [33] = "Swashbuckler", [34] = "Brigand",
+    [36] = "Troubadour", [37] = "Dirge", [39] = "Ranger", [40] = "Assassin",
+}
+
+function PromoteToSubclass(Player, class_id)
+    if SUBCLASS_PARENT[class_id] ~= GetClass(Player) then
+        return
+    end
+
+    local name = SUBCLASS_NAMES[class_id]
+    local article = string.find(name, "^[AEIOU]") and "an " or "a "
+    SetAdventureClass(Player, class_id)
+    SendMessage(Player, "Congratulations! You are " .. article .. name .. ".", "yellow")
+    SendPopUpMessage(Player, "Congratulations! You are " .. article .. name .. ".", 250, 250, 200)
+    ApplySpellVisual(Player, 324)
+    PlaySound(Player, "sounds/test/endquest.wav", GetX(Player), GetY(Player), GetZ(Player), Player)
+end
+
+for class_id, _ in pairs(SUBCLASS_PARENT) do
+    local fname = "PromoteToSubclass" .. class_id
+    _G[fname] = function(Player)
+        PromoteToSubclass(Player, class_id)
+    end
+    PROMOTE_MAP["sub-" .. class_id] = fname
+end

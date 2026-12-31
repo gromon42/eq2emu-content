@@ -2,31 +2,31 @@
     Script Name    : SpawnScripts/SouthQeynos/TelaminaGarendell.lua
     Script Author  : Dorbin
     Script Date    : 2023.09.19 11:09:55
-    Script Purpose : 
-                   : 
+    Script Purpose : Telamina Garendell, Mage Tower. Gives the Qeynos mage subclass quests
+                     (SpawnScripts/Generic/SubclassGiver.lua).
 --]]
-require "SpawnScripts/Generic/DialogModule"
+require "SpawnScripts/Generic/SubclassGiver"
 
 function spawn(NPC)
     SetInfoStructString(NPC, "action_state", "ponder")
+    SubclassGiverSpawn(NPC, "telamina")
+end
+
+local function Greet(NPC, Spawn)
+    FaceTarget(NPC, Spawn)
+    Dialog.New(NPC, Spawn)
+    Dialog.AddDialog("Magical aptitude is achieved only through rigorous training and testing. One is not granted magical power through talent alone.")
+    Dialog.AddVoiceover("tilliana_steamsieve/qey_south/trainer_conjuror001.mp3", 2213433936, 1054777117)
+    Dialog.AddOption("I see.")
+    Dialog.Start()
 end
 
 function hailed(NPC, Spawn)
-Dialog1(NPC, Spawn)
+    SubclassGiverHail(NPC, Spawn, "telamina", Greet)
 end
-
-function Dialog1(NPC, Spawn)
-	FaceTarget(NPC, Spawn)
-	Dialog.New(NPC, Spawn)
-	Dialog.AddDialog("Magical aptitude is achieved only through rigorous training and testing. One is not granted magical power through talent alone.")
-	Dialog.AddVoiceover("tilliana_steamsieve/qey_south/trainer_conjuror001.mp3", 2213433936, 1054777117)
-	Dialog.AddOption("I see.")
-	Dialog.Start()
-end
-
 
 function respawn(NPC)
-	spawn(NPC)
+    spawn(NPC)
 end
 
 

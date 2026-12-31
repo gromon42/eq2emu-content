@@ -21,7 +21,7 @@ function death(NPC,Spawn)
     h = GetHeading(NPC)
     
     local zone = GetZone(NPC)
-    local new_spawn = SpawnMob(zone, 2180024, true, x, y, y, h)
+    local new_spawn = SpawnMob(zone, 2180024, true, x, y, z, h)
     if new_spawn ~= nil then
         AddSpawnAccess(new_spawn, Spawn)
     end

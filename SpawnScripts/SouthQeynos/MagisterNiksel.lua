@@ -6,6 +6,7 @@
                    : 
 --]]
 require "SpawnScripts/Generic/DialogModule"
+require "SpawnScripts/Generic/SubclassChoice"
 local Mage1 = 5767
 local Mage2 = 5768
 local Sorc = 5769
@@ -61,6 +62,7 @@ function hailed(NPC, Spawn)
     Dialog.AddOption("Still at it Niksel? Just wanted to say hello.")	
     end
     Dialog.AddOption("Um, ok.  Thank you for that.  Good luck with your students.")	
+    SubclassChoiceOption(Spawn, {22, 25, 28})
     Dialog.Start()
 end
 end

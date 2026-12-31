@@ -6,6 +6,7 @@
                    : 
 --]]
 require "SpawnScripts/Generic/DialogModule"
+require "SpawnScripts/Generic/SubclassChoice"
 local Quest1 = 5772
 local Quest2 = 5773
 local Cleric = 5774
@@ -64,6 +65,7 @@ function hailed(NPC, Spawn)
     Dialog.AddOption("I want to learn even more!  What is my next lesson?","FinalClassTest")	
     end
     Dialog.AddOption("Thank you for your blessing.  I wish you a good day as well, Hierophant")
+	SubclassChoiceOption(Spawn, {12, 15, 18})
 	Dialog.Start()
 end
 
