@@ -6,7 +6,7 @@
                    : 
 --]]
 
-local TheHiddenRiddle = 5531
+local TheHiddenRiddle = 5331
 
 function spawn(NPC)
 

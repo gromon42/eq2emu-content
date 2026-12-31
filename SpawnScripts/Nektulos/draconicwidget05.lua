@@ -15,7 +15,7 @@ end
 
 function casted_on(NPC, Spawn, SpellName)
 	if SpellName == 'open the chest' then
-    QuestStepIsComplete(Spawn,Drag,7)
+    SetStepComplete(Spawn, Drag, 7)
 end
 end
 

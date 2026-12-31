@@ -40,7 +40,7 @@ function Step2Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 2, "I found Arddin, the Elddar tree of the Enchanted Lands. ")
 	UpdateQuestTaskGroupDescription(Quest, 2, "I found Arddin, an Elddar tree in the Enchanted Lands, it is sick and being attacked by a corrupted tree folke.")
 
-	AddQuestStepKill(Quest, 3, "I must slay the evil nymphs near Arddin, the Elddar tree. ", 15, 100, "I must clear the area of the corrupted tree folke, the various evil nymphs.", 611, 390195)
+	AddQuestStepKill(Quest, 3, "I must slay the evil nymphs near Arddin, the Elddar tree. ", 15, 100, "I must clear the area of the corrupted tree folke, the various evil nymphs.", 611, 390195, 390194, 390193)
 	AddQuestStepCompleteAction(Quest, 3, "Step3Complete")
 end
 
@@ -48,7 +48,7 @@ function Step3Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 3, "I have destroyed many of the twisted tree folke nymphs.")
 	UpdateQuestTaskGroupDescription(Quest, 3, "I felt I did all I could for young Arddin the Elddar tree of the Enchanted Lands. I should report back to Warble Wildmane.")
 
-	AddQuestStepChat(Quest, 4, "I must report to Warble Wildmane in the Elddar Grove.", 1, "I must report the existence of Arddin the Elddar Tree of the Enchanted Lands to Warble Wildmane in the Elddar Grove.", 11, 2070066,390194,390193)
+	AddQuestStepChat(Quest, 4, "I must report to Warble Wildmane in the Elddar Grove.", 1, "I must report the existence of Arddin the Elddar Tree of the Enchanted Lands to Warble Wildmane in the Elddar Grove.", 11, 2070066)
 	AddQuestStepCompleteAction(Quest, 4, "QuestComplete")
 end
 

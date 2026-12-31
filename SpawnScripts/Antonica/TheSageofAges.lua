@@ -20,7 +20,7 @@ end
 function hailed(NPC, Spawn)
 if GetQuestStep(Spawn,Drag)==1 or GetQuestStep(Spawn,Drag)==2 then
     Dialog19(NPC, Spawn)
-elseif GetQuestStep(Spawn,Drag)==3 or GetQuestStep(Spawn,Drag)==4 or GetQuestStep(Spawn,Drag)==5 or GetQuestStep(Spawn,Drag)==6 or GetQuestStep(Spawn,Drag)==7 or GetQuestStep(Spawn,Drag)==8 or GetQuestStep(Spawn,Drag)==9 or GetQuestStep(Spawn,Drag)==10 or GetQuestStep(Spawn,Drag)==11 or GetQuestStep(Spawn,Drag)==12 or GetQuestStep(Spawn,Drag)==13 or GetQuestStep(Spawn,Drag)==27 or GetQuestStep(Spawn,Drag)==26 or GetQuestStep(Spawn,Drag)==28 or GetQuestStep(Spawn,Drag)==14 or GetQuestStep(Spawn,Drag)==15 or GetQuestStep(Spawn,Drag)==18 or GetQuestStep(Spawn,Drag)==20 or GetQuestStep(Spawn,Drag)==29 then
+elseif GetQuestStep(Spawn,Drag)>=3 and GetQuestStep(Spawn,Drag)<=29 then
     Dialog14(NPC, Spawn)
 --	RandomGreeting(NPC, Spawn)
 elseif HasCompletedQuest(Spawn,Drag) and HasQuest(Spawn,FireIce)then
@@ -97,7 +97,7 @@ end
 
 function DragUpdate(NPC, Spawn)
     	FaceTarget(NPC, Spawn)
-        QuestStepIsComplete(Spawn,Drag,2)
+        SetStepComplete(Spawn, Drag, 2)
 end
 
 function Dialog7(NPC, Spawn)
@@ -139,7 +139,7 @@ end
 
 function DragFinish(NPC, Spawn)
     FaceTarget(NPC, Spawn)
-    QuestStepIsComplete(Spawn,Drag,29)
+    SetStepComplete(Spawn, Drag, 29)
 end
 
 function Dialog11(NPC, Spawn)

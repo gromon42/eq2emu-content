@@ -58,7 +58,7 @@ end
 function Step4Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 4, "I've spoken with Ismena Cellus.")
 
-	AddQuestStep(Quest, 5, "I need to visit the Grove of Stones in Zek.", 1, 100, "I will do the things Ismena Cellus requested.", 11)
+	AddQuestStepLocation(Quest, 5, "I need to visit the Grove of Stones in Zek.", 30, "I will do the things Ismena Cellus requested.", 11, 210, 14, 120)
 	AddQuestStepCompleteAction(Quest, 5, "Step5Complete")
 end
 

@@ -12,8 +12,21 @@
 --]]
 
 
+local function ArchetypeReward(Player, Fighter, Priest, Mage, Scout)
+	local Class = GetClass(Player)
+	if Class >= 1 and Class <= 10 then
+		return Fighter
+	elseif Class >= 11 and Class <= 20 then
+		return Priest
+	elseif Class >= 21 and Class <= 30 then
+		return Mage
+	end
+	return Scout
+end
+
 function Init(Quest)
-	AddQuestStepObtainItem(Quest, 1, "Pick up a badger for Deputy Kegie.  Heck, get a few!", 7, 100, "I'm on my way to visit Deputy Kegie.", 127, 0)
+	AddQuestRewardCoin(Quest, 69, 46, 0, 0)
+	AddQuestStepKill(Quest, 1, "Pick up a badger for Deputy Kegie.  Heck, get a few!", 7, 100, "I'm on my way to visit Deputy Kegie.", 127, 390062, 390041)
 	AddQuestStepCompleteAction(Quest, 1, "Step1Complete")
 end
 
@@ -31,7 +44,8 @@ end
 
 function Step1Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 1, "Obtained badgers for Deputy Kegie to bake.")
-	AddQuestStepChat(Quest, 2, "Deliver badgers to Deputy Kegie in a wagon near the Lazy Drain.", 1, "I'm on my way to visit Deputy Kegie.", 11, 0)
+	AddQuestStepChat(Quest, 2, "Deliver badgers to Deputy Kegie in a wagon near the Lazy Drain.", 1, "I'm on my way to visit Deputy Kegie.", 11, 390183)
+	AddQuestStepCompleteAction(Quest, 2, "QuestComplete")
 end
 
 function QuestComplete(Quest, QuestGiver, Player)
@@ -40,6 +54,7 @@ function QuestComplete(Quest, QuestGiver, Player)
 	UpdateQuestTaskGroupDescription(Quest, 1, "I've spoken with Deputy Kegie and given him a badger.")
 
 	UpdateQuestDescription(Quest, "I spoke to Deputy Kegie, who seems desperate for company.  Maybe I'll drop by to see him from time to time.  We might be able to figure out what happened to his partner someday.")
+	AddQuestRewardItem(Quest, ArchetypeReward(Player, 143882, 167577, 185683, 175971), 1)
 	GiveQuestReward(Quest, Player)
 end
 

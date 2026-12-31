@@ -14,7 +14,7 @@ end
 
 function casted_on(NPC, Spawn, SpellName)
 	if SpellName == 'open the backpack' then
-    QuestStepIsComplete(Spawn,Drag,8)
+    SetStepComplete(Spawn, Drag, 8)
 end
 end
 

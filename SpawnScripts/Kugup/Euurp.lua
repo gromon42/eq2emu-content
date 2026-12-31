@@ -15,8 +15,30 @@ function respawn(NPC)
 	spawn(NPC)
 end
 
+local AHistoryLesson = 5931
+local HistoryOfFrogloks = 14112
+
 function hailed(NPC, Spawn)
-	RandomGreeting(NPC, Spawn)
+	FaceTarget(NPC, Spawn)
+	local Step = GetQuestStep(Spawn, AHistoryLesson)
+	if Step == 2 then
+		Dialog5(NPC, Spawn)
+	elseif Step == 1 then
+		if not HasItem(Spawn, HistoryOfFrogloks, 1) then
+			SummonItem(Spawn, HistoryOfFrogloks, 1)
+		end
+		PlayFlavor(NPC, "", "Read the whole tome, then come back and we'll see what you've learned.", "", 0, 0, Spawn, 0)
+	elseif not HasQuest(Spawn, AHistoryLesson) and not HasCompletedQuest(Spawn, AHistoryLesson) then
+		Dialog3(NPC, Spawn)
+	else
+		RandomGreeting(NPC, Spawn)
+	end
+end
+
+function OfferHistory(NPC, Spawn)
+	if not HasQuest(Spawn, AHistoryLesson) and not HasCompletedQuest(Spawn, AHistoryLesson) then
+		OfferQuest(NPC, Spawn, AHistoryLesson)
+	end
 end
 
 function RandomGreeting(NPC, Spawn)
@@ -67,7 +89,7 @@ function Dialog18(NPC, Spawn)
 	FaceTarget(NPC, Spawn)
 	Dialog.New(NPC, Spawn)
 	Dialog.AddDialog("That's great news. Here, take this tome and read it. When you are done, come back and we'll see what you've learned.")
-	Dialog.AddOption("Thanks. I'll be back as soon as I'm done!")
+	Dialog.AddOption("Thanks. I'll be back as soon as I'm done!", "OfferHistory")
 	Dialog.Start()
 end
 
@@ -116,6 +138,9 @@ function Dialog1(NPC, Spawn)
 	--Completion
 	FaceTarget(NPC, Spawn)
 	Dialog.New(NPC, Spawn)
+	if GetQuestStep(Spawn, AHistoryLesson) == 2 then
+		SetStepComplete(Spawn, AHistoryLesson, 2)
+	end
 	Dialog.AddDialog("Absolutely correct! You are a quick study for one so old. You have learned our history well, and I am proud to be your teacher.")
 	Dialog.AddOption("Thank you for teaching me.")
 	Dialog.Start()

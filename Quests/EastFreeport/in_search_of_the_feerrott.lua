@@ -13,7 +13,7 @@
 
 
 function Init(Quest)
-	AddQuestStepChat(Quest, 1, "Search the Orcish Wastes for someone that might know the location of the Feerrott", 1, "I must travel to the Zek and search for some artifact that will lead me to the Feerrott.  Perhaps I could interrogate some orc for information leading to the Feerrott.", 11, 1900125)
+	AddQuestStepKill(Quest, 1, "Search the Orcish Wastes for someone that might know the location of the Feerrott", 1, 100, "I must travel to the Zek and search for some artifact that will lead me to the Feerrott.  Perhaps I could interrogate some orc for information leading to the Feerrott.", 611, 1900125)
 	AddQuestStepCompleteAction(Quest, 1, "Step1Complete")
 end
 
@@ -41,7 +41,7 @@ function Step2Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 2, "I've taken care of the catapult threat")
 	UpdateQuestTaskGroupDescription(Quest, 2, "We were able to eliminate the catapult threat.  Now on to the General.")
 
-	AddQuestStepChat(Quest, 3, "Find General Lutzgorg", 1, "With the catapults out of the way it's time to find this General Lutzgorg who is overseeing the Sullon clan mill.", 185, 1900086)
+	AddQuestStepLocation(Quest, 3, "Find General Lutzgorg", 30, "With the catapults out of the way it's time to find this General Lutzgorg who is overseeing the Sullon clan mill.", 185, -397, -28, -294)
 	AddQuestStepCompleteAction(Quest, 3, "Step3Complete")
 end
 
@@ -49,14 +49,14 @@ function Step3Complete(Quest, QuestGiver, Player)
 	UpdateQuestStepDescription(Quest, 3, "I've taken the map General Lutzgorg had.")
 	UpdateQuestTaskGroupDescription(Quest, 3, "We found the General and he had maps that lead to the Feerrott.")
 
-	AddQuestStepChat(Quest, 4, "Meet Slaughtergrott on the docks in the Steppes", 1, "I need to meet Slaughtergrott at the dock in the Thundering Steppes.", 11, 1900086)
+	AddQuestStepChat(Quest, 4, "Bring the maps to Slaughtergrott in East Freeport", 1, "I need to bring the General's maps back to Slaughtergrott on the docks of East Freeport.", 11, 1280068)
 	AddQuestStepCompleteAction(Quest, 4, "QuestComplete")
 end
 
 function QuestComplete(Quest, QuestGiver, Player)
 	-- The following UpdateQuestStepDescription and UpdateTaskGroupDescription are not needed, parser adds them for completion in case stuff needs to be moved around
-	UpdateQuestStepDescription(Quest, 4, "I've met Slaughtergrott on the docks in the Steppes")
-	UpdateQuestTaskGroupDescription(Quest, 4, "I've meet up with Slaughtergrott on the dock in the Steppes, now the real adventure begins.")
+	UpdateQuestStepDescription(Quest, 4, "I've brought the maps to Slaughtergrott")
+	UpdateQuestTaskGroupDescription(Quest, 4, "I've brought the maps to Slaughtergrott, now the real adventure begins.")
 
 	UpdateQuestDescription(Quest, "With much running about Zek we found a map to the Feerrott.  Now the real adventure begins.")
 	GiveQuestReward(Quest, Player)

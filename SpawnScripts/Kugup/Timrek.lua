@@ -77,7 +77,7 @@ function Dialog4(NPC, Spawn)
 	FaceTarget(NPC, Spawn)
 	Dialog.New(NPC, Spawn)
 	Dialog.AddDialog("Hmmm, no, something seems wrong about it... ")
-	Dialog.AddOption("Reset the puzzle.", "Dialog7")
+	Dialog.AddOption("Reset the puzzle.", "ResetPuzzle")
 	Dialog.Start()
 end
 
@@ -147,8 +147,8 @@ function Dialog12(NPC, Spawn)
 	Dialog.AddDialog("So you've had a crack at it now, eh? What do you think?")
 	Dialog.AddVoiceover("voiceover/english/voice_emotes/greetings/greetings_2_1024.mp3", 0, 0)
 	Dialog.AddOption("Can I hear the riddle again?", "Dialog8")
-	Dialog.AddOption("I think I have it!", "Dialog13")
-	Dialog.AddOption("Reset the puzzle", "Dialog7")
+	Dialog.AddOption("I think I have it!", "CheckPuzzle")
+	Dialog.AddOption("Reset the puzzle", "ResetPuzzle")
 	Dialog.AddOption("Nevermind")
 	Dialog.Start()
 end
@@ -226,4 +226,35 @@ end
 function ThePuzzledTacticianQuest(NPC, Spawn)
     OfferQuest(NPC, Spawn, ThePuzzledTactician)
     Dialog15(NPC, Spawn)
+end
+
+local SOLUTION = {
+	[459551] = "Brunk",
+	[459552] = "Barzan",
+	[459553] = "Vrack",
+	[459554] = "Kraznar",
+	[459555] = "Krunk",
+}
+
+function CheckPuzzle(NPC, Spawn)
+	if GetQuestStep(Spawn, ThePuzzledTactician) ~= 1 then
+		return
+	end
+
+	for Location, Troll in pairs(SOLUTION) do
+		if GetTempVariable(Spawn, "kugup_platform_" .. Location) ~= Troll then
+			Dialog4(NPC, Spawn)
+			return
+		end
+	end
+
+	SetStepComplete(Spawn, ThePuzzledTactician, 1)
+	Dialog13(NPC, Spawn)
+end
+
+function ResetPuzzle(NPC, Spawn)
+	for Location, _ in pairs(SOLUTION) do
+		SetTempVariable(Spawn, "kugup_platform_" .. Location, "")
+	end
+	Dialog7(NPC, Spawn)
 end

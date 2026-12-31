@@ -16,6 +16,10 @@ end
 
 function hailed(NPC, Spawn)
     FaceTarget(NPC, Spawn)
+    if GetQuestStep(Spawn, ScoutingTheJaggedPlains) == 7 then
+          Quest2Chat_5(NPC, Spawn)
+          return
+    end
     if GetLevel(Spawn) < 44 then
           if HasQuest(Spawn, SuppliesForThePioneers) == true then
                Under_Level_Quest1Chat_1(NPC, Spawn)
@@ -27,7 +31,7 @@ function hailed(NPC, Spawn)
                Quest1Chat_1(NPC, Spawn)
           elseif HasCompletedQuest(Spawn, SuppliesForThePioneers) == true and HasQuest(Spawn, ScoutingTheJaggedPlains) == false and HasCompletedQuest(Spawn, ScoutingTheJaggedPlains) == false then
                Quest2Chat_1(NPC, Spawn)
-          elseif HasQuest(Spawn, ScoutingTheJaggedPlains) == true and GetQuestStep(Spawn, 172) == 1 then
+          elseif HasQuest(Spawn, ScoutingTheJaggedPlains) == true and GetQuestStep(Spawn, 172) >= 1 and GetQuestStep(Spawn, 172) <= 6 then
                Quest2Chat_4(NPC, Spawn)
           end
     end
@@ -145,6 +149,15 @@ function Quest2Chat_4(NPC, Spawn)
 
     AddConversationOption(conversation, "No, it's a very large place.")
     StartConversation(conversation, NPC, Spawn, "Well? Have you scoured it?")
+end
+
+function Quest2Chat_5(NPC, Spawn)
+    FaceTarget(NPC, Spawn)
+    SetStepComplete(Spawn, ScoutingTheJaggedPlains, 7)
+    conversation = CreateConversation()
+
+    AddConversationOption(conversation, "Good luck with your case.")
+    StartConversation(conversation, NPC, Spawn, "So you've seen the whole of the Jagged Plains? Harsh, but not as hopeless as the others claim. This report is just what I needed. Here, you've earned this.")
 end
 
 function Offer_Scouting_The_Jagged_Plains(NPC, Spawn)

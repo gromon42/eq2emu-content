@@ -18,6 +18,10 @@ end
 
 function hailed(NPC, Spawn)
 	FaceTarget(NPC, Spawn)
+	if GetQuestStep(Spawn, Tree) == 4 then
+		TreeReturn(NPC, Spawn)
+		return
+	end
 	local conversation = CreateConversation()
     PlayFlavor(NPC,"voiceover/english/voice_emotes/greetings/greetings_3_1026.mp3","","listen",0,0,Spawn)
 	AddConversationOption(conversation, "What?  I don't see anyone talking.", "Option1")
@@ -59,6 +63,14 @@ function Option5(NPC, Spawn)
     OfferQuest(NPC,Spawn,Tree)
 	AddConversationOption(conversation, "You're welcome.")
 	StartConversation(conversation, NPC, Spawn, "Thank you!")
+end
+
+function TreeReturn(NPC, Spawn)
+	FaceTarget(NPC, Spawn)
+	SetStepComplete(Spawn, Tree, 4)
+	local conversation = CreateConversation()
+	AddConversationOption(conversation, "You're welcome.")
+	StartConversation(conversation, NPC, Spawn, "Arddin? An Elddar tree in the Enchanted Lands, and you drove the corruption from it! Old Treebark will be so pleased. Thank you, friend. Take this, you've earned it.")
 end
 
 function Option2(NPC, Spawn)
