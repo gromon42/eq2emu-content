@@ -6,13 +6,18 @@
                    : 
 --]]
 
---[[ Info from spell_display_effects (remove from script when done)
+-- On an ally: each melee (3) or ranged (18) hit has a 20 % chance to put Seed of Fire (5851) on the enemy hit.
+function cast(Caster, Target)
+    AddProc(Target, 3, 20)
+    AddProc(Target, 18, 20)
+end
 
-*On a combat hit this spell has a 20% chance to cast Seed of Fire on target of attack.  Lasts for 16.0 seconds.  
-	*Inflicts 9 - 11 heat damage on target instantly and every 4 seconds
-	*On death this spell will cast Blooming Flames on caster.  
-		*Inflicts 39 - 48 heat damage on target encounter
-		*Grants a total of 1 trigger of the spell.
+function proc(Caster, Target, Type)
+    if (Type == 3 or Type == 18) and Target ~= nil and IsAlive(Target) then
+        CastSpell(Target, 5851, GetSpellTier(), Caster)
+    end
+end
 
---]]
-
+function remove(Caster, Target)
+    RemoveProc(Target)
+end

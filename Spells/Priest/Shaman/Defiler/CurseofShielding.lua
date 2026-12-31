@@ -6,10 +6,17 @@
                    : 
 --]]
 
---[[ Info from spell_display_effects (remove from script when done)
+-- On an enemy: each of its melee or spell hits has a 10 % chance (about 2 a minute) to ward the one it hit (5852).
+function cast(Caster, Target)
+    AddProc(Target, 1, 10)
+end
 
-*On any combat or spell hit this spell may cast Curse of Shielding on target of attack.  Lasts for 24.0 seconds.  Triggers about 2.0 times per minute. 
-	*Wards target against 122 points of all damage
+function proc(Caster, Target, Type)
+    if Type == 1 and Target ~= nil and IsAlive(Target) then
+        CastSpell(Target, 5852, GetSpellTier(), Target)
+    end
+end
 
---]]
-
+function remove(Caster, Target)
+    RemoveProc(Target)
+end

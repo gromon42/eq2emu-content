@@ -6,14 +6,37 @@
                    : 
 --]]
 
---[[ Info from spell_display_effects (remove from script when done)
+-- On a non-fighter ally: absorbs Pct % of each hit, 3 hits, then ends. Each time they are damaged, every living member
+-- of the attacker's encounter (spawn group) hates them Hate less.
+function precast(Caster, Target)
+    if GetArchetypeName(Target) == "Fighter" then
+        return false, 44
+    end
+    return true
+end
 
-*Reduces all damage done to target by 32.63% This spell will absorb a total of 3 attacks.
-*When damaged this spell will cast Beg on target's attacker.  
-	*Decreases threat priority of target encounter by 1 position
-	*Decreases Threat to target encounter by 1,007 
-	*Grants a total of 3 triggers of the spell.
-*If profession other than Fighter
+function cast(Caster, Target, Pct, Hate)
+    AddWard(1000000, 1, 0, 0, math.floor(Pct + 0.5), 0, 0, 3)
+    AddProc(Target, 15, 100)
+end
 
---]]
+function proc(Caster, Target, Type, Pct, Hate)
+    if Type ~= 15 or Target == nil or IsPlayer(Target) then
+        return
+    end
+    local Encounter = GetGroup(Target)
+    if Encounter == nil then
+        ProcHate(Caster, Target, -Hate, "Beg")
+        return
+    end
+    for _, Mob in ipairs(Encounter) do
+        if IsAlive(Mob) then
+            ProcHate(Caster, Mob, -Hate, "Beg")
+        end
+    end
+end
 
+function remove(Caster, Target)
+    RemoveProc(Target)
+    RemoveWard()
+end

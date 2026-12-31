@@ -6,9 +6,12 @@
                    : 
 --]]
 
---[[ Info from spell_display_effects (remove from script when done)
-
-*Summons 3 limited pets to aid the caster
-
---]]
-
+-- Summons Count limited pets PetID (plague rats) on the target.
+function cast(Caster, Target, Count, PetID)
+    local X = GetX(Caster)
+    local Y = GetY(Caster)
+    local Z = GetZ(Caster)
+    for i = 1, Count do
+        SummonDumbFirePet(Caster, Target, PetID, X, Y, Z)
+    end
+end
