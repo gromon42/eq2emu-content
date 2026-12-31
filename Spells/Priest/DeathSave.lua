@@ -21,6 +21,11 @@ function proc(Caster, Target, Type, SaveID)
     RemoveProc(Caster)
 end
 
+-- Eidolic Savior's tiers tick every 6 s (call_frequency 60): without a tick function the server ends the
+-- spell at its first tick
+function tick(Caster, Target, SaveID)
+end
+
 function remove(Caster, Target)
     RemoveProc(Target)
 end
