@@ -9,8 +9,8 @@
 local STUN = 2559006
 
 function cast(Caster, Target, Chance)
-	SpellHealPct("Heal", 100, false, false)
-	SpellHealPct("Power", 100, false, false)
+	SpellHealPct("Heal", 100, false, false, Target)
+	SpellHealPct("Power", 100, false, false, Target)
 	AddProc(Target, 2, Chance, nil, 1)
 end
 
