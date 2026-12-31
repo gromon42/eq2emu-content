@@ -6,10 +6,22 @@
                    : 
 --]]
 
--- Info from spell_display_effects (remove from script when done)
--- When damaged this spell has a 15% chance to cast Stoneskin on target.  Lasts for 10.0 seconds.  
---     Will absorb all damage.  This spell will absorb a total of 1 attack.
--- When damaged this spell has a 30% chance to cast Stoneskin on target.  Lasts for 10.0 seconds.  
---     Will absorb all damage.  This spell will absorb a total of 1 attack.
---     Will absorb all damage.  This spell will absorb a total of 1 attack.
---     If not fighter
+-- Group, 12 s: when damaged, each member has High % (Low % for fighters) to cast ShieldID on themselves: absorbs the
+-- next hit of any kind, 10 s.
+function cast(Caster, Target, Low, High, ShieldID)
+    AddProc(Target, 15, High, nil, 1)
+end
+
+function proc(Caster, Target, Type, Low, High, ShieldID)
+    if Type ~= 15 or not IsAlive(Caster) then
+        return
+    end
+    if GetArchetypeName(Caster) == "Fighter" and math.random() * High > Low then
+        return
+    end
+    CastSpell(Caster, ShieldID, 1, Caster)
+end
+
+function remove(Caster, Target)
+    RemoveProc()
+end

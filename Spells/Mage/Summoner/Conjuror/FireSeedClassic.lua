@@ -6,15 +6,16 @@
                    : 
 --]]
 
--- On an ally: each melee (3) or ranged (18) hit has a 20 % chance to put Seed of Fire (5851) on the enemy hit.
-function cast(Caster, Target)
+-- On an ally: each melee (3) or ranged (18) hit has a 20 % chance to put SeedID on the enemy hit
+-- (Fire Seed: Seed of Fire 5851; Infernus Seed: 5853).
+function cast(Caster, Target, SeedID)
     AddProc(Target, 3, 20)
     AddProc(Target, 18, 20)
 end
 
-function proc(Caster, Target, Type)
+function proc(Caster, Target, Type, SeedID)
     if (Type == 3 or Type == 18) and Target ~= nil and IsAlive(Target) then
-        CastSpell(Target, 5851, GetSpellTier(), Caster)
+        CastSpell(Target, SeedID, GetSpellTier(), Caster)
     end
 end
 

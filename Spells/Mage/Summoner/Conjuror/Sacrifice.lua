@@ -6,8 +6,12 @@
                    : 
 --]]
 
--- Info from spell_display_effects (remove from script when done)
--- Applies Sacrifice.
---     Increases power of group members (AE) by 64
---     Heals group members (AE) for 224
--- Stuns target
+-- On the conjuror's pet: the pet is stunned for the duration; the conjuror casts GiftID on their group.
+function cast(Caster, Target, Pwr, Heal, GiftID)
+    AddControlEffect(Target, 4)
+    CastSpell(Caster, GiftID, GetSpellTier(), Caster)
+end
+
+function remove(Caster, Target)
+    RemoveControlEffect(Target, 4)
+end

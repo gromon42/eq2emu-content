@@ -6,8 +6,17 @@
                    : 
 --]]
 
--- Info from spell_display_effects (remove from script when done)
--- On any combat or spell hit this spell may cast Involuntary Cure on target of attack.  Triggers about 4.0 times per minute. 
---     Dispels 63 levels of physical hostile effects on target
---     Heals targets in Area of Effect for 127 - 155
---     You cannot cast this spell while under the effects of something that supresses the use of group cures!
+-- On an enemy: each of its melee or spell hits has 20 % to make the one hit cast CureID (Involuntary Cure).
+function cast(Caster, Target, Levels, Low, High, CureID)
+    AddProc(Target, 1, 20)
+end
+
+function proc(Caster, Target, Type, Levels, Low, High, CureID)
+    if Type == 1 and Target ~= nil and IsAlive(Target) then
+        CastSpell(Target, CureID, GetSpellTier(), Target)
+    end
+end
+
+function remove(Caster, Target)
+    RemoveProc(Target)
+end
