@@ -8,9 +8,9 @@
 
 function cast(Caster, Target, CureLvls, MinVal, MaxVal)
 -- Dispels 7 levels of noxious hostile effects on target
-CureByType(CureLvls, 3);  
+CureByType(1, 3, "", CureLvls);  
 --Heals target for 8.1 - 9.9% of max health
-SpellHeal("Heal", GetPCTOfHP(Caster, MinVal), GetPCTOfHP(Caster, MaxVal),0 , 2, 1)
+SpellHeal("Heal", GetPCTOfHP(Caster, MinVal), GetPCTOfHP(Caster, MaxVal), Target, 2, 1)
 
  
 end

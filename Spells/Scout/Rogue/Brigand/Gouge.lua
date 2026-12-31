@@ -24,6 +24,6 @@ end
 end
 
 function remove(Caster, Target)
-    RemoveSkillBonue(Target)
+    RemoveSkillBonus(Target)
 end
 

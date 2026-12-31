@@ -14,3 +14,18 @@
 
 --]]
 
+
+-- On a ranged hit this spell may cast Makeshift Arrow on target of attack (about 14 times a minute)
+function cast(Caster, Target, DmgType, Dmg)
+    AddProc(Target, 18, 85)
+end
+
+function proc(Self, Victim, Type, DmgType, Dmg)
+    if Type == 18 and Victim ~= nil then
+        ProcDamage(Self, Victim, "Makeshift Arrow", DmgType, Dmg, Dmg)
+    end
+end
+
+function remove(Caster, Target)
+    RemoveProc(Target)
+end

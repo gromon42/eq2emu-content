@@ -24,7 +24,7 @@ function spawn(NPC, Spawn)
     SetInfoStructUInt(NPC, "primary_weapon_damage_high", math.floor(60 + dmgMod))
     end
     
-function InRange(NCP,Spawn)                                          --(Doesn't trigger) VERY small chance to activate when players are near
+function InRange(NPC,Spawn)                                          --(Doesn't trigger) VERY small chance to activate when players are near
 if math.random(1, 100) == 1 then
       wakeup(NPC)
   end

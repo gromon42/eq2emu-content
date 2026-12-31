@@ -9,7 +9,7 @@
 
 function cast(Caster, Target)
 Resurrect(15, 15, 1)
-    Say(Caster, "Spell will need a subspell + should heal for % of health at termination.")
+    -- Say(Caster, "Spell will need a subspell + should heal for % of health at termination.")
 
 end
 

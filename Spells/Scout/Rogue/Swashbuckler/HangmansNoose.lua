@@ -7,17 +7,22 @@
 --]]
 
 function cast(Caster, Target, Snare, Mit)
-    -- Applies Snare.  Lasts for 24.0 seconds.
-    --     Slows target by 28.3%
-    --     5% chance to dispel when target receives hostile action
-    --     5% chance to dispel when target takes damage
-    SetSpeedMultiplier(Target, ((100 - Snare) / 100))
-
-    -- Decreases Mitigation of target vs arcane damage by 197
+    -- Applies Snare. Lasts for 24.0 seconds; 5% chance to dispel when target receives hostile action or takes damage
+    SetSpellSnareValue(Snare, Target)
+    AddControlEffect(Target, 11)
+    AddProc(Target, 2, 5)
+    -- Decreases Mitigation of target vs arcane damage
     AddSpellBonus(Target, 203, Mit)
 end
 
+function proc(Caster, Target, Type)
+    if Type == 2 then
+        CancelSpell()
+    end
+end
+
 function remove(Caster, Target)
-    SetSpeedMultiplier(Target, 1)
+    RemoveControlEffect(Target, 11)
     RemoveSpellBonus(Target)
+    RemoveProc(Target)
 end

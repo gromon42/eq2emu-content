@@ -11,7 +11,7 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal, SkillAmt)
 SpellDamage(Target, DmgType, MinVal, MaxVal)
 if LastSpellAttackHit() then
 -- Interrupts target
-Interrupt(Target)
+Interrupt(Caster, Target)
 end
 if LastSpellAttackHit() then
 -- Decreases Focus of target by 6.9

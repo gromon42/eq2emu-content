@@ -13,3 +13,15 @@
 
 --]]
 
+
+function cast(Caster, Target, Stats, Health)
+    AddSpellBonus(Target, 0, Stats)
+    AddSpellBonus(Target, 2, Stats)
+    AddSpellBonus(Target, 3, Stats)
+    AddSpellBonus(Target, 4, Stats)
+    AddSpellBonus(Target, 607, Health)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+end

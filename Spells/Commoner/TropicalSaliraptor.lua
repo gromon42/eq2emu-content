@@ -35,7 +35,7 @@ AddSkillBonus(Caster, GetSkillIDByName("Focus"), SkillAmt)
 --Increases your air speed by 200%
     AddSpellBonus(Caster, 611, Ground)
     AddSpellBonus(Target, 612, Air)
-    Say(Caster, "This is a leaper mount not a flier, leapers not implemented.")
+    -- Say(Caster, "This is a leaper mount not a flier, leapers not implemented.")
 
 end
 

@@ -8,13 +8,13 @@
 
 function cast(Caster, Target, Type, Hate)   
 -- When damaged this spell has a 50% chance to cast Holding the Line on target's attacker.   
-    AddProc(Target, 1, 50)
+    AddProc(Target, 15, 50)
 -- On a block this spell will cast Holding the Line on target's victim.
     AddProc(Target, 7, 100)
 end
 
 function proc(Caster, Target, Type, Hate)
-	if Type == 1 then    
+	if Type == 15 then    
 		ProcHate(Caster, Target, Hate, "Holding the Line")
 			end
 

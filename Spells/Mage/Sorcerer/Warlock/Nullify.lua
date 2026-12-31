@@ -8,7 +8,7 @@
 
 function cast(Caster, Target, MinHate, MaxHate)
     -- Interrupts target encounter
-    Interrupt(Target)
+    Interrupt(Caster, Target)
 
     -- Decreases Threat to target encounter by 112 - 137 
     AddHate(Caster, Target, math.random(MinHate, MaxHate), 1)

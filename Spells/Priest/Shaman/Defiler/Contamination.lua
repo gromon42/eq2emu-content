@@ -13,3 +13,16 @@
 
 --]]
 
+
+function cast(Caster, Target, Sta, DmgType, Dmg)
+    AddSpellBonus(Target, 1, Sta)
+    SpellDamage(Target, DmgType, Dmg, Dmg)
+end
+
+function tick(Caster, Target, Sta, DmgType, Dmg)
+    SpellDamage(Target, DmgType, Dmg, Dmg)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+end

@@ -13,7 +13,7 @@
 --     Grants a total of 1 trigger of the spell.
 
 function cast(Caster, Target, DmgType, MinVal, MaxVal, Chance, PetID)
-    Say(Caster, "Proc needs to trigger ONLY with Nox spells. Not yet implemented.")
+    -- Say(Caster, "Proc needs to trigger ONLY with Nox spells. Not yet implemented.")
 	SpellDamage(Target, DmgType, MinVal, MaxVal)
 	AddProc(Target, 5, Chance)
 	SetSpellTriggerCount(1,0)

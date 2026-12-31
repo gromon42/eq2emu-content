@@ -9,7 +9,7 @@
 local choice = 0
 
 function spawn(NPC)
-	AddTime(NPC, 300000, "Talk1")
+	AddTimer(NPC, 300000, "Talk1")
 end
 
 function respawn(NPC)

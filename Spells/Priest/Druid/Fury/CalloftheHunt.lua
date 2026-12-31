@@ -7,7 +7,7 @@
 --]]
 function cast(Caster, Target)
 Resurrect(15, 15, 1, Target, "Awakening")
-    Say(Caster, "Needs to cast subspell")
+    -- Say(Caster, "Needs to cast subspell")
 
 end
 -- Applies Awakening on termination.

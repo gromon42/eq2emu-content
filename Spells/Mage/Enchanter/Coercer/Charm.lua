@@ -21,7 +21,7 @@
 -- Does not affect Epic targets
 
 function cast(Caster, Target, PowerRegen, HealthRegen, MaxLevel)
-    if not IsEpic(Target) and (MaxLevel == 0 or GetLevel(Target) <= MaxLevel) then
+    if not IsEpic(Target) and (MaxLevel == nil or MaxLevel == 0 or GetLevel(Target) <= MaxLevel) then
         Charm(Caster, Target)
         AddSpellBonus(Target, 601, PowerRegen)
         AddSpellBonus(Target, 600, HealthRegen)

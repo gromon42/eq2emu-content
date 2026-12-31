@@ -8,7 +8,7 @@
 
 function cast(Caster, Target, agg, procDmgType, procDmg, procHeal, atkSpeed, maxHP, hateGain, spellMit, procHateMin, procHateMax)
     --     Increases Aggression of target by 1.9
-    AddSkillBonus(Target, GetSkillByName("Aggression"), agg)
+    AddSkillBonus(Target, GetSkillIDByName("Aggression"), agg)
 
     --     Decreases Attack Speed of target by 25.0
     AddSpellBonus(Target, 617, atkSpeed)

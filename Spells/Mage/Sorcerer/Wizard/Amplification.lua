@@ -13,3 +13,14 @@
 
 --]]
 
+
+function cast(Caster, Target, MaxPower, Mit)
+    -- Increases Max Power of group members
+    AddSpellBonus(Target, 501, MaxPower)
+    -- Increases Mitigation of group members
+    AddSpellBonus(Target, 201, Mit)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+end

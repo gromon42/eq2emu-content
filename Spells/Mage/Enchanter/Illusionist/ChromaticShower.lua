@@ -11,7 +11,7 @@
 -- Epic targets gain an immunity to Stifle effects of 15.0 seconds and duration is reduced to 1.7 seconds.
 -- Resistibility increases against targets higher than level 29.
 function cast(Caster, Target, DmgType, MinVal, MaxVal)
-    Say(Caster, "Epic Spell Abilities not implemented yet.")
+    -- Say(Caster, "Epic Spell Abilities not implemented yet.")
 	
 SpellDamage(Target, DmgType, MinVal, MaxVal)
 	AddControlEffect(Target, 2)

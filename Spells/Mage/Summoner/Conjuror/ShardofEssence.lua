@@ -6,6 +6,9 @@
                    : 
 --]]
 function cast(Caster, Target, ItemID)
+    if ItemID == nil then
+        return
+    end
     -- Summon 1 Shard of Essence (Apprentice)
     if IsPlayer(Target) and HasItem(Target, ItemID) then 
 RemoveItem(Target, ItemID)

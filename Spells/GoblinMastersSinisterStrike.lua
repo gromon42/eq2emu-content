@@ -16,7 +16,7 @@
 --]]
 
 function precast(Caster, Target)
-    if GetRaceBaseType(Target) ~= 300 then
+    if GetRaceType(Target) ~= 300 then
         return false, 38
     end
     return true

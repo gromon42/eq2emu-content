@@ -28,6 +28,6 @@ end
 
 
 function tick(Caster, Target, DmgType, MinVal, MaxVal, DoTType, DoTVal)
-SpellDamage(Target, DoTType, DotVal)
+SpellDamage(Target, DoTType, DoTVal)
 end
 

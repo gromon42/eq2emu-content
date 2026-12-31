@@ -10,5 +10,5 @@
 -- Repairs target's equipment
 
 function cast(Caster, Target)
-    Say(Target, "Hah, nice try! That's not implemented yet!")
+    -- Say(Target, "Hah, nice try! That's not implemented yet!")
 end

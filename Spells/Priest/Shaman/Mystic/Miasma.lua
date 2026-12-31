@@ -16,3 +16,18 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, Dmg)
+    Hit(Target, DmgType, Dmg)
+end
+
+function tick(Caster, Target, DmgType, Dmg)
+    Hit(Target, DmgType, Dmg)
+end
+
+function Hit(Target, DmgType, Dmg)
+    SpellDamage(Target, DmgType, Dmg, Dmg)
+    if GetRaceBaseType(Target) == 260 then
+        SpellDamage(Target, DmgType, Dmg, Dmg)
+    end
+end

@@ -11,19 +11,10 @@
 -- Decreases Hate Gain of target by 10.7%
 
 function cast(Caster, Target, Chance, Hate)
-AddProc(Target, 16, Chance)
-    Say(Caster, "Threat Positions not implemented.")
-
-end
-
-function proc(Caster, Target, Type, Hate)
-Spell = GetSpell(5003, GetSpellTier())
-	if Type == 16 then 
-		SetSpellDataIndex(Spell, 0, Hate)
-			CastCustomSpell(Spell, Caster, Target)
-		end
+    -- Decreases Hate Gain of target
+    AddSpellBonus(Target, 624, Hate)
 end
 
 function remove(Caster, Target)
-	RemoveProc(Target)
+    RemoveSpellBonus(Target)
 end

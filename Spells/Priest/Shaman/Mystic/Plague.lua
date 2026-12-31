@@ -14,7 +14,7 @@ function cast(Caster, Target, DoTType, MinVal)
     --     If target is shadowed folk
     -- Inflicts 6 disease damage on target instantly and every 4 seconds
     --     If target is nightblood
-    Say(Caster, "Not Implemented: Bonus damage to nightbloods and shadowed folk")
+    -- Say(Caster, "Not Implemented: Bonus damage to nightbloods and shadowed folk")
 
 end
 

@@ -8,7 +8,7 @@
 
 function cast(Caster, Target, WardAmt)
     -- Wards group members (AE) collectively against 327 total points of all damage
-    AddWard(Target, WardAmt)
+    AddWard(WardAmt)
 end
 
 function remove(Caster, Target)

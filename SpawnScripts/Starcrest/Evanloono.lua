@@ -26,7 +26,7 @@ end
 
 function InRange(NPC,Spawn)
 if GetFactionAmount(Spawn,11)<0 then
-    FactionCheckCallout(NPC,Spawn,faction)
+    FactionCheckingCallout(NPC,Spawn,faction)
     else
     if not HasLanguage(Spawn,4)then
         if math.random(0,100)<40 then

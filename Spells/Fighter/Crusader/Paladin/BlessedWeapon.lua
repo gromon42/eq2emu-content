@@ -9,7 +9,7 @@
 function cast(Caster, Target)
     -- On a melee hit this spell may cast Glorious Strike on target of attack.  Lasts for 2.0 seconds.  Triggers about 1.6 times per minute. 
     AddProc(Target, 3, 12.5)
-    Say(Caster, "Not Implemented: stun and bonus damage to undead")
+    -- Say(Caster, "Not Implemented: stun and bonus damage to undead")
 end
 
 function proc(Caster, Target, Type, DmgType, MinVal, MaxVal, bonusDmgType, bonusDmgMin, bonusDmgMax)

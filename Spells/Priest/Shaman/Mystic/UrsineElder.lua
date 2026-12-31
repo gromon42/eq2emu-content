@@ -16,3 +16,17 @@
 
 --]]
 
+
+function cast(Caster, Target, Sta, Wis, Resist)
+    AddSpellBonus(Target, 1, Sta)
+    AddSpellBonus(Target, 3, Wis)
+    AddSpellBonus(Target, 201, Resist)
+    AddSpellBonus(Target, 202, Resist)
+    AddSpellBonus(Target, 203, Resist)
+    SetSeeHide(Target, true)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+    SetSeeHide(Target, false)
+end

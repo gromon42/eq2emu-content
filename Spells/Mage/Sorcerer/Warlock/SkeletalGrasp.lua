@@ -22,7 +22,7 @@ function precast(Caster, Target)
 end
 
 function cast(Caster, Target, Chance)
-  Say(Caster, "Resist level 29 or < not implemented.")
+  -- Say(Caster, "Resist level 29 or < not implemented.")
 		AddControlEffect(Target, 5)	
 	AddProc(Target, 15, Chance)
 end

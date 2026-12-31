@@ -16,3 +16,13 @@
 
 --]]
 
+
+function cast(Caster, Target)
+    if not IsEpic(Target) then
+        AddControlEffect(Target, 1)
+    end
+end
+
+function remove(Caster, Target)
+    RemoveControlEffect(Target, 1)
+end

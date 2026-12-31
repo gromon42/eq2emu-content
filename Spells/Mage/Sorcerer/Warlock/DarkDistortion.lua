@@ -13,3 +13,8 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal, Power)
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+    ModifyPower(Caster, Power)
+end

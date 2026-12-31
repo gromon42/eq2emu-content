@@ -7,27 +7,25 @@
 --]]
 
 function cast(Caster, Target, Haste, Defense)
-	AddProc(Target, 1, 12.5) --Combat
-	AddProc(Target, 15, 5) --Damaged
-	AddProc(Target, 14, 50) --Kill
+    -- On any combat or spell hit (about 3 times a minute), when damaged (5%), on a kill (50%): Berserk
+    AddProc(Target, 1, 12.5, nil, 1)
+    AddProc(Target, 15, 5, nil, 1)
+    AddProc(Target, 14, 50, nil, 1)
 end
-
 
 function proc(Caster, Target, Type, Haste, Defense)
-Spell = GetSpell(5172, GetSpellTier())
-	if Type == 1 or Type == 15 or Type == 14 then
-		SetSpellDataIndex(Spell, 0, Haste)
-		SetSpellDataIndex(Spell, 1, Defense)
-		CastCustomSpell(Spell, Caster, Target)
-	end
+    if Type ~= 1 and Type ~= 15 and Type ~= 14 then
+        return
+    end
+    local Spell = GetSpell(5172, 1)
+    if Spell == nil or Haste == nil then
+        return
+    end
+    SetSpellDataIndex(Spell, 0, Haste)
+    SetSpellDataIndex(Spell, 1, Defense or 0)
+    CastCustomSpell(Spell, Caster, Caster)
 end
 
-
 function remove(Caster, Target)
-    RemoveProc(Target)
-end
-
-
-function remove(Caster, Target)
-RemoveProc(Target)
+    RemoveProc()
 end

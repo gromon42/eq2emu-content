@@ -249,7 +249,7 @@ function dlg_1_5(NPC, Spawn)
 	SetStepComplete(Spawn, QUEST_2, 3)
 	PlayFlavor(NPC, "voiceover/english/tutorial_revamp/brood_matron_vrim_malthyk/fprt_hood06/rcp_vrim023.mp3", "", "", 1821929117, 1132414130, Spawn)
 	AddConversationOption(conversation, "Um, how do you mean.", "dlg_2_1")
-	StarttConversation(conversation, NPC, Spawn, "Splendid work, broodling. You've turned those two into bitter enemies with a minimum amount of effort. Do you see the inherent greatness in our kind my silver-tongued catalyst of chaos?")
+	StartConversation(conversation, NPC, Spawn, "Splendid work, broodling. You've turned those two into bitter enemies with a minimum amount of effort. Do you see the inherent greatness in our kind my silver-tongued catalyst of chaos?")
 end
 
 
@@ -395,7 +395,7 @@ function dlg_3_5(NPC, Spawn)
 	
 	SetStepComplete(Spawn, QUEST_4, 2)
 	PlayFlavor(NPC, "voiceover/english/tutorial_revamp/brood_matron_vrim_malthyk/fprt_hood06/rcp_vrim038.mp3", "", "", 1894531159, 2959157043, Spawn)
-	AddConversationOption(conversation, "I still can't believe no one cared!", "dlg_notcollected")
+	AddConversationOption(conversation, "I still can't believe no one cared!", "dlg_3_6")
 	AddConversationOption(conversation, "He was weak and unfit to serve in the Militia. Weakness must not be tolerated.", "dlg_3_6")
 	StartConversation(conversation, NPC, Spawn, "Good, then that's that. A replacement should arrive in a couple days. Let's hope for both our sakes that this one proves to be a little more useful.")
 end
@@ -416,5 +416,15 @@ function dlg_3_7(NPC, Spawn)
 	OfferQuest(NPC, Spawn, QUEST_5)
 	PlayFlavor(NPC, "voiceover/english/tutorial_revamp/brood_matron_vrim_malthyk/fprt_hood06/rcp_vrim041.mp3", "", "", 4228891781, 3096479379, Spawn)
 	AddConversationOption(conversation, "Strike-tail!")
-	StartConversation(conversation, NPC, Spawn, "Oh," ..GetName(Player).. ". You have been most resourceful in everything that I have asked you to do. I'm afraid that I must bid you farewell for now though. I must see to the other Iksar arriving here in Freeport. Go speak to Enforcer Kurdek in the Sprawl. He could most certainly use your help. Strike-tail young one. You do us proud!")
+	StartConversation(conversation, NPC, Spawn, "Oh, " .. GetName(Spawn) .. ". You have been most resourceful in everything that I have asked you to do. I'm afraid that I must bid you farewell for now though. I must see to the other Iksar arriving here in Freeport. Go speak to Enforcer Kurdek in the Sprawl. He could most certainly use your help. Strike-tail young one. You do us proud!")
+end
+
+
+function VrimDone(NPC, Spawn)
+	FaceTarget(NPC, Spawn)
+	conversation = CreateConversation()
+
+	PlayFlavor(NPC, "voiceover/english/tutorial_revamp/brood_matron_vrim_malthyk/fprt_hood06/rcp_vrim041.mp3", "", "", 4228891781, 3096479379, Spawn)
+	AddConversationOption(conversation, "Strike-tail!")
+	StartConversation(conversation, NPC, Spawn, "I must see to the other Iksar arriving here in Freeport. Go speak to Enforcer Kurdek in the Sprawl. He could most certainly use your help. Strike-tail young one. You do us proud!")
 end

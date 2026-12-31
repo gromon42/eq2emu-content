@@ -8,7 +8,7 @@
 
 function cast(Caster, Target, Accuracy, Multi, SkillAmt)
 -- Caster will have their chance to hit with a weapon increased by 4.5%   
- AddSpellBonus(Target, 682, Accuracy)
+ -- AddSpellBonus(Target, 682, Accuracy): accuracy is not a 2006 stat, removed
 -- Increases Multi Attack of caster by 29.0   
  AddSpellBonus(Target, 641, Multi)
 -- Increases Piercing, Slashing and Crushing of caster by 10.8    

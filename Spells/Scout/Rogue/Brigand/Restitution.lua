@@ -13,3 +13,10 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
+    -- Interrupts targets in Area of Effect
+    Interrupt(Caster, Target)
+    -- Inflicts 81 - 135 melee damage on targets in Area of Effect
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+end

@@ -8,7 +8,7 @@
 
 function cast(Caster, Target)
     -- code to cast the spell
-    Say(Caster, "Whoops! Guess this is not implemented yet!")
+    -- Say(Caster, "Whoops! Guess this is not implemented yet!")
 
 -- Info from spell_display_effects (remove from script when done)
 -- Grants target a 13% chance of making an additional attempt to avoid being hit by a melee attack using the caster's avoidance.

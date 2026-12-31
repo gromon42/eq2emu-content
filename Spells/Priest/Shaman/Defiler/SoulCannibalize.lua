@@ -9,13 +9,13 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal, Pwr)
 -- Inflicts 23 - 28 divine damage on target instantly and every 3 seconds 
 SpellDamage(Target, DmgType, MinVal, MaxVal)  
 -- Increases power of caster by 26 instantly and every 3 seconds
-SpellHeal(Power, Pwr)
+SpellHeal("Power", Pwr, Pwr, Caster)
 end
 
-function tick(Caster, Target)
+function tick(Caster, Target, DmgType, MinVal, MaxVal, Pwr)
 -- Inflicts 23 - 28 divine damage on target instantly and every 3 seconds   
 SpellDamage(Target, DmgType, MinVal, MaxVal)
 -- Increases power of caster by 26 instantly and every 3 seconds
-SpellHeal(Power, Pwr)
+SpellHeal("Power", Pwr, Pwr, Caster)
 end
 

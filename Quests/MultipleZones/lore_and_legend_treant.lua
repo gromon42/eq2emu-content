@@ -116,6 +116,8 @@ end
 function QuestIsComplete(Quest, QuestGiver, Player)
 	UpdateQuestTaskGroupDescription(Quest, 1, "I have located all of the necessary treant body parts.")
 	UpdateQuestDescription(Quest, "I have learned the secrets of the treant.")
+	-- Lore and Legend reward (2006): Treant Master's Strike, the strike against this creature type
+	AddSpellBookEntry(Player, 2550324, 1)
 	GiveQuestReward(Quest, Player)
 end
 

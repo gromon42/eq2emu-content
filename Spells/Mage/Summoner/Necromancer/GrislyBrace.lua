@@ -22,3 +22,34 @@
 
 --]]
 
+
+function cast(Caster, Target, Agg, ProcDmgType, ProcDmg, ProcHeal, AtkSpeed, MaxHP, HateGain, SpellMit, HateMin, HateMax)
+    AddSkillBonus(Target, GetSkillIDByName("Aggression"), Agg)
+    AddSpellBonus(Target, 617, AtkSpeed)
+    AddSpellBonus(Target, 607, MaxHP)
+    AddSpellBonus(Target, 624, HateGain)
+    AddSpellBonus(Target, 201, SpellMit)
+    AddSpellBonus(Target, 202, SpellMit)
+    AddSpellBonus(Target, 203, SpellMit)
+    -- On any combat or spell hit: Shout (threat); when damaged: Grisly Feedback
+    AddProc(Target, 1, 100)
+    AddProc(Target, 2, 100)
+end
+
+function proc(Owner, Other, Type, Agg, ProcDmgType, ProcDmg, ProcHeal, AtkSpeed, MaxHP, HateGain, SpellMit, HateMin, HateMax)
+    if Other == nil then
+        return
+    end
+    if Type == 1 then
+        ProcHate(Owner, Other, math.random(HateMin, HateMax), "Shout")
+    elseif Type == 2 then
+        ProcDamage(Owner, Other, "Grisly Feedback", ProcDmgType, ProcDmg)
+        SpellHeal("Heal", ProcHeal, 0, Owner)
+    end
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+    RemoveSkillBonus(Target)
+    RemoveProc(Target)
+end

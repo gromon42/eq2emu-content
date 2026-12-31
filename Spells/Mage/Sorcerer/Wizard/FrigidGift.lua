@@ -18,11 +18,11 @@ end
 
 function proc(Caster, Target, Type, DmgType, MinVal, MaxVal, SlowAmt)
 	Spell = GetSpell(5461, GetSpellTier())
-	local Slow = 100 - SlowAmt
 		if Type == 5 then
-			SetSpellDataIndex(Spell, 0, RegHeal)
-			SetSpellDataIndex(Spell, 1, ModHeal)
-			SetSpellDataIndex(Spell, 2, Slow)
+			SetSpellDataIndex(Spell, 0, DmgType)
+			SetSpellDataIndex(Spell, 1, MinVal)
+			SetSpellDataIndex(Spell, 2, MaxVal)
+			SetSpellDataIndex(Spell, 3, SlowAmt)
 				CastCustomSpell(Spell, Caster, Target)
 					end
 end

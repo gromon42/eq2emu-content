@@ -18,7 +18,7 @@ end
 function cast(Caster, Target, Potency, Health, Pwr, Speed)   
 -- Summons a mount
 SetMount(Caster, 14422)
-    Say(Caster, "Might not be accurate model")
+    -- Say(Caster, "Might not be accurate model")
 
 
 -- Increases Potency of caster by 3.0%

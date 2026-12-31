@@ -7,7 +7,7 @@
 --]]
 
 function cast(Caster, Target, DmgType, MinDmg, MaxDmg, Debuff)
-    Say(Caster, "Combat Mitigation component not supported")
+    -- Say(Caster, "Combat Mitigation component not supported")
     
 -- Debuff component
     AddSpellBonus(Target, 203, Debuff)

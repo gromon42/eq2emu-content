@@ -16,17 +16,17 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal, DoTType, DoTMinVal, DoTMa
 
     -- Inflicts 10 - 16 piercing damage on target instantly and every 4 seconds
     if DoTMaxVal ~= nil and DoTMinVal < DoTMaxVal then
-        SpellDamage(Target, DoTDmgType, math.random(DoTMinVal, DoTMaxVal))
+        SpellDamage(Target, DoTType, math.random(DoTMinVal, DoTMaxVal))
     else
-        SpellDamage(Target, DoTDmgType, DoTMinVal)
+        SpellDamage(Target, DoTType, DoTMinVal)
     end
 end
 
 function tick(Caster, Target, DmgType, MinVal, MaxVal, DoTType, DoTMinVal, DoTMaxVal)
     -- Inflicts 10 - 16 piercing damage on target instantly and every 4 seconds
     if DoTMaxVal ~= nil and DoTMinVal < DoTMaxVal then
-        SpellDamage(Target, DoTDmgType, math.random(DoTMinVal, DoTMaxVal))
+        SpellDamage(Target, DoTType, math.random(DoTMinVal, DoTMaxVal))
     else
-        SpellDamage(Target, DoTDmgType, DoTMinVal)
+        SpellDamage(Target, DoTType, DoTMinVal)
     end
 end

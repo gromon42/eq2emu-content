@@ -16,3 +16,19 @@
 
 --]]
 
+
+function cast(Caster, Target, Sta, Wis, Resist)
+    AddSpellBonus(Target, 1, Sta)
+    AddSpellBonus(Target, 3, Wis)
+    AddSpellBonus(Target, 201, Resist)
+    AddSpellBonus(Target, 202, Resist)
+    AddSpellBonus(Target, 203, Resist)
+    SetSeeInvis(Target, 1)
+    SetIllusion(Target, 3717)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+    SetSeeInvis(Target, 0)
+    ResetIllusion(Target)
+end

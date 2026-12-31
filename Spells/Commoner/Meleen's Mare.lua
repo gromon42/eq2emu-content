@@ -17,7 +17,7 @@ end
 function cast(Caster, Target, Speed, SkillAmt)
 --Summons a mount to ride    
 SetMount(Caster, 6858)
-    Say(Caster, "Incorrect model")
+    -- Say(Caster, "Incorrect model")
 
 -- Increases your ground speed by 130%    
 AddSpellBonus(Caster, 611, Speed)

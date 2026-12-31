@@ -21,5 +21,7 @@ end
 
 function remove(Caster, Target)
     SetSpeedMultiplier(Caster, 1)
+    -- the hate proc ends with the stance
+    RemoveProc(Caster)
 end
 

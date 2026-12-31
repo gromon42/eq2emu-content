@@ -26,13 +26,13 @@ function tick(Caster, Target, DmgType, DmgMin, DmgMax, DoTType, MinVal, MaxVal, 
     end
 end
 
-function remove(Caster, Target, DmgType, DmgMin, DmgMax, DoTType, MinVal, MaxVal, BonusAmt)
+function remove(Caster, Target, Reason, DmgType, DmgMin, DmgMax, DoTType, MinVal, MaxVal, BonusAmt)
     RemoveSpellBonus(Target)
 
     -- Applies Forceful Headache on termination.
     --     Inflicts 103 - 172 mental damage on target
     --         If over 50% power
-    if (GetCurrentHP(Target) / GetMaxHP(Target)) >= 0.5 then
+    if IsAlive(Target) and GetMaxPower(Target) > 0 and GetPower(Target) / GetMaxPower(Target) > 0.5 then
         -- Used ProcDamage() so I could override the spell name
         ProcDamage(Caster, Target, "Forceful Headache", DmgType, DmgMin, DmgMax)
     end

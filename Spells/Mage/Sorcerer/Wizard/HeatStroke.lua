@@ -12,3 +12,11 @@
 
 --]]
 
+
+function cast(Caster, Target, DoTType, MinVal, MaxVal)
+    SpellDamage(Target, DoTType, MinVal, MaxVal)
+end
+
+function tick(Caster, Target, DoTType, MinVal, MaxVal)
+    SpellDamage(Target, DoTType, MinVal, MaxVal)
+end

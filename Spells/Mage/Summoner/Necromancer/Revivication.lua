@@ -7,7 +7,7 @@
 --]]
 function cast(Caster, Target)
 Resurrect(13, 13, 1)
-    Say(Caster, "1 sub spell needed.")
+    -- Say(Caster, "1 sub spell needed.")
 
 end
 -- Applies Revived Sickness on termination.  Lasts for 2 minutes.

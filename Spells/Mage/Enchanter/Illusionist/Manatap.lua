@@ -6,28 +6,36 @@
                    : 
 --]]
 
-function cast(Caster, Target, HealType, EncPwr, GrpPwr)
-	local group = GetGroup(Caster)
-	SpellHeal("Power", EncPwr)
-	if group == nil then
-		SpellHeal("Power", GrpPwr, 0, Caster)
-	else
-		for k,v in ipairs(group) do
-			SpellHeal("Power", GrpPwr, 0, v)
-		end
-	end
+function Tap(Caster, Target, EncPwr, GrpPwr)
+    -- drain the hostile target
+    if Target ~= nil and EncPwr ~= nil and not IsPlayer(Target) and not IsPet(Target) then
+        local Drain = math.min(math.abs(EncPwr), GetPower(Target))
+        if Drain > 0 then
+            ModifyPower(Target, -Drain)
+        end
+    end
+    -- the group gains once per tick, not once per encounter member
+    if GrpPwr == nil then
+        return
+    end
+    local Initial = GetSpellInitialTarget()
+    if Initial == nil or GetID(Initial) ~= GetID(Target) then
+        return
+    end
+    local group = GetGroup(Caster)
+    if group == nil then
+        SpellHeal("Power", GrpPwr, GrpPwr, Caster)
+    else
+        for k, v in ipairs(group) do
+            SpellHeal("Power", GrpPwr, GrpPwr, v)
+        end
+    end
 end
 
-function tick(Caster, Target, HealType, EncPwr, GrpPwr)
--- Decreases power of target encounter by 63 instantly and every 4 seconds
--- Increases power of group members (AE) by 47 instantly and every 4 seconds
-	local group = GetGroup(Caster)
-	SpellHeal("Power", EncPower)
-	if group == nil then
-		SpellHeal("Power", GrpPwr, 0, Caster)
-	else
-		for k,v in ipairs(group) do
-			SpellHeal("Power", GrpPwr, 0, v)
-		end
-	end
+function cast(Caster, Target, EncPwr, GrpPwr)
+    Tap(Caster, Target, EncPwr, GrpPwr)
+end
+
+function tick(Caster, Target, EncPwr, GrpPwr)
+    Tap(Caster, Target, EncPwr, GrpPwr)
 end

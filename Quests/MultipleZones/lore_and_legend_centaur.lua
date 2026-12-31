@@ -116,6 +116,8 @@ end
 function QuestIsComplete(Quest, QuestGiver, Player)
 	UpdateQuestTaskGroupDescription(Quest, 1, "I have located all of the necessary centaur body parts.")
 	UpdateQuestDescription(Quest, "I have learned the secrets of the centaur.")
+	-- Lore and Legend reward (2006): Centaur Master's Strike, the strike against this creature type
+	AddSpellBookEntry(Player, 2550325, 1)
 	GiveQuestReward(Quest, Player)
 end
 

@@ -6,27 +6,28 @@
                    : 
 --]]
 
--- Info from spell_display_effects (remove from script when done)
--- When damaged this spell has a 5% chance to cast Stoneskin on target.  Lasts for 10.0 seconds.  
---     Will absorb physical damage.  This spell will absorb a total of 1 attack.
--- If profession other than Fighter
--- If profession other than Scout
-
+-- On a priest or mage ally: when hit in melee, Chance % to cast Stoneskin (5850) on them, which absorbs their next
+-- physical hit (10 s). Fighters and scouts cannot receive it.
 function precast(Caster, Target)
-    local class = GetClass(Target)
-    
+    local Arch = GetArchetypeName(Target)
+    if Arch == "Fighter" or Arch == "Scout" then
+        return false, 44
+    end
+    return true
 end
 
-function cast(Caster, Target)
-
+-- Proc type 4 (physical defensive) fires on any melee hit taken; 16 (damaged melee) only when the attacker
+-- is a player.
+function cast(Caster, Target, Chance)
+    AddProc(Target, 4, Chance)
 end
 
-function proc(Caster, Target, Type)
-    
+function proc(Caster, Target, Type, Chance)
+    if Type == 4 and IsAlive(Caster) then
+        CastSpell(Caster, 5850, 1, Caster)
+    end
 end
 
 function remove(Caster, Target)
-    
+    RemoveProc(Target)
 end
-
-

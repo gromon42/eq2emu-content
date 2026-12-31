@@ -8,7 +8,7 @@
 
 function cast(Caster, Target)
     -- code to cast the spell
-    Say(Caster, "Whoops! Guess this is not implemented yet!")
+    -- Say(Caster, "Whoops! Guess this is not implemented yet!")
 
 -- Info from spell_display_effects (remove from script when done)
 -- Gives caster a 50.0% chance to strikethrough a successful avoidance check

@@ -11,7 +11,7 @@
 -- This ability can only be used while berserk!
 
 function cast(Caster, Target, Crit, DefParry, Mit, CombatArts)
-    Say(Caster, "Only can be used if in beserk not implemented.")
+    -- Say(Caster, "Only can be used if in beserk not implemented.")
     -- Increases Crit Bonus of caster by 15.3%
 	AddSpellBonus(Target, 657, Crit)
     -- Decreases Defense and Parry of caster by 2.2

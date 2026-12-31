@@ -6,30 +6,14 @@
                    : 
 --]]
 
-function cast(Caster, Target, DmgType, MinDmg, MaxDmg, MinDebuff, MaxDebuff, MinBuff, MaxBuff)
-    -- Inflicts mental damage on target
+function cast(Caster, Target, DmgType, MinDmg, MaxDmg, MinDecrease, MaxDecrease, MinIncrease, MaxIncrease)
     SpellDamage(Target, DmgType, MinDmg, MaxDmg)
-
-    -- Decreases power of target
-    if MaxDebuff ~= nil and MinDebuff < MaxDebuff then
-        DebuffAmt = math.random(MinDebuff, MaxDebuff)
-    else
-        DebuffAmt = MinDebuff
+    -- the data hold the drain as negative numbers (-52 to -87)
+    local lo = math.min(MinDecrease, MaxDecrease)
+    local hi = math.max(MinDecrease, MaxDecrease)
+    local drain = math.random(math.floor(lo), math.floor(hi))
+    if IsAlive(Target) and GetPower(Target) > 0 then
+        ModifyPower(Target, math.max(drain, -GetPower(Target)))
     end
-
-    AddSpellBonus(Caster, 501, DebuffAmt)
-
-    -- Increases power of caster
-    if MaxBuff ~= nil and MinBuff < MaxBuff then
-        BuffAmt = math.random(MinBuff, MaxBuff)
-    else
-        BuffAmt = MinBuff
-    end
-
-    AddSpellBonus(Caster, 501, BuffAmt)
-end
-
-function remove(Caster, Target, DmgType, MinDmg, MaxDmg, MinDebuff, MaxDebuff, MinBuff, MaxBuff)
-    RemoveSpellBonus(Target)
-    RemoveSpellBonus(Caster)
+    ModifyPower(Caster, math.random(math.floor(MinIncrease), math.floor(MaxIncrease)))
 end

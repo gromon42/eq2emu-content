@@ -10,7 +10,7 @@ function cast(Caster, Target, DmgType, DmgLow, DmgHigh, MinTauntVal, MaxTauntVal
     Level = GetLevel(Caster)
     SpellLevel = 24
     Mastery = SpellLevel + 10
-    StatBonus = GetStr(Caster) / 10
+    StatBonus = 0 -- stats-scripts: was GetStr(Caster) / 10; the server adds the stat bonus now
         
     if Level < Mastery then
         LvlBonus = Level - SpellLevel
@@ -18,6 +18,9 @@ function cast(Caster, Target, DmgType, DmgLow, DmgHigh, MinTauntVal, MaxTauntVal
     end
     
     
+    if LvlBonus < 0 then
+        LvlBonus = 0
+    end
     DmgBonus = LvlBonus + StatBonus
     MinDmg = DmgLow + math.floor(DmgBonus * 2.5)
     MaxDmg = DmgHigh + math.floor(DmgBonus * 2.5)

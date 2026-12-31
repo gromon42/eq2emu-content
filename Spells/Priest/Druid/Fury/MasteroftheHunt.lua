@@ -6,7 +6,7 @@
                    : 
 --]]
 
-function cast(Caster, Target)
+function cast(Caster, Target, StatAmt, ResistAmt)
     -- Increases STA of group members (AE) by 3.0
     AddSpellBonus(Target, 1, StatAmt)
 

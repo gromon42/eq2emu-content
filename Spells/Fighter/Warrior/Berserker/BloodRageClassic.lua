@@ -24,13 +24,15 @@ function cast(Caster, Target, Pct, DmgType, MinVal, MaxVal, HealthCost)
 
 end
 
-function proc(Caster, Target, Type, DmgType, MinDmg, MaxDmg)
+function proc(Caster, Target, Type, Pct, DmgType, MinVal, MaxVal, HealthCost)
     if Type == 1 then
-	    Spell = GetSpell(40300, GetSpellTier())
-		SetSpellDataIndex(Spell, 0, DmgType)
-		SetSpellDataIndex(Spell, 1, MinDmg)
-		SetSpellDataIndex(Spell, 2, MaxDmg)
-		CastCustomSpell(Spell, Caster, Target)
+	    local Spell = GetSpell(40300, 1)
+	    if Spell ~= nil then
+		    SetSpellDataIndex(Spell, 0, DmgType)
+		    SetSpellDataIndex(Spell, 1, MinDmg or MinVal)
+		    SetSpellDataIndex(Spell, 2, MaxDmg or MaxVal)
+		    CastCustomSpell(Spell, Caster, Target)
+	    end
 	end
 end
 

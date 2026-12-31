@@ -21,8 +21,8 @@ function cast(Caster, Target, statBonus, skillReduction, skillBonus)
     AddSkillBonus(Target, GetSkillIDByName("Slashing"), skillBonus)
 -- Potency    
 AddSpellBonus(Target, 659, 20)
-    Say(Caster, "Missing the Beneficial immunity features.")
-    Say(Caster, "Missing Potency of caster for level 93 t10 and t11")
+    -- Say(Caster, "Missing the Beneficial immunity features.")
+    -- Say(Caster, "Missing Potency of caster for level 93 t10 and t11")
 
 end
 

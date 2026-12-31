@@ -13,3 +13,16 @@
 
 --]]
 
+
+function cast(Caster, Target, Haste, SpeedLeft)
+    -- Decreases Haste of target encounter by 11.7
+    AddSpellBonus(Target, 617, Haste)
+    -- Slows target encounter by 16.2%
+    SetSpellSnareValue(100 - SpeedLeft, Target)
+    AddControlEffect(Target, 11)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+    RemoveControlEffect(Target, 11)
+end

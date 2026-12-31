@@ -14,10 +14,10 @@
 -- Only affects targets level 17 and above
 
 function cast(Caster, Target, Dmg, Debuff, Buff, Mit)
-        Say(Caster, "Only affects targets level 17 and above not implemented yet")
+        -- Say(Caster, "Only affects targets level 17 and above not implemented yet")
 
 AddSpellBonus(Caster, 704, Dmg)
-    Say(Caster, "Unsure about 'Increases all damage done to target by 0.9% stat ID'")
+    -- Say(Caster, "Unsure about 'Increases all damage done to target by 0.9% stat ID'")
     AddSpellBonus(Target, 3, Debuff)
     AddSpellBonus(Caster, 1, Buff)
 AddSpellBonus(Caster, 3, Buff)

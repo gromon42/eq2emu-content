@@ -22,3 +22,37 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal, TickType, TickMin, TickMax, Skills)
+    AddProc(Target, 3, 2.4)
+    AddProc(Target, 5, 7)
+    AddSkillBonus(Target, GetSkillIDByName("Slashing"), Skills)
+    AddSkillBonus(Target, GetSkillIDByName("Piercing"), Skills)
+    AddSkillBonus(Target, GetSkillIDByName("Crushing"), Skills)
+    AddSkillBonus(Target, GetSkillIDByName("Ranged"), Skills)
+end
+
+function proc(Caster, Target, Type, DmgType, MinVal, MaxVal, TickType, TickMin, TickMax, Skills)
+    if Type ~= 3 and Type ~= 5 then
+        return
+    end
+    local Spell = GetSpell(5435, GetSpellTier())
+    if Spell == nil then
+        Spell = GetSpell(5435, 1)
+    end
+    if Spell == nil then
+        return
+    end
+    SetSpellDataIndex(Spell, 0, DmgType)
+    SetSpellDataIndex(Spell, 1, MinVal)
+    SetSpellDataIndex(Spell, 2, MaxVal)
+    SetSpellDataIndex(Spell, 3, TickType)
+    SetSpellDataIndex(Spell, 4, TickMin)
+    SetSpellDataIndex(Spell, 5, TickMax)
+    CastCustomSpell(Spell, Caster, Target)
+end
+
+function remove(Caster, Target)
+    RemoveProc(Target)
+    RemoveSkillBonus(Target)
+end

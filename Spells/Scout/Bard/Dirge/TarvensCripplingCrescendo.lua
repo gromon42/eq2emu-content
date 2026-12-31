@@ -11,7 +11,7 @@ function cast(Caster, Target, DebuffAmt, DmgType, DmgLow, DmgHigh)
 -- Decreases Defense of target
 -- Inflicts disease damage on target
 
-    Interrupt(Target)
+    Interrupt(Caster, Target)
     AddSkillBonus(Target, GetSkillIDByName("Defense"), DebuffAmt)
     SpellDamage(Target, DmgType, DmgLow, DmgHigh)
 end

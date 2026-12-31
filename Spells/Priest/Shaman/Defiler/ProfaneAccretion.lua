@@ -12,3 +12,7 @@
 
 --]]
 
+
+function cast(Caster, Target, MinVal, MaxVal)
+    SpellHeal("Heal", MinVal, MaxVal)
+end

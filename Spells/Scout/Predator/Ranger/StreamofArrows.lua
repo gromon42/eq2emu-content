@@ -10,8 +10,8 @@
 
 function cast(Caster, Target, MinVal, MaxVal)
     if MaxVal ~= nil and MinVal < MaxVal then
-        SpellDamage(Target, math.random(MinVal, MaxVal))
+        SpellDamage(Target, 2, MinVal, MaxVal)
     else
-        SpellDamage(Target, MinVal)
+        SpellDamage(Target, 2, MinVal)
     end
 end

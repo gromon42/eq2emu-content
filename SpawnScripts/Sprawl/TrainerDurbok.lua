@@ -208,7 +208,7 @@ function OnQuest1(NPC, Spawn, conversation)
 end
 
 function dlg_2_1(NPC, Spawn)
-	SetStepComlete(Spawn, QUEST_1, 2)
+	SetStepComplete(Spawn, QUEST_1, 2)
 	
 	FaceTarget(NPC, Spawn)
 	conversation = CreateConversation()

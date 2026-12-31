@@ -38,7 +38,7 @@ function tick(Caster, Target, Crush, Poison)
     end
 
     DoTDmg = Poison + LvlBonus
-    SpellDamage(Target, 9, DoTDmg, DotDmg)
+    SpellDamage(Target, 9, DoTDmg, DoTDmg)
     if IsPlayer(Target) and GetClientVersion(Target) <= 526 then
     SpawnSet(Target,"visual_state",2774)
     else

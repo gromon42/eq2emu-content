@@ -9,18 +9,21 @@
 -- Inflicts 211 - 352 melee damage on target
 function cast(Caster, Target, DmgType, MinVal, MaxVal, Snare)
     SpellDamage(Target, DmgType, MinVal, MaxVal)
-if LastSpellAttackHit() then
-  
--- Slows target by 37.6%
--- 5% chance to dispel when target receives hostile action
--- 5% chance to dispel when target takes damage
-SetSpeedMultiplier(Target, ((100 - Snare) / 100))
+    if LastSpellAttackHit() then
+        -- Slows target; 5% chance to dispel when target receives hostile action or takes damage
+        SetSpellSnareValue(Snare, Target)
+        AddControlEffect(Target, 11)
+        AddProc(Target, 2, 5)
+    end
 end
 
+function proc(Caster, Target, Type)
+    if Type == 2 then
+        CancelSpell()
+    end
 end
 
 function remove(Caster, Target)
-    SetSpeedMultiplier(Target, 1)
+    RemoveControlEffect(Target, 11)
+    RemoveProc(Target)
 end
-
-

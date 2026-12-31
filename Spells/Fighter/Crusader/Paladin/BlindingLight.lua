@@ -6,10 +6,20 @@
                    : 
 --]]
 
---[[ Info from spell_display_effects (remove from script when done)
+local function Roll(MinVal, MaxVal)
+    if MaxVal == nil or MaxVal <= MinVal then
+        return MinVal
+    end
+    return math.random(math.floor(MinVal), math.floor(MaxVal))
+end
 
-*Increases Threat to target encounter by 967 - 1,182 
-*Decreases Mitigation of target encounter vs arcane damage by 198
+function cast(Caster, Target, MinVal, MaxVal, Mit)
+    -- Increases Threat to target encounter
+    AddHate(Caster, Target, Roll(MinVal, MaxVal), 1)
+    -- Decreases Mitigation of target encounter vs arcane damage
+    AddSpellBonus(Target, 203, Mit)
+end
 
---]]
-
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+end

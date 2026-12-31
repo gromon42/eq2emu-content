@@ -16,3 +16,20 @@
 
 --]]
 
+
+function cast(Caster, Target, Focus, PhysMit, Resists)
+    SetSeeInvis(Target, 1)
+    AddSkillBonus(Target, GetSkillIDByName("Focus"), Focus)
+    AddSpellBonus(Target, 200, PhysMit)
+    AddSpellBonus(Target, 201, Resists)
+    AddSpellBonus(Target, 202, Resists)
+    AddSpellBonus(Target, 203, Resists)
+    SetIllusion(Target, 216)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+    RemoveSkillBonus(Target)
+    ResetIllusion(Target)
+    SetSeeInvis(Target, 0)
+end

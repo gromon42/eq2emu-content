@@ -17,3 +17,26 @@
 
 --]]
 
+
+function precast(Caster, Target)
+    -- Requires a ranged weapon
+    local item = GetEquippedItemBySlot(Caster, 16)
+    if not item or GetItemType(item) ~= 2 then
+        return false, 68
+    end
+    return true
+end
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
+    -- Inflicts 49 - 82 disease damage on target, twice
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+    -- Roots target, if Target is not Epic
+    if not IsEpic(Target) then
+        AddControlEffect(Target, 5)
+    end
+end
+
+function remove(Caster, Target)
+    RemoveControlEffect(Target, 5)
+end

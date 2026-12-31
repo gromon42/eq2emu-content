@@ -14,3 +14,11 @@
 
 --]]
 
+
+function cast(Caster, Target, DispelLevel, Hate)
+    -- Interrupts target
+    Interrupt(Caster, Target)
+    -- Increases Threat to target by 1,456
+    AddHate(Caster, Target, Hate, 1)
+    -- "Dispels 38 levels of arcane beneficial effects on target": no dispel of beneficial effects in the scripts
+end

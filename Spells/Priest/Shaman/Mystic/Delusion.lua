@@ -12,3 +12,12 @@
 
 --]]
 
+
+function cast(Caster, Target, Stats)
+    AddSpellBonus(Target, 0, Stats)
+    AddSpellBonus(Target, 2, Stats)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+end

@@ -7,7 +7,5 @@
 --]]
 
 function cast(Caster, Target, DmgType, MinVal, MaxVal)
-    if IsFlanking(Caster, Target) or IsFront(Caster, Target) then
-        SpellDamage(Target, DmgType, MinVal, MaxVal)
-    end
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
 end

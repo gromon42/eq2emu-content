@@ -13,3 +13,17 @@
 
 --]]
 
+
+function cast(Caster, Target, ItemID)
+    AddProc(Caster, 14, 30)
+end
+
+function proc(Caster, Target, Type, ItemID)
+    if Type == 14 and ItemID ~= nil and IsPlayer(Caster) then
+        SummonItem(Caster, ItemID, 1)
+    end
+end
+
+function remove(Caster, Target)
+    RemoveProc(Caster)
+end

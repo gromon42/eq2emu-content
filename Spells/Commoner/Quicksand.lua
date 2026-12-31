@@ -17,7 +17,8 @@ end
 
 function cast(Caster, Target)
     -- Roots target
-    SetSpeedMultiplier(Target, 0.304)
+    SetSpellSnareValue(30.4, Target)
+    AddControlEffect(Target, 11)
 
     -- 10% chance to dispel when target takes damage
     AddProc(Target, 15, 5.0)
@@ -31,5 +32,5 @@ function proc(Caster, Target, Type)
 end
     
 function remove(Caster, Target)
-    SetSpeedMultiplier(Target, 1.0)
+    RemoveControlEffect(Target, 11)
 end

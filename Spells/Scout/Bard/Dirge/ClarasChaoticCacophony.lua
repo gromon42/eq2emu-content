@@ -13,7 +13,7 @@
 
 function cast(Caster, Target, Mit)
     AddSpellBonus(Target, 200, Mit)
-    Say(Caster, "Needs a subspell for the fervor buff") --Fervor data not parsed
+    -- Say(Caster, "Needs a subspell for the fervor buff") --Fervor data not parsed
 
 end
 

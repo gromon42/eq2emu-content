@@ -9,14 +9,11 @@
 -- Grants See Invisibility to group members (AE)
 -- Grants Infravision to group members (AE)
 function cast(Caster, Target)
-SetSeeInvis(Target,1)
-SetVision(Target, 1)
-    Say(Caster, "Vision is likely wrong.")
-
+    SetSeeInvis(Target, 1)
+    SetVision(Target, 2)
 end
 
-
 function remove(Caster, Target)
-SetSeeInvis(Target, 0)
-SetVision(Target, 0)
+    SetSeeInvis(Target, 0)
+    SetVision(Target, 0)
 end

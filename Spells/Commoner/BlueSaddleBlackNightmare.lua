@@ -32,7 +32,7 @@ SetMountColor(Caster, 0, 0, 0, 0, 0, 255)
 --Increases your ground speed by 130%
     AddSpellBonus(Target, 611, Speed)
 --Requires Evil Alignment.
-    Say(Caster, "Alignment Requirement not implemented.")
+    -- Say(Caster, "Alignment Requirement not implemented.")
 
 end
 

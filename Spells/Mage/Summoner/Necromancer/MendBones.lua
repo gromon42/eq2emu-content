@@ -14,3 +14,15 @@
 
 --]]
 
+
+function cast(Caster, Target, Heal, CureLevels, HoT)
+    SpellHeal("Heal", Heal)
+    CureByType(1, 1, "", CureLevels)
+    CureByType(1, 2, "", CureLevels)
+    CureByType(1, 3, "", CureLevels)
+    CureByType(1, 4, "", CureLevels)
+end
+
+function tick(Caster, Target, Heal, CureLevels, HoT)
+    SpellHeal("Heal", HoT)
+end

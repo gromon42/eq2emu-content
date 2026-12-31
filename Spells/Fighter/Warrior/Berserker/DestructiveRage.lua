@@ -8,7 +8,7 @@
 
 function cast(Caster, Target, AttackSpeed)
     AddSpellBonus(Target, 617, AttackSpeed)
-    Say(Caster, "T10 version missing strikethrough AE")
+    -- Say(Caster, "T10 version missing strikethrough AE")
 
 end
 

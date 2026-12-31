@@ -6,6 +6,7 @@
                    : 
 --]]
 dofile("SpawnScripts/Generic/GenericGuardVoiceOvers.lua")
+dofile("SpawnScripts/Generic/AdvancementGaze.lua")
 require "SpawnScripts/Generic/NPCModule"
 
 function spawn(NPC, Spawn)

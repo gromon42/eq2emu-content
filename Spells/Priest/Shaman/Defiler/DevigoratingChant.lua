@@ -16,3 +16,24 @@
 
 --]]
 
+
+function cast(Caster, Target, Hate)
+    if Hate ~= nil then
+        AddHate(Caster, Target, -math.abs(Hate), 1)
+    end
+    if not IsEpic(Target) then
+        AddControlEffect(Target, 6)
+        AddProc(Target, 2, 30)
+    end
+end
+
+function proc(Caster, Target, Type)
+    if Type == 2 then
+        CancelSpell()
+    end
+end
+
+function remove(Caster, Target)
+    RemoveControlEffect(Target, 6)
+    RemoveProc(Target)
+end

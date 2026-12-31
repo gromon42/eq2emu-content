@@ -26,7 +26,7 @@ function cast(Caster, Target, BonusAmt, OffSkillAmt, SkillAmt)
     AddSkillBonus(Target, GetSkillIDByName("Subjugation"), SkillAmt)
     AddSkillBonus(Target, GetSkillIDByName("Ordination"), SkillAmt)
     AddSkillBonus(Target, GetSkillIDByName("Aggression"), SkillAmt)
-    Say(Caster, "Still needs a subspell for fervor component") --Data unparsed
+    -- Say(Caster, "Still needs a subspell for fervor component") --Data unparsed
 
 end
 

@@ -19,7 +19,7 @@ function cast(Caster, Target, SkillAmt, Ground, Air)
 -- Summons a mount
 SetMount(Caster, 23470)
 SetMountColor(Caster, 255, 255, 255, 0, 0, 255)  
-  Say(Caster, "Model not accurate")
+  -- Say(Caster, "Model not accurate")
 
 AddControlEffect(Caster, 12)
 -- Increase Focus, Disruption, Ministration, Subjugation, Ordination, Slashing, Piercing, Crushing,

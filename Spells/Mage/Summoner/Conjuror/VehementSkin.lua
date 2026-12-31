@@ -9,3 +9,16 @@
 -- Info from spell_display_effects (remove from script when done)
 -- Increases Defense of target by 10.8
 -- Will absorb physical damage.  This spell will absorb a total of 3 attacks.
+
+function cast(Caster, Target, Defense)
+    if Defense ~= nil then
+        AddSkillBonus(Target, GetSkillIDByName("Defense"), Defense)
+    end
+    -- Will absorb physical damage. This spell will absorb a total of 3 attacks.
+    AddWard(0, 0, 1, 0, 0, 0, 0, 3)
+end
+
+function remove(Caster, Target)
+    RemoveSkillBonus(Target)
+    RemoveWard()
+end

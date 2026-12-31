@@ -15,3 +15,13 @@
 
 --]]
 
+
+function cast(Caster, Target, Mit)
+    -- Decreases Mitigation of target encounter vs physical damage by 216
+    -- ("Empowerment of Chaos", Fervor, is not from 2006)
+    AddSpellBonus(Target, 200, Mit)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+end

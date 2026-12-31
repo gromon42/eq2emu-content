@@ -17,7 +17,7 @@ end
 
 function cast(Caster, Target)
 Stealth(1, Caster)
-      Say(Caster, "See Invis Not Implemented yet.")
+      -- Say(Caster, "See Invis Not Implemented yet.")
 
 end
 

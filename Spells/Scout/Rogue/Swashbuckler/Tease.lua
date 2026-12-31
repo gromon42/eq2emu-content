@@ -2,19 +2,21 @@
     Script Name    : Spells/Scout/Rogue/Swashbuckler/Tease.lua
     Script Author  : neatz09
     Script Date    : 2019.10.11 09:10:49
-    Script Purpose : 
-                   : 
+    Script Purpose : Tease / Gibe / Reproach (Swashbuckler)
+                   :
 --]]
 
--- Dispels 35 levels of arcane beneficial effects on target
+-- Interrupts the target, dispels CureAmt levels of its arcane (magic and mental) beneficial effects,
+-- and increases threat to the swashbuckler by MinTaunt (to MaxTaunt).
 function cast(Caster, Target, CureAmt, MinTaunt, MaxTaunt)
-    CureByType(CureAmt, 2, "Cure")
+    Interrupt(Caster, Target)
 
--- Interrupts target
-    Interrupt(Target)
+    -- DispelByType comes with the 31/12 server build; before it the dispel is skipped
+    if DispelByType ~= nil and CureAmt ~= nil then
+        DispelByType(CureAmt, 2, Target)
+    end
 
--- Increases Threat to target by 2,110 
-   if MaxTaunt ~= nil and MinTaunt < MaxTaunt then
+    if MaxTaunt ~= nil and MinTaunt < MaxTaunt then
         AddHate(Caster, Target, math.random(MinTaunt, MaxTaunt))
     else
         AddHate(Caster, Target, MinTaunt)

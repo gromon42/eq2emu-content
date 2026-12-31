@@ -6,7 +6,17 @@
                    : 
 --]]
 
--- Info from spell_display_effects (remove from script when done)
--- On a hit this spell may cast Deadly Invective on target of attack.  Lasts for 24.0 seconds.  Triggers about 2.0 times per minute. 
---     Inflicts 35 disease damage on target instantly and every 4 seconds
---     44% of target's power consumed will also be drained from target's health
+-- On an ally: each of their hits has 10 % to put DotID (Deadly Invective) on the enemy hit.
+function cast(Caster, Target, DotID)
+    AddProc(Target, 1, 10)
+end
+
+function proc(Caster, Target, Type, DotID)
+    if Type == 1 and Target ~= nil and IsAlive(Target) then
+        CastSpell(Target, DotID, GetSpellTier(), Caster)
+    end
+end
+
+function remove(Caster, Target)
+    RemoveProc(Target)
+end

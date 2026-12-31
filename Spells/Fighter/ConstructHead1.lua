@@ -12,5 +12,5 @@
 --     Does not affect Epic targets
 
 function cast(Caster, Target)
-Say(Caster, "time " .. os.time(os.date("!*t")))
+-- Say(Caster, "time " .. os.time(os.date("!*t")))
 end

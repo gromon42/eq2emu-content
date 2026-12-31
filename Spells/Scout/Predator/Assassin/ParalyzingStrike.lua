@@ -12,7 +12,7 @@
 -- 5% chance to dispel when target takes damage
 -- Resistibility increases against targets higher than level 29.
 function cast(Caster, Target, DmgType, MinVal, MaxVal)
-	Say(Caster, "Resistibility not implemented")
+	-- Say(Caster, "Resistibility not implemented")
 		SpellDamage(Target, DmgType, MinVal, MaxVal)
 			if LastSpellAttackHit() then
 				AddControlEffect(Target, 5)

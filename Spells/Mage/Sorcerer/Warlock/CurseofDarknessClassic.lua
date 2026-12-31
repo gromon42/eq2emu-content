@@ -13,3 +13,17 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
+    AddProc(Target, 5, 100)
+end
+
+function proc(Owner, Enemy, Type, DmgType, MinVal, MaxVal)
+    if Type == 5 and Enemy ~= nil and IsAlive(Enemy) then
+        ProcDamage(Owner, Enemy, "Curse of Darkness", DmgType, MinVal, MaxVal)
+    end
+end
+
+function remove(Caster, Target)
+    RemoveProc(Target)
+end

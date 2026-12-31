@@ -13,7 +13,7 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal, DotType, DotMin)
 SpellDamage(Target, DotType, DotMin)
 end
 
-function tick(Caster, Target)
-  SpellDamage(Target, DotType, DotMin, DotMax)
+function tick(Caster, Target, DmgType, MinVal, MaxVal, DotType, DotMin)
+  SpellDamage(Target, DotType, DotMin)
 end
 

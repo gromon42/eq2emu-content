@@ -29,5 +29,5 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal)
     --     Suspends caster's movement speed enhancements
 
     -- Stelath component will probably need to be a new spell cast from here
-    Say(Caster, "Not implemented yet: Put caster in stealth")
+    -- Say(Caster, "Not implemented yet: Put caster in stealth")
 end

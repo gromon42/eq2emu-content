@@ -17,7 +17,7 @@ end
 function cast(Caster, Target, Speed, Health)  
 -- Summons a mount
 SetMount(Caster, 10978)
-    Say(Caster, "Might not be accurate model")
+    -- Say(Caster, "Might not be accurate model")
 
 
 -- Increases your ground speed by 130%    

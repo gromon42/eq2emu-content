@@ -15,7 +15,7 @@
 function cast(Caster, Target, Chance, Bonus)
     AddSpellBonus(Target, 654, Chance)
     AddSpellBonus(Target, 657, Bonus)
-    Say(Caster, "cant be interrupted + fervor not implemented")
+    -- Say(Caster, "cant be interrupted + fervor not implemented")
 
 end
 

@@ -16,7 +16,7 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal)
 end
 
 
-function tick(Caster, Target)
+function tick(Caster, Target, DmgType, MinVal, MaxVal)
     if MaxVal ~= nil and MinVal < MaxVal then
         SpellDamage(Target, DmgType, math.random(MinVal, MaxVal))
     else

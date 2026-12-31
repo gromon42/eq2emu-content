@@ -31,7 +31,7 @@ SetMountColor(Caster, 153, 76, 0, 0, 0, 255)
     AddSpellBonus(Caster, 704, Dmg)
 
 --Requires Evil Alignment.
-    Say(Caster, "Alignment not implemented.")
+    -- Say(Caster, "Alignment not implemented.")
 
 
 

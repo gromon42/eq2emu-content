@@ -100,7 +100,8 @@ function aggro(NPC,Spawn)
     SpawnSet(NPC,"show_level",1)
     AddPrimaryEntityCommand(Spawn,NPC,"",0,"")
     AddPrimaryEntityCommand(Spawn,NPC,"attack",10000,"attack")
-    SendUpdateDefaultCommand(NPC,10000,"attack")zSpawnSet(NPC,"action_state",0)
+    SendUpdateDefaultCommand(NPC,10000,"attack")
+    SpawnSet(NPC,"action_state",0)
 end
 
 function death(NPC,Spawn)

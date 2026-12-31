@@ -23,7 +23,7 @@ function cast(Caster, Target, Chance)
 	AddImmunitySpell(6, Target) --Fear
 	AddImmunitySpell(3, Target) --Daze
 	AddImmunitySpell(1, Target) --Mez
-		Say(Caster, "PVP Immunity not implemented.")
+		-- Say(Caster, "PVP Immunity not implemented.")
 end
 
 function proc(Caster, Target, Type, Chance)

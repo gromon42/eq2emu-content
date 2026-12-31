@@ -10,7 +10,7 @@
 --     Increases threat priority of target by 1 position
 --     Increases Threat to target by 1,044 
 function cast(Caster, Target, Hate)
-    Say(Caster, "Threat position not implemented")
+    -- Say(Caster, "Threat position not implemented")
 	AddProc(Target, 3, 100)
 end
 

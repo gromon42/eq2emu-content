@@ -35,11 +35,21 @@ function cast(Caster, Target, Snare, MinVal, MaxVal)
     --     Slows target by 27.4%
     --     5% chance to dispel when target receives hostile action
     --     5% chance to dispel when target takes damage
-    local slow = 100.0 - Snare
-    SetSpeedMultiplier(Target, slow)
-    AddSpellTimer(24000, "RemoveSnare")
+    ApplyTerminationSnare(Caster, Target, Snare)
 end
 
-function RemoveSnare(Caster, Target)
-    SetSpeedMultiplier(Target, 1)
+-- "Applies Snare on termination. Lasts for 24.0 seconds.": the proc snare Ensnare (5501, tier 1) with this
+-- tier's slow and a 24 s duration
+function ApplyTerminationSnare(Caster, Target, Snare)
+    if Caster == nil or Target == nil or not IsAlive(Target) then
+        return
+    end
+    local Spell = GetSpell(5501, 1)
+    if Spell ~= nil then
+        SetSpellDataIndex(Spell, 0, Snare)
+        SetSpellData(Spell, "duration1", 240)
+        SetSpellData(Spell, "duration2", 240)
+        CastCustomSpell(Spell, Caster, Target)
+    end
 end
+

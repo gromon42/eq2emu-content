@@ -13,3 +13,11 @@
 
 --]]
 
+
+function cast(Caster, Target, HealMin, HealMax, TickMin, TickMax)
+    SpellHeal("Heal", HealMin, HealMax)
+end
+
+function tick(Caster, Target, HealMin, HealMax, TickMin, TickMax)
+    SpellHeal("Heal", TickMin, TickMax)
+end

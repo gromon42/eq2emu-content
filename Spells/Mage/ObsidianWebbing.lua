@@ -16,11 +16,13 @@ function precast(Caster, Target)
 end
 
 function cast(Caster, Target, DmgType, MinVal, MaxVal)
-  local IntBonus = GetInt(Caster) / 10
+  if MinVal ~= nil and MaxVal ~= nil then
+  local IntBonus = 0 -- stats-scripts: was GetInt(Caster) / 10; the server adds the stat bonus now
   local MinDmg = math.floor(MinVal + IntBonus)
   local MaxDmg = math.floor(MaxVal + IntBonus)
   
     SpellDamage(Target, DmgType, MinDmg, MaxDmg)
+    end
         AddControlEffect(Target, 5)
         AddProc(Target, 2, 10.0)
 

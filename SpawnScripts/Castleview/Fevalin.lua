@@ -5,6 +5,7 @@
 	Script Date	: 2022.01.28
 	Script Notes	:
 --]]
+dofile("SpawnScripts/Generic/GenericEcologyVoiceOvers.lua")
 require "SpawnScripts/Generic/DialogModule"
 
 local Rats = 5464

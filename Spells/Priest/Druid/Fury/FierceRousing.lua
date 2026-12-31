@@ -11,7 +11,7 @@
 function cast(Caster, Target)
 -- Resurrects target with 15% health and power
 Resurrect(15, 15, 1) 
-    Say(Caster, "need to complete spell script")
+    -- Say(Caster, "need to complete spell script")
 end
 --nil, "Awakening", 2, No_calcs(add to perams)
 -- Applies Awakening on termination.

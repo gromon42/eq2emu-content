@@ -13,14 +13,14 @@
 --     If not fighter
 
 function cast(Caster, Target, HateGain, Decrease)
-    Say(Caster, "Proc needs to be exempt from fighter")
+    -- Say(Caster, "Proc needs to be exempt from fighter")
 	AddSpellBonus(Target, 624, HateGain, 11, 21 , 31)
 	AddProc(Target, 15, 100, nil, 1)
 end
 
-function proc(Caster, Target, HateGain, Decrease)
+function proc(Caster, Target, Type, HateGain, Decrease)
 	if Type == 15 then    
-		ProcHate(Caster, Target, Hate, "Serenade")
+		ProcHate(Caster, Target, Decrease, "Serenade")
 			end
 end
 

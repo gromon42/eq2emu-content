@@ -14,8 +14,8 @@ end
 function cast(Caster, Target, MinVal, MaxVal)
     -- Inflicts 7 - 12 ranged damage on target
     if MaxVal ~= nil and MinVal < MaxVal then
-        SpellDamage(Target, DmgType, math.random(MinVal, MaxVal))
+        SpellDamage(Target, 2, math.random(MinVal, MaxVal))
     else
-        SpellDamage(Target, DmgType, MinVal)
+        SpellDamage(Target, 2, MinVal)
     end
 end

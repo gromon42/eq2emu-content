@@ -21,7 +21,7 @@ function hailed(NPC, Spawn)
 
 function InRange(NPC, Spawn) 
 if GetFactionAmount(Spawn,11)<0 then
-    FactionCheckCallout(NPC,Spawn,faction)
+    FactionCheckingCallout(NPC,Spawn,faction)
 end
 end
 

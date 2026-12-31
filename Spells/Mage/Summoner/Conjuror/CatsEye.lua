@@ -11,7 +11,7 @@
 -- Grants Sonic Vision to group members (AE)
 function cast(Caster, Target)
     SetVision(Target, 2)
-    Say(Caster, "Still need see invis and verify that this is sonic vision")
+    -- Say(Caster, "Still need see invis and verify that this is sonic vision")
 
 end
 

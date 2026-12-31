@@ -17,7 +17,7 @@ end
 function cast(Caster, Target, DmgType, MinDmg, MaxDmg, StatAmt)
 -- Inflicts 13 - 21 melee damage on target
 -- Decreases STR of target by 5.0
-    SpellDamage(Target, DmgType, dmgAmount)
+    SpellDamage(Target, DmgType, MinDmg, MaxDmg)
     AddSpellBonus(Target, 0, StatAmt)
 end
 

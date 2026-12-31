@@ -13,7 +13,7 @@
 function cast(Caster, Target, Hate)
 	AddHate(Caster, Target, Hate, 1)
 	AddControlEffect(Target, 6)
-	Say(Caster, "Resistability not implemented.")
+	-- Say(Caster, "Resistability not implemented.")
 end
 
 function remove(Caster, Target)

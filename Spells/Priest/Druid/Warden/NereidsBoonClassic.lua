@@ -13,3 +13,13 @@
 
 --]]
 
+
+function cast(Caster, Target)
+    BreatheUnderwater(Target, true)
+    SetVision(Target, 4)
+end
+
+function remove(Caster, Target)
+    BreatheUnderwater(Target, false)
+    SetVision(Target, 0)
+end

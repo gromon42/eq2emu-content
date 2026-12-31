@@ -13,7 +13,7 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal, Haste)
 -- Decreases Haste of target by 6.2
     AddSpellBonus(Target, 617, Haste)
 end
-function tick(Caster, Target)
+function tick(Caster, Target, DmgType, MinVal, MaxVal)
   SpellDamage(Target, DmgType, MinVal, MaxVal)
 end
 

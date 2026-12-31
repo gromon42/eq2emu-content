@@ -13,3 +13,11 @@
 
 --]]
 
+
+function cast(Caster, Target, Heal, CureLevels)
+    SpellHeal("Heal", Heal)
+    CureByType(1, 1, "", CureLevels)
+    CureByType(1, 2, "", CureLevels)
+    CureByType(1, 3, "", CureLevels)
+    CureByType(1, 4, "", CureLevels)
+end

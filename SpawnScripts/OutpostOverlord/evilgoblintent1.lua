@@ -31,7 +31,7 @@ function casted_on(NPC, Spawn, SpellName)
                 AddStepProgress(Spawn, TheFinalAssault, 2, 1)
                     BurnTent(Spawn, NPC)
             elseif GetQuestStep(Spawn, TheFinalAssault) == 3 then
-                SetStepComlete(Spawn, TheFinalAssault, 2)
+                SetStepComplete(Spawn, TheFinalAssault, 2)
             else
             end
         end

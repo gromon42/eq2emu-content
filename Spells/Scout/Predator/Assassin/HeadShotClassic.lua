@@ -14,3 +14,22 @@
 
 --]]
 
+
+function precast(Caster, Target)
+    -- Must be flanking or behind
+    if not IsFlanking(Caster, Target) then
+        SendMessage(Caster, "Must be flanking or behind", "yellow")
+        return false
+    end
+    -- Requires a ranged weapon
+    local item = GetEquippedItemBySlot(Caster, 16)
+    if not item or GetItemType(item) ~= 2 then
+        return false, 68
+    end
+    return true
+end
+
+function cast(Caster, Target, MinVal, MaxVal)
+    -- Inflicts ranged damage on target
+    SpellDamage(Target, 2, MinVal, MaxVal)
+end

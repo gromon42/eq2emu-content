@@ -8,7 +8,7 @@
 
 function cast(Caster, Target)
     -- code to cast the spell
-    Say(Caster, "Whoops! Guess this is not implemented yet!")
+    -- Say(Caster, "Whoops! Guess this is not implemented yet!")
 
 -- Info from spell_display_effects (remove from script when done)
 -- On a ranged hit this spell may cast Talon Strike on target of attack.  Lasts for 10.0 seconds.  Triggers about 2.4 times per minute. 

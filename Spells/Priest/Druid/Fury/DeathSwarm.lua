@@ -14,9 +14,9 @@ function cast(Caster, Target, SkillAmt, DmgType, MinDmgVal, MaxDmgVal)
     -- Damage component
     if MaxDmgVal ~= nil and MinDmgVal < MaxDmgVal then
         dmgAmount = math.random(MinDmgVal, MaxDmgVal)
-        SpellDamage(Target, DDType, dmgAmount)
+        SpellDamage(Target, DmgType, dmgAmount)
     else
-        SpellDamage(Target, DDType, MinDmgVal)
+        SpellDamage(Target, DmgType, MinDmgVal)
     end
 
 end
@@ -26,9 +26,9 @@ function tick(Caster, Target, DefenseAmt, DmgType, MinDmgVal, MaxDmgVal)
     -- DoT component
     if MaxDmgVal ~= nil and MinDmgVal < MaxDmgVal then
         dmgAmount = math.random(MinDmgVal, MaxDmgVal)
-        SpellDamage(Target, DDType, dmgAmount)
+        SpellDamage(Target, DmgType, dmgAmount)
     else
-        SpellDamage(Target, DDType, MinDmgVal)
+        SpellDamage(Target, DmgType, MinDmgVal)
     end
 
 end

@@ -6,29 +6,42 @@
                    : 
 --]]
 
--- Decreases Haste of caster by 11.3
--- Increases Mitigation of caster vs physical damage by 133
--- On a melee hit this spell may cast Pin on target of attack.  Lasts for 10.0 seconds.  Triggers about 5.0 times per minute. 
---     Roots target
---     5% chance to dispel when target takes damage
---     5% chance to dispel when target receives hostile action
---     Epic targets gain an immunity to Root and Ability attacks will hit for their maximum damage. effects of 30.0 seconds and duration is reduced to 3.3 seconds.
+-- Skill bonuses go through AddSpellBonus (item stats): combat does not read AddSkillBonus (fighter-stance-effects)
+local STAT_STA = 1
+local STAT_AGGRESSION = 101
+local STAT_CRUSHING = 105
+local STAT_DEFENSE = 106
+local STAT_DEFLECTION = 107
+local STAT_PARRY = 119
+local STAT_PIERCING = 120
+local STAT_RANGED = 121
+local STAT_SLASHING = 125
+local STAT_VS_PHYSICAL = 200
+local STAT_VS_ELEMENTAL = 201
+local STAT_VS_NOXIOUS = 202
+local STAT_VS_ARCANE = 203
+local STAT_HASTE = 617
+local STAT_DEFLECT_CHANCE = 670
+local STAT_ARMOR_EFFECTIVENESS = 678
+local STAT_BASE_AVOIDANCE = 696
 
 function cast(Caster, Target, Haste, Mit)
-    AddSpellBonus(Target, 617, Haste)
-    AddSpellBonus(Target, 200, Mit)
-	AddProc(Target, 3, 5)
-    Say(Caster, "PVP Increased heals not implemented.")
-
+    -- Decreases Haste of caster
+    AddSpellBonus(Target, STAT_HASTE, Haste)
+    -- Increases Mitigation of caster vs physical damage
+    AddSpellBonus(Target, STAT_VS_PHYSICAL, Mit)
+    -- On a melee hit this spell may cast Pin on target of attack (about 5 times a minute)
+    AddProc(Target, 3, 25)
 end
 
-function proc(Caster, Target)
-	if Type == 3 then 
-		CastSpell(Target, 5452)
-			end
+function proc(Caster, Target, Type)
+    -- Pin roots for 10 seconds; epic targets are left alone (2006: a short root and a 30 s immunity)
+    if Type == 3 and Target ~= nil and IsAlive(Target) and not IsEpic(Target) then
+        CastSpell(Target, 5452, 1, Caster)
+    end
 end
 
 function remove(Caster, Target)
-	RemoveSpellBonus(Target)
-	RemoveProc(Target)
+    RemoveSpellBonus(Target)
+    RemoveProc(Target)
 end

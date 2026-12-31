@@ -17,17 +17,15 @@ function precast(Caster, Target)
     return false, 68
 end
 
-function cast(Caster, Target, DmgType, MinVal, MaxVal, DmgType2, MinVal2, MaxVal2, DmgType3, MinVal3, MaxVal3)
--- Inflicts 32 - 54 ranged damage on target
-SpellDamage(Target, DmgType, MinVal, MaxVal)
--- Inflicts 64 - 108 ranged damage on target
-if LastSpellAttackHit() then
-SpellDamage(Target, DmgType2, MinVal2, MaxVal2)
-end
--- Inflicts 97 - 162 ranged damage on target
-if LastSpellAttackHit() then
-SpellDamage(Target, DmgType3, MinVal3, MaxVal3)
-end
+function cast(Caster, Target, MinVal, MaxVal, MinVal2, MaxVal2, MinVal3, MaxVal3)
+    -- three shots, each needs the previous one to hit; the data holds min/max pairs only (piercing)
+    SpellDamage(Target, 2, MinVal, MaxVal)
+    if LastSpellAttackHit() then
+        SpellDamage(Target, 2, MinVal2, MaxVal2)
+        if LastSpellAttackHit() then
+            SpellDamage(Target, 2, MinVal3, MaxVal3)
+        end
+    end
 end
 
 

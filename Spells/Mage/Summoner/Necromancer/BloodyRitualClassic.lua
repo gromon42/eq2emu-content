@@ -13,3 +13,13 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, Dmg, Power)
+    SpellDamage(Target, DmgType, Dmg)
+    ModifyPower(Caster, Power)
+end
+
+function tick(Caster, Target, DmgType, Dmg, Power)
+    SpellDamage(Target, DmgType, Dmg)
+    ModifyPower(Caster, Power)
+end

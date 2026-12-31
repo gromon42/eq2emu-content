@@ -13,7 +13,8 @@
 
 function cast(Caster, Target, Dmg, Min, Max, SlowMod)
 	SpellDamage(Target, Dmg, Min, Max)
-	SetSpeedMultiplier(Target, SlowMod)
+	SetSpellSnareValue(SlowMod, Target)
+	AddControlEffect(Target, 11)
 	AddProc(Target, 15, 5)
 	AddProc(Target, 1, 5) 
 end
@@ -25,6 +26,6 @@ function proc(Caster, Target, Type, Dmg, Min, Max, SlowMod)
 end
 
 function remove(Caster, Target)
-	SetSpeedMultiplier(Target, 1)
+	RemoveControlEffect(Target, 11)
 	RemoveProc(Target)
 end

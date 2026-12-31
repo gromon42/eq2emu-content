@@ -15,3 +15,16 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
+    -- Inflicts 116 - 194 melee damage on target
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+    -- Stuns target, if Target is not Epic
+    if not IsEpic(Target) then
+        AddControlEffect(Target, 4)
+    end
+end
+
+function remove(Caster, Target)
+    RemoveControlEffect(Target, 4)
+end

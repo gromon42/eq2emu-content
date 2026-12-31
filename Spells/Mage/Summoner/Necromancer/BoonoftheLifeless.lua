@@ -19,3 +19,26 @@
 
 --]]
 
+
+function cast(Caster, Target, Haste, DefPenalty, CastSkills, ProcDmgType, ProcDmg, ProcHeal)
+    AddSpellBonus(Target, 617, Haste)
+    AddSkillBonus(Target, GetSkillIDByName("Defense"), DefPenalty)
+    AddSkillBonus(Target, GetSkillIDByName("Parry"), DefPenalty)
+    AddSkillBonus(Target, GetSkillIDByName("Disruption"), CastSkills)
+    AddSkillBonus(Target, GetSkillIDByName("Subjugation"), CastSkills)
+    AddSkillBonus(Target, GetSkillIDByName("Focus"), CastSkills)
+    AddProc(Target, 1, 10)
+end
+
+function proc(Owner, Other, Type, Haste, DefPenalty, CastSkills, ProcDmgType, ProcDmg, ProcHeal)
+    if Type == 1 and Other ~= nil and IsAlive(Other) then
+        ProcDamage(Owner, Other, "Clawing of the Soul", ProcDmgType, ProcDmg)
+        SpellHeal("Heal", ProcHeal, 0, Owner)
+    end
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+    RemoveSkillBonus(Target)
+    RemoveProc(Target)
+end

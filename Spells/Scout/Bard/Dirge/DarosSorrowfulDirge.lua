@@ -10,10 +10,12 @@
 -- Slows target encounter by 16.2%
 function cast(Caster, Target, Haste, Slow)
     AddSpellBonus(Target, 617, Haste)
-	SetSpeedMultiplier(Target, Slow)
+    -- the data holds the speed left (82.5 = slowed by 17.5%)
+    SetSpellSnareValue(100 - Slow, Target)
+    AddControlEffect(Target, 11)
 end
 
 function remove(Caster, Target)
-	RemoveSpellBonus(Target)
-	SetSpeedMultiplier(Target, 1)
+    RemoveSpellBonus(Target)
+    RemoveControlEffect(Target, 11)
 end

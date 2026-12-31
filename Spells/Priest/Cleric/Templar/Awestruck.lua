@@ -14,7 +14,7 @@
 function cast(Caster, Target)
 if not IsEpic(Target) then
         AddControlEffect(Target, 4)
-    Say(Caster, "Resistibility not implemented yet.")
+    -- Say(Caster, "Resistibility not implemented yet.")
 end
 
 end

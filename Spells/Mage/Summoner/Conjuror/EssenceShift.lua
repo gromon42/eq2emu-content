@@ -6,10 +6,9 @@
                    : 
 --]]
 
-function cast(Caster, Target, DmgType, Dmg, HealType, Power)
-    -- Inflicts 122 magic damage on target
+function cast(Caster, Target, DmgType, Dmg, Power)
     SpellDamage(Target, DmgType, Dmg, Dmg, 2, 1)
-
-    -- Increases power of caster by 29
-    SpellHeal("Power", Power, Power, Caster, 2, 1)
+    if Power ~= nil then
+        SpellHeal("Power", Power, Power, Caster, 2, 1)
+    end
 end

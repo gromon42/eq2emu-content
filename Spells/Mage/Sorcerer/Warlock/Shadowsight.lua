@@ -10,12 +10,11 @@
 -- Grants See Invisibility to group members (AE)
 -- Grants Sonic Vision to group members (AE)
 function cast(Caster, Target)
---SetSeeInvis(Target,1)
-SetVision(Caster, 4)
+    SetSeeInvis(Target, 1)
+    SetVision(Target, 3)
 end
 
-
 function remove(Caster, Target)
---SetSeeInvis(Target, 0)
-SetVision(Caster, 0)
+    SetSeeInvis(Target, 0)
+    SetVision(Target, 0)
 end

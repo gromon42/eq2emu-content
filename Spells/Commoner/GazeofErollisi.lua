@@ -9,5 +9,5 @@
 -- Expresses your love for another.
 -- If facing target
 function cast(Caster, Target)
-    Say(Caster, "Needs a function to check direction")
+    -- Say(Caster, "Needs a function to check direction")
 end

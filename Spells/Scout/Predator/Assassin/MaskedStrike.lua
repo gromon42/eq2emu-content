@@ -29,5 +29,5 @@ function remove(Caster, Target)
     -- Applies Shroud on termination.  Lasts for 36.0 seconds.
     --     Grants stealth to caster
     --     Suspends caster's movement speed enhancements
-    Say(Caster, "Not Implemented: Stealth after attack")
+    -- Say(Caster, "Not Implemented: Stealth after attack")
 end

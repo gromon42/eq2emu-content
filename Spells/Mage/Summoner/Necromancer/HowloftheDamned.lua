@@ -6,30 +6,35 @@
                    : 
 --]]
 
-function cast(Caster, Target, atkSpeed, defPenalty, CastSkills, procDmgType, procDmg, procHeal, Focus)
-    --     Increases Attack Speed of target by 16.5
-    AddSpellBonus(Target, 617, atkSpeed)
-
-    --     Decreases Defense and Parry of target by 4.9
-    AddSkillBonus(Target, GetSkillIDByName("Defense"), defPenalty)
-    AddSkillBonus(Target, GetSkillIDByName("Parry"), defPenalty)
---     Increases Subjugation and Disruption of target by 4.5
-    --     Increases Focus of target by 4.5
+function cast(Caster, Target, AtkSpeed, DefPenalty, CastSkills, ProcDmgType, ProcDmg, ProcHeal, Focus)
+    -- Increases Haste of target
+    AddSpellBonus(Target, 617, AtkSpeed)
+    -- Decreases Defense and Parry of target
+    AddSkillBonus(Target, GetSkillIDByName("Defense"), DefPenalty)
+    AddSkillBonus(Target, GetSkillIDByName("Parry"), DefPenalty)
+    -- Increases Disruption, Subjugation and Focus of target
     AddSkillBonus(Target, GetSkillIDByName("Focus"), Focus)
-AddSkillBonus(Target, GetSkillIDByName("Subjugation"), CastSkills)
+    AddSkillBonus(Target, GetSkillIDByName("Subjugation"), CastSkills)
     AddSkillBonus(Target, GetSkillIDByName("Disruption"), CastSkills)
+    -- On any combat or spell hit this spell may cast Clawing of the Soul on target of attack (about 2 times a minute)
+    AddProc(Target, 1, 8)
 end
 
-function proc(Caster, Target, Type, atkSpeed, defPenalty, focusBonus, procDmgType, procDmg, procHeal, castSkills)
-    --     On any combat or spell hit this spell may cast Clawing of the Soul on target of attack.  Triggers about 2.0 times per minute. 
-    --         Inflicts 49 disease damage on target
-    ProcDamage(Caster, Target, "Clawing of the Soul", procDmgType, procDmg)
-
-    --         Heals caster for 10
-    SpellHeal("Heal", procHeal)
+function proc(Caster, Target, Type, AtkSpeed, DefPenalty, CastSkills, ProcDmgType, ProcDmg, ProcHeal, Focus)
+    if Type ~= 1 or Target == nil or ProcDmg == nil then
+        return
+    end
+    -- Inflicts disease damage on target
+    ProcDamage(Caster, Target, "Clawing of the Soul", ProcDmgType, ProcDmg, ProcDmg)
+    -- Heals caster
+    local Necro = GetSpellCaster()
+    if Necro ~= nil and ProcHeal ~= nil and IsAlive(Necro) then
+        SpellHeal("Heal", ProcHeal, ProcHeal, Necro)
+    end
 end
 
 function remove(Caster, Target)
     RemoveSpellBonus(Target)
     RemoveSkillBonus(Target)
+    RemoveProc(Target)
 end

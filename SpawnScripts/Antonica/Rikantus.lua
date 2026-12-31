@@ -23,7 +23,7 @@ ProvidesQuest(NPC,WhispersOfFortune)
 end
 
 function InRange(NPC, Spawn)
-if CanRecieveQuest(Spawn, ScrawlingsInTheDark) then
+if CanReceiveQuest(Spawn, ScrawlingsInTheDark) then
   ProvidesQuest(NPC, ScrawlingsInTheDark)
   SetInfoFlag(NPC)
 SetVisualFlag(NPC)
@@ -227,7 +227,7 @@ function Option13(NPC, Spawn)
 end
 
 function Option14(NPC, Spawn)
-    if CanRecieveQuest(Spawn, TheHiddenRiddle) then
+    if CanReceiveQuest(Spawn, TheHiddenRiddle) then
     OfferQuest(NPC, Spawn, TheHiddenRiddle)
     elseif HasQuest(Spawn, TheHiddenRiddle) then
 	Dialog.New(NPC, Spawn)

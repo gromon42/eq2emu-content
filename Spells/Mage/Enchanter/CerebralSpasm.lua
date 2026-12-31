@@ -17,7 +17,6 @@
 
 function cast(Caster, Target, DoTType, DoTMin, DoTMax, DDType, DDMin, DDMax)
     damage(Caster, Target, DoTType, DoTMin, DoTMax)
-    AddTimer(Caster, 23850, "migraine")
 end
 
 function tick(Caster, Target, DoTType, DoTMin, DoTMax)
@@ -28,7 +27,7 @@ function damage(Caster, Target, DoTType, DoTMin, DoTMax, DDType, DDMin, DDMax)
     Level = GetLevel(Caster)
     SpellLevel = 15
     Mastery = SpellLevel + 10
-    StatBonus = GetInt(Caster) / 10
+    StatBonus = 0 -- stats-scripts: was GetInt(Caster) / 10; the server adds the stat bonus now
     
     if Level < Mastery then
         LvlBonus = Level - SpellLevel
@@ -45,8 +44,9 @@ end
 
 function migraine(Caster, Target, DoTType, DoTMin, DoTMax, DDType, DDMin, DDMax)
     Level = GetLevel(Caster)
+    SpellLevel = 15
     Mastery = SpellLevel + 15
-    StatBonus = GetInt(Caster) / 10
+    StatBonus = 0 -- stats-scripts: was GetInt(Caster) / 10; the server adds the stat bonus now
     
     if Level < Mastery then
         LvlBonus = Level - SpellLevel
@@ -57,7 +57,10 @@ function migraine(Caster, Target, DoTType, DoTMin, DoTMax, DDType, DDMin, DDMax)
     DDMaxDmg = math.floor(DmgBonus) * 2 + DDMax
     DDMinDmg = math.floor(DmgBonus) * 2 + DDMin
     
-    	Spell = GetSpell(5505, GetSpellTier())
+    	Spell = GetSpell(5505, 1)
+    	if Spell == nil then
+    		return
+    	end
     	SetSpellDataIndex(Spell, 0, DDType)
 		SetSpellDataIndex(Spell, 1, DDMinDmg)
 		SetSpellDataIndex(Spell, 2, DDMaxDmg)
@@ -66,8 +69,11 @@ end
 
 
 
-function remove(Caster, Target)
-
+-- "Applies Migraine on termination" (it was on a spawn timer that never reached this script)
+function remove(Caster, Target, Reason, DoTType, DoTMin, DoTMax, DDType, DDMin, DDMax)
+    if Caster ~= nil and Target ~= nil and IsAlive(Target) and DDMin ~= nil then
+        migraine(Caster, Target, DoTType, DoTMin, DoTMax, DDType, DDMin, DDMax)
+    end
 end
 
 

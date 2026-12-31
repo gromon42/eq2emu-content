@@ -18,7 +18,7 @@ end
 function cast(Caster, Target, Health, Pwr, Chance, Potency, Double, Speed)   
 -- Summons a mount
 SetMount(Caster, 15379)
-    Say(Caster, "Might not be accurate model")
+    -- Say(Caster, "Might not be accurate model")
 
 --Increases Max Heath of caster by 400.0
     AddSpellBonus(Caster, 606, Health)

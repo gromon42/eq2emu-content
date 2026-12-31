@@ -8,7 +8,7 @@
 
 function cast(Caster, Target, StaAmt, WisAmt, MitAmt)
     -- Shapechanges caster into a bear
-    Say(Caster, "Not Implemented: shape change and see stealth")
+    -- Say(Caster, "Not Implemented: shape change and see stealth")
 
     -- Increases STA of caster by 7.7
     AddSpellBonus(Target, 1, StaAmt)

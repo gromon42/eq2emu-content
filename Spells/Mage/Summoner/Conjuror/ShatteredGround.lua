@@ -15,3 +15,18 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+    if not IsEpic(Target) then
+        AddControlEffect(Target, 3, 1)
+    end
+end
+
+function tick(Caster, Target, DmgType, MinVal, MaxVal)
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+end
+
+function remove(Caster, Target)
+    RemoveControlEffect(Target, 3, 1)
+end

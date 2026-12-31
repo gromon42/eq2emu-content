@@ -64,10 +64,8 @@ function hailed(NPC, Spawn)
 		end
 	elseif HasCompletedQuest(Spawn, Condemned) and not HasCompletedQuest(Spawn, ContinuingAssistance) then
 		if not HasQuest(Spawn, ContinuingAssistance) then
-		    Say(NPC, "CA offer")
 			Quest_ContinuingAssistance_01(NPC, Spawn)
 		else
-		    Say(NPC, "test")
 			Quest_Condemned_03(NPC, Spawn)
 		end
 	else
@@ -333,16 +331,16 @@ function Quest_Condemned_02(NPC, Spawn)
 	StartConversation(conversation, NPC, Spawn, "Mmm. Beautiful, beautiful. I believe this can be used to rid ourselves of the stout cadavers and fallen rangers. A more appropriate method of dealing with the Teir'Dal spirits will have to be found, however. But this is a very big step in the right direction. Thank you," .. GetName(Spawn) .. ".")
 end
 
---function Quest_Condemned_03(NPC, Spawn)
---	FaceTarget(NPC, Spawn)
---	conversation = CreateConversation()
---	
---	PlayFlavor(NPC, "voiceover/english/voice_emotes/greetings/greetings_1_1007.mp3", "", "", 0, 0, Spawn)
---	AddConversationOption(conversation, "Is there anything I can help with?", "Quest_ContinuingAssistance_01")
---	AddConversationOption(conversation, "I hope I have been helpful enough that you speak well of me to others.", "Quest_ReporttoZezas_01")
---	AddConversationOption(conversation, "Good luck with that.")
---	StartConversation(conversation, NPC, Spawn, "Now my only question is what problem to tackle next.")
---end
+function Quest_Condemned_03(NPC, Spawn)
+	FaceTarget(NPC, Spawn)
+	conversation = CreateConversation()
+	
+	PlayFlavor(NPC, "voiceover/english/voice_emotes/greetings/greetings_1_1007.mp3", "", "", 0, 0, Spawn)
+	AddConversationOption(conversation, "Is there anything I can help with?", "Quest_ContinuingAssistance_01")
+	AddConversationOption(conversation, "I hope I have been helpful enough that you speak well of me to others.", "Quest_ReporttoZezas_01")
+	AddConversationOption(conversation, "Good luck with that.")
+	StartConversation(conversation, NPC, Spawn, "Now my only question is what problem to tackle next.")
+end
 
 --------------------------------------------------------------------------------------
 --			Continuing Assistance

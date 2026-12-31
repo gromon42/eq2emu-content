@@ -6,28 +6,17 @@
                    : 
 --]]
 
--- Info from spell_display_effects (remove from script when done)
--- When damaged this spell has a 8% chance to cast Spores on target.  Lasts for 10.0 seconds.  
---     Heals target for 31 - 38 instantly and every 2 seconds
---     If over 50% Health
---     Heals target for 62 - 75 instantly and every 2 seconds
---     If under 50% Health
-
-function cast(Caster, Target, OverMin, OverMax, UnderMin, UnderMax)
-if GetHP(Target) > GetPCTOfHP(Target, 33) then 
-SpellHeal("Heal", OverMin, OverMax)   
-else
-        SpellHeal("Heal", UnderMin, UnderMax)
-    end
-
+-- On an ally: each hit they take has 8 % to make them cast SporesID (Spores) on themselves.
+function cast(Caster, Target, SporesID)
+    AddProc(Target, 15, 8)
 end
 
-
-function tick(Caster, Target, OverMin, OverMax, UnderMin, UnderMax)
-if GetHP(Target) > GetPCTOfHP(Target, 33) then 
-SpellHeal("Heal", OverMin, OverMax)   
-else
-        SpellHeal("Heal", UnderMin, UnderMax)
+function proc(Caster, Target, Type, SporesID)
+    if Type == 15 and IsAlive(Caster) then
+        CastSpell(Caster, SporesID, GetSpellTier(), Caster)
     end
+end
 
+function remove(Caster, Target)
+    RemoveProc(Target)
 end

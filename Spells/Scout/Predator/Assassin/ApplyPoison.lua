@@ -19,7 +19,7 @@ function cast(Caster, Target, Chance, DmgType, MinVal)
 end
 
 function proc(Caster, Target, Type, Chance, DmgType, MinVal)
-        Say(Caster, "Need Custom Spell")
+        -- Say(Caster, "Need Custom Spell")
 end
 
 function remove(Caster, Target)

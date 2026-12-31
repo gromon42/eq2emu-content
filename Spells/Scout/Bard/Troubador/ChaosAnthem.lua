@@ -13,7 +13,7 @@ function cast(Caster, Target, DmgType, MinVal, Stat)
 	AddSpellBonus(Target, 3, Stat)
 end
 
-function tick(Caster, Target, Dmgtype, MinVal, Stat)
+function tick(Caster, Target, DmgType, MinVal, Stat)
   SpellDamage(Target, DmgType, MinVal)
 end
 

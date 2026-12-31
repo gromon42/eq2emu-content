@@ -26,7 +26,7 @@ AddSpellBonus(Caster, 201, Mit)
     AddSpellBonus(Caster, 203, Mit)
 
 --Requires Evil Alignment.
-    Say(Caster, "Alignment not implemented.")
+    -- Say(Caster, "Alignment not implemented.")
 
 
 end

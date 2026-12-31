@@ -8,7 +8,7 @@
 
 function cast(Caster, Target)
     -- code to cast the spell
-    Say(Caster, "Whoops! Guess this is not implemented yet!")
+    -- Say(Caster, "Whoops! Guess this is not implemented yet!")
 
 -- Info from spell_display_effects (remove from script when done)
 -- On a combat hit this spell may cast Marr's Fury on target of attack.  Triggers about 3.0 times per minute. 

@@ -35,7 +35,7 @@ function hailed(NPC, Spawn)
     SetStepComplete(Spawn, 5486, 2)
 	PlayFlavor(NPC, "voiceover/english/sergeant_at_arms_uthros/qey_adv02_ruins/quests/sergeant_uthros/sergeant_uthros002.mp3", "", "hello", 1245586444, 1008307013,Spawn)
 	    if count <= 5 then
-	    AddConversationOption(conversation, "Sure.", "dlg_14_2")
+	    AddConversationOption(conversation, "Sure.", "dlg_0_2")
 	    end
 	AddConversationOption(conversation, "Not right now. ")
 	StartConversation(conversation, NPC, Spawn, "Hey! Great work on the vermin.  Can you spare more time to help Qeynos?")

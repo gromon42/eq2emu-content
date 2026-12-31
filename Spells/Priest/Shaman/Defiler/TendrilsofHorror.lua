@@ -16,11 +16,13 @@ end
 
 function proc(Caster, Target, Type, Chance, Dps, Haste)
 	if Type == 15 then
-		Spell = GetSpell(5450, GetSpellTier())
+		local Spell = GetSpell(5450, GetSpellTier())
+		if Spell ~= nil then
 			SetSpellDataIndex(Spell, 0, Dps)
-				SetSpellDataIndex(Spell, 1, Haste)
-					CastCustomSpell(Spell, Caster, Target)
-						end
+			SetSpellDataIndex(Spell, 1, Haste)
+			CastCustomSpell(Spell, Caster, Target)
+		end
+	end
 end
 
 function remove(Caster, Target)

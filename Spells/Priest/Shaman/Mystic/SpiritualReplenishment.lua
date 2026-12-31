@@ -13,3 +13,12 @@
 
 --]]
 
+
+function cast(Caster, Target, Health, MinVal, MaxVal)
+    SpellHeal("Heal", MinVal, MaxVal)
+    AddSpellBonus(Target, 500, Health)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+end

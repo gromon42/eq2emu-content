@@ -22,8 +22,8 @@ function cast(Caster, Target, MinVal, MaxVal, MinDoT, MaxDoT)
     
     SpellDamage(Target, 2, MinDmg, MaxDmg)
     		if LastSpellAttackHit() then
-			SpellDamage(Target, DmgType, MinDmg, MaxDmg)
-			SpellDamage(Target, DmgType, MinDmg, MaxDmg)
+			SpellDamage(Target, 2, MinDmg, MaxDmg)
+			SpellDamage(Target, 2, MinDmg, MaxDmg)
 			end
 
 end
@@ -40,7 +40,7 @@ function tick (Caster, Target, MinVal, MaxVal, MinDoT, MaxDoT)
     end
     
     DoTMin = MinDoT + LvlBonus
-    DoTMax = MaxDot + LvlBonus * 2
+    DoTMax = MaxDoT + LvlBonus * 2
     
     SpellDamage(Target, 9, DoTMin, DoTMax)
      if IsPlayer(Target) and GetClientVersion(Target) <= 526 then

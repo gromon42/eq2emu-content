@@ -15,3 +15,24 @@
 
 --]]
 
+
+function cast(Caster, Target, Chance)
+    -- Makes target afraid; does not affect Epic targets
+    if IsEpic(Target) then
+        return
+    end
+    AddControlEffect(Target, 6)
+    -- 30% chance to dispel when target takes damage
+    AddProc(Target, 15, Chance)
+end
+
+function proc(Self, Attacker, Type)
+    if Type == 15 then
+        CancelSpell()
+    end
+end
+
+function remove(Caster, Target)
+    RemoveControlEffect(Target, 6)
+    RemoveProc(Target)
+end

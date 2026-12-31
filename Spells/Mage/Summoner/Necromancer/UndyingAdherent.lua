@@ -6,9 +6,14 @@
                    : 
 --]]
 
---[[ Info from spell_display_effects (remove from script when done)
+-- Summons the undead knight PetID (8350103..8350106 by tier).
+function cast(Caster, Target, PetID)
+    SummonPet(Caster, PetID)
+end
 
-*Summons a pet undead knight
-
---]]
-
+function remove(Caster, Target)
+    local Pet = GetPet(Caster)
+    if Pet ~= nil then
+        DismissPet(Pet)
+    end
+end

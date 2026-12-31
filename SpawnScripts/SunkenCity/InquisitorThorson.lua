@@ -121,7 +121,7 @@ function Delcairn(NPC, Spawn)
 	FaceTarget(NPC, Spawn)
 	conversation = CreateConversation()
 
-	if not HasQuest(Spawn, QUEST_1) and not HasCompleted(Spawn, QUEST_1) then
+	if not HasQuest(Spawn, QUEST_1) and not HasCompletedQuest(Spawn, QUEST_1) then
 		AddConversationOption(conversation, "I would be an honor to serve Freeport.", "dlg_0_1")
 	end
 	AddConversationOption(conversation, "I am pleased to have met you.")

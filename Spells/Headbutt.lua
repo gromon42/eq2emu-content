@@ -23,13 +23,13 @@ function tick (NPC, Spawn)
 end
 
 function damage(NPC,Spawn, MinVal, MaxVal, MinPow, MaxPow)
-    DmgBonus = GetInt(caster)/10
+    DmgBonus = GetInt(NPC)/10
     MaxDmg = MaxVal + math.floor(DmgBonus)
     MinDmg = MinVal + math.floor(DmgBonus)
     DrainMin = MinPow - math.floor(DmgBonus)
     DrainMax = MaxPow - math.floor(DmgBonus)
-    SpellDamage(Target, 3, MinDmg, MaxDmg)
-    ModifyPower(Target, MakeRandomInt(DrainMin, DrainMax))
+    SpellDamage(Spawn, 3, MinDmg, MaxDmg)
+    ModifyPower(Spawn, MakeRandomInt(DrainMax, DrainMin))
 end
 
 function remove (NPC, Spawn)

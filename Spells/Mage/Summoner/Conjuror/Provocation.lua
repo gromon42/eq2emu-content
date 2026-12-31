@@ -16,3 +16,18 @@
 
 --]]
 
+
+function cast(Caster, Target, Pot, Atk, DefSkills, OffSkills)
+    AddSpellBonus(Target, 659, Pot)
+    AddSpellBonus(Target, 617, Atk)
+    AddSkillBonus(Target, GetSkillIDByName("Defense"), DefSkills)
+    AddSkillBonus(Target, GetSkillIDByName("Parry"), DefSkills)
+    AddSkillBonus(Target, GetSkillIDByName("Piercing"), OffSkills)
+    AddSkillBonus(Target, GetSkillIDByName("Slashing"), OffSkills)
+    AddSkillBonus(Target, GetSkillIDByName("Crushing"), OffSkills)
+end
+
+function remove(Caster, Target)
+    RemoveSpellBonus(Target)
+    RemoveSkillBonus(Target)
+end

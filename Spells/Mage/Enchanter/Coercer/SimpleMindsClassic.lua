@@ -13,3 +13,13 @@
 
 --]]
 
+
+function cast(Caster, Target, DoTType, MinVal, MaxVal, Drain)
+    SpellDamage(Target, DoTType, MinVal, MaxVal)
+    ModifyPower(Target, Drain)
+end
+
+function tick(Caster, Target, DoTType, MinVal, MaxVal, Drain)
+    SpellDamage(Target, DoTType, MinVal, MaxVal)
+    ModifyPower(Target, Drain)
+end

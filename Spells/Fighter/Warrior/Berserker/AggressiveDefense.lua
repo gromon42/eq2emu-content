@@ -24,7 +24,7 @@ end
 function proc(Caster, Target, Type, Mit, Hate, DmgType, MinVal, MaxVal)
 	if Type == 16 then    
 		ProcHate(Caster, Target, Hate, "Provoking Counterattack")
-		ProcDamage(Caster, Target, "Provoking Counterattack", DmgType, DmgMin, DmgType)	
+		ProcDamage(Caster, Target, "Provoking Counterattack", DmgType, MinVal, MaxVal)	
 end
 
 	if Type == 7 then

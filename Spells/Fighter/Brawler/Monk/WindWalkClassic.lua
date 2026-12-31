@@ -13,3 +13,14 @@
 
 --]]
 
+function cast(Caster, Target)
+    -- Grants invisibility to caster
+    Stealth(2, Target)
+end
+
+function tick(Caster, Target)
+end
+
+function remove(Caster, Target)
+    RemoveInvis(Target)
+end

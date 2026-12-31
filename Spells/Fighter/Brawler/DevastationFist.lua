@@ -13,6 +13,6 @@
 
 function cast(Caster, Target, DmgType, MinVal, MaxVal)
     SpellDamage(Target, DmgType, MinVal, MaxVal)
-    Say(Caster, "max health component not implemented")
+    -- Say(Caster, "max health component not implemented")
 
 end

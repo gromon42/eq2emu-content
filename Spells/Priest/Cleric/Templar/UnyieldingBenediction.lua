@@ -6,19 +6,20 @@
                    : 
 --]]
 
-function cast(Caster, Target)
-    -- code to cast the spell
-    Say(Caster, "Whoops! Guess this is not implemented yet!")
-
--- Info from spell_display_effects (remove from script when done)
-
+-- On an ally: each melee hit they take has Chance % to cast ShieldID (Divine Shield) on them: absorbs their next
+-- physical hit, 10 s.
+-- Proc type 4 (physical defensive) fires on any melee hit taken; 16 (damaged melee) only when the attacker
+-- is a player.
+function cast(Caster, Target, Chance, ShieldID)
+    AddProc(Target, 4, Chance)
 end
 
-function tick(Caster, Target)
-    -- code to process each call_frequency (tick) set in spell_tiers
+function proc(Caster, Target, Type, Chance, ShieldID)
+    if Type == 4 and IsAlive(Caster) then
+        CastSpell(Caster, ShieldID, 1, Caster)
+    end
 end
 
 function remove(Caster, Target)
-    -- code to remove the spell
+    RemoveProc(Target)
 end
-

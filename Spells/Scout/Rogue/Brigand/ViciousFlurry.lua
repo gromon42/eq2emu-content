@@ -13,3 +13,9 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal, DmgType2, MinVal2, MaxVal2)
+    -- Inflicts 60 - 100 melee damage on target, twice
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+    SpellDamage(Target, DmgType2, MinVal2, MaxVal2)
+end

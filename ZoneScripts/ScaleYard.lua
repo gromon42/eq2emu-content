@@ -22,19 +22,19 @@ function player_entry(zone, player)
 	if version > 1096 then	
 		local spawn = GetSpawn(player, 1390124)
 		if spawn ~= nil then
-			AddSpawnAccess(spawn, Player)
+			AddSpawnAccess(spawn, player)
 		end
 	else
 		for index, id in ipairs(old_spawns) do
 			local spawn2 = GetSpawn(player, id)
-			if spawn ~= nil then
-				AddSpawnAccess(spawn, Player)
+			if spawn2 ~= nil then
+				AddSpawnAccess(spawn2, player)
 			end
 		end
 	end
-	if GetBoundZoneID(Player) == nil then
-    if GetRace(Player) == 0 or GetRace(Player) == 11 then
-        Bind(Player, GetX(Player),GetY(Player),GetZ(Player),GetHeading(Player))
+	if GetBoundZoneID(player) == nil then
+    if GetRace(player) == 0 or GetRace(player) == 11 then
+        Bind(player, GetX(player),GetY(player),GetZ(player),GetHeading(player))
     else end
 end
 end

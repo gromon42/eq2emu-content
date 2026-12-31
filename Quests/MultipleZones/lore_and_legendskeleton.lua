@@ -119,6 +119,8 @@ end
 function Step9Complete(Quest, QuestGiver, Player)
 	UpdateQuestTaskGroupDescription(Quest, 1, "I have located all of the necessary skeleton body parts.")
 	UpdateQuestDescription(Quest, "I have learned the secrets of the skeleton.")
+	-- Lore and Legend reward (2006): Skeleton Master's Strike, the strike against this creature type
+	AddSpellBookEntry(Player, 2550198, 1)
 	GiveQuestReward(Quest, Player)
 end
 

@@ -17,3 +17,25 @@
 --     On a kill this spell will cast Berserk on caster.  Lasts for 10.0 seconds.  
 --         Increases Haste of target by 16.7
 --         Increases DPS of target by 16.7
+
+function cast(Caster, Target, Haste)
+    AddProc(Target, 1, 15)
+    AddProc(Target, 2, 50)
+    AddProc(Target, 14, 100)
+end
+
+function proc(Owner, Other, Type, Haste)
+    if Owner == nil or not IsAlive(Owner) then
+        return
+    end
+    local Spell = GetSpell(5172, 1)
+    if Spell ~= nil then
+        SetSpellDataIndex(Spell, 0, Haste)
+        SetSpellDataIndex(Spell, 1, 0)
+        CastCustomSpell(Spell, Owner, Owner)
+    end
+end
+
+function remove(Caster, Target)
+    RemoveProc(Target)
+end

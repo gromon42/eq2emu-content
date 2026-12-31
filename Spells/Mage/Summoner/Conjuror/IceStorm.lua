@@ -15,10 +15,10 @@ function cast(Caster, Target, DDType, MinDDVal, MaxDDVal, SnareAmount)
 	end
 
 	-- Snare component
-        local slow = 100.0 - SnareAmount
-        SetSpeedMultiplier(Target, slow)
+        SetSpellSnareValue(SnareAmount, Target)
+        AddControlEffect(Target, 11)
 end
 
 function remove(Caster, Target)
-    SetSpeedMultiplier(Target, 1.0)
+    RemoveControlEffect(Target, 11)
 end

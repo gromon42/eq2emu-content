@@ -19,7 +19,7 @@ function cast(Caster, Target, Ward, Speed)
 -- Summons a mount
 SetMount(Caster, 21641)
 AddWard(157)
-    Say(Caster, "Cannot be modified except by direct means ")
+    -- Say(Caster, "Cannot be modified except by direct means ")
 
 
     --Increases your Ground Speed by 130%

@@ -11,7 +11,7 @@
 function cast(Caster, Target, Amount, SpellLevel)
     Level = GetLevel(Caster)
     Mastery = SpellLevel + 10
-    StatBonus = GetInt(Caster) / 10
+    StatBonus = 0 -- stats-scripts: was GetInt(Caster) / 10; heals and wards do not scale with stats
         
     if Level < Mastery then
         LvlBonus = Level - SpellLevel
@@ -19,7 +19,7 @@ function cast(Caster, Target, Amount, SpellLevel)
     end
     
     PowBonus = LvlBonus + StatBonus
-    PowHealg = Amount + math.floor(PowBonus)
+    PowHeal = Amount + math.floor(PowBonus)
     
     SpellHeal("Power", PowHeal)
 end

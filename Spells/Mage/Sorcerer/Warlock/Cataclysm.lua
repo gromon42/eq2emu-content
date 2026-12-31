@@ -6,7 +6,7 @@
 --]]
 
 function cast(Caster, Target, DOTType, MinDOTVal, MaxDOTVal)
-    Interrupt(Target)
+    Interrupt(Caster, Target)
 
 	-- DOT component (instant damage)
 	if MaxDOTVal ~= nil and MinDOTVal < MaxDOTVal then

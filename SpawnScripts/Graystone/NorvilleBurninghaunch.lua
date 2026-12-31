@@ -21,7 +21,7 @@ function hailed(NPC, Spawn)
     Garbled(NPC,Spawn)
     else
     if GetFactionAmount(Spawn,11)<0 then
-        FactionCheckHail(NPC,Spawn,faction)
+        FactionChecking(NPC,Spawn,faction)
     else
 	FaceTarget(NPC, Spawn)        
     local choice = math.random(1, 6)
@@ -48,7 +48,7 @@ function InRange(NPC, Spawn)
         end
         else
     if GetFactionAmount(Spawn,11)<0 then
-        FactionCheckHail(NPC,Spawn,faction)
+        FactionChecking(NPC,Spawn,faction)
     else
         GenericEcologyCallout(NPC, Spawn, faction)                  
     end

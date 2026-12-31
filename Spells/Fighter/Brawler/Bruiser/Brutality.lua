@@ -18,7 +18,7 @@ function cast(Caster, Target, Stats, Avoid, Taunts, Spells, CombatArts)
     AddSpellBonus(Target, 705, Taunts)
 
     --Improves the base amount of spells by 0.85%.
-    AddSpellBonus(Target, 700, BonusAmt)
+    AddSpellBonus(Target, 700, Spells)
 
     -- Improves the base amount of combat arts by 2.81%.
     AddSpellBonus(Target, 703, CombatArts)

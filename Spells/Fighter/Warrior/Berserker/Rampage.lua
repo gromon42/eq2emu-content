@@ -10,7 +10,7 @@
 --     Grants a total of 10 triggers of the spell.
 
 function cast(Caster, Target, DmgType, MinVal, MaxVal)
-    Say(Caster, "Needs AoE override. This spell really should cast a subspell")
+    -- Say(Caster, "Needs AoE override. This spell really should cast a subspell")
 		AddProc(Target, 3, 100)
 		SetSpellTriggerCount(10, 1)
 end

@@ -2,18 +2,51 @@
     Script Name    : Spells/Scout/Rogue/Brigand/BegforMercyClassic.lua
     Script Author  : LordPazuzu
     Script Date    : 2024.12.03 11:12:54
-    Script Purpose : 
-                   : 
+    Script Purpose : Beg for Mercy / Plead for Mercy (Brigand)
+                   :
 --]]
 
---[[ Info from spell_display_effects (remove from script when done)
+-- On a non-fighter ally: absorbs Pct % of each hit, 3 hits, then ends. Each time they are damaged, every living member
+-- of the attacker's encounter (spawn group) hates them Hate less and moves them one place down its hate list.
+function precast(Caster, Target)
+    if GetArchetypeName(Target) == "Fighter" then
+        return false, 44
+    end
+    return true
+end
 
-*Reduces all damage done to target by 32.63% This spell will absorb a total of 3 attacks.
-*When damaged this spell will cast Beg on target's attacker.  
-	*Decreases threat priority of target encounter by 1 position
-	*Decreases Threat to target encounter by 1,007 
-	*Grants a total of 3 triggers of the spell.
-*If profession other than Fighter
+function cast(Caster, Target, Pct, Hate)
+    AddWard(1000000, 1, 0, 0, math.floor(Pct + 0.5), 0, 0, 3)
+    AddProc(Target, 15, 100)
+end
 
---]]
+-- Caster here is the protected ally (the proc's owner), Target the attacker.
+local function Beg(Ally, Mob, Hate)
+    ProcHate(Ally, Mob, -Hate, "Beg")
 
+    -- ChangeThreatPosition comes with the 31/12 server build
+    if ChangeThreatPosition ~= nil then
+        ChangeThreatPosition(Ally, Mob, 1)
+    end
+end
+
+function proc(Caster, Target, Type, Pct, Hate)
+    if Type ~= 15 or Target == nil or IsPlayer(Target) then
+        return
+    end
+    local Encounter = GetGroup(Target)
+    if Encounter == nil then
+        Beg(Caster, Target, Hate)
+        return
+    end
+    for _, Mob in ipairs(Encounter) do
+        if IsAlive(Mob) then
+            Beg(Caster, Mob, Hate)
+        end
+    end
+end
+
+function remove(Caster, Target)
+    RemoveProc(Target)
+    RemoveWard()
+end

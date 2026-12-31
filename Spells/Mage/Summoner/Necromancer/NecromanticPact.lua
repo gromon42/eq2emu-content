@@ -19,7 +19,7 @@ function cast(Caster, Target)
 end
 
 function proc(Caster, Target, Type, mitValue)
-    if type == 1 or Type == 2 then
+    if Type == 1 or Type == 2 then
         AddSpellBonus(Target, 202, mitValue)
         AddSpellTimer(20000, "RemoveDebuff")
     end

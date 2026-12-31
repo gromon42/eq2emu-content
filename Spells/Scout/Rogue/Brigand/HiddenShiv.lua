@@ -14,3 +14,23 @@
 
 --]]
 
+
+function precast(Caster, Target)
+    -- Must be flanking or behind
+    if not IsFlanking(Caster, Target) then
+        SendMessage(Caster, "Must be flanking or behind", "yellow")
+        return false
+    end
+    return true
+end
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal, DoTType, DoTDmg)
+    -- Inflicts 68 - 113 melee damage on target
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+    -- Inflicts 23 piercing damage on target instantly and every 4 seconds
+    SpellDamage(Target, DoTType, DoTDmg)
+end
+
+function tick(Caster, Target, DmgType, MinVal, MaxVal, DoTType, DoTDmg)
+    SpellDamage(Target, DoTType, DoTDmg)
+end

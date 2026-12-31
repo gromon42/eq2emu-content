@@ -22,19 +22,20 @@ function precast(Caster, Target)
 end
 
 function cast(Caster, Target, DmgMin, DmgMax, SlowAmt, Chance)
-	local Slow = 100 - SlowAmt
-		SpellDamage(Target, nil, DmgMin, DmgMax)
-		SetSpeedMultiplier(Target, Slow)
-		AddProc(Target, 1, Chance)
+	SpellDamage(Target, nil, DmgMin, DmgMax)
+	SetSpellSnareValue(SlowAmt, Target)
+	AddControlEffect(Target, 11)
+	-- 10% chance to dispel when target receives hostile action
+	AddProc(Target, 2, Chance)
 end
 
 function proc(Caster, Target, Type, DmgMin, DmgMax, SlowAmt, Chance)
-	if type == 1 then SetSpeedMultiplier(Target, 1)
-	RemoveProc(Target)
-end
+	if Type == 2 then
+		CancelSpell()
+	end
 end
 
 function remove(Caster, Target)
 	RemoveProc(Target)
-	SetSpeedMultiplier(Target, 1)
+	RemoveControlEffect(Target, 11)
 end

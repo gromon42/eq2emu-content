@@ -11,13 +11,12 @@
 -- Slows target by 33.3%
 
 function cast(Caster, Target, DmgType, MinVal, DmgType2, MinVal2, SlowAmt)
-local Slow = 100 - SlowAmt
 	SpellDamage(Target, DmgType, MinVal)
 	SpellDamage(Target, DmgType2, MinVal2)
-	SetSpeedMultiplier(Target, Slow)
+	SetSpellSnareValue(SlowAmt, Target)
+	AddControlEffect(Target, 11)
 end
 
-
 function remove(Caster, Target)
-SetSpeedMultiplier(Target, 1)
+	RemoveControlEffect(Target, 11)
 end

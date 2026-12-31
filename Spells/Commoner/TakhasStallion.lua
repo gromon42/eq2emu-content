@@ -17,7 +17,7 @@ end
 function cast(Caster, Target, Speed, SkillAmt)
 --Summons a mount to ride    
 SetMount(Caster, 14498)
-    Say(Caster, "Model not accurate")
+    -- Say(Caster, "Model not accurate")
 
 
 -- Increases your ground speed by 130%    

@@ -15,3 +15,13 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal, SnareAmount)
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+    SetSpellSnareValue(SnareAmount, Target)
+    AddControlEffect(Target, 11)
+end
+
+function remove(Caster, Target)
+    RemoveControlEffect(Target, 11)
+end

@@ -8,10 +8,18 @@
 
 --[[ Info from spell_display_effects (remove from script when done)
 
-*Applies Stumble on termination.
-	*Interrupts target
-*Interrupts target encounter
-*Inflicts 18 - 23 mental damage on target encounter instantly and every 2 seconds
+*Mesmerizes target encounter
+*Dispelled when target takes damage
 
 --]]
 
+
+function cast(Caster, Target)
+    if not IsEpic(Target) then
+        AddControlEffect(Target, 1, 1)
+    end
+end
+
+function remove(Caster, Target)
+    RemoveControlEffect(Target, 1, 1)
+end

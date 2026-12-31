@@ -6,14 +6,23 @@
                    : 
 --]]
 
--- Info from spell_display_effects (remove from script when done)
--- Applies Traumatization on termination.  Lasts for 8.8 seconds.
---     Decreases Threat to target by 2,087  instantly and Decreases Threat by 2,089  every 1.8 seconds thereafter
---     Mesmerizes target
---     Dispelled when target takes damage
---     Epic targets gain an immunity to Mesmerize effects of 26.3 seconds and duration is reduced to 2.9 seconds.
---     Resistibility increases against targets higher than level 76.
--- Makes target afraid
--- 30% chance to dispel when target takes damage
--- Does not affect Epic targets
--- Resistibility increases against targets higher than level 29.
+-- Mesmerize (not epic targets) and threat lowered by Hate at once and every 1.8 s.
+function precast(Caster, Target)
+    if IsEpic(Target) then
+        return false, 43
+    end
+    return true
+end
+
+function cast(Caster, Target, Hate, HateTick)
+    AddControlEffect(Target, 1)
+    AddHate(Caster, Target, -Hate, 1)
+end
+
+function tick(Caster, Target, Hate, HateTick)
+    AddHate(Caster, Target, -HateTick, 1)
+end
+
+function remove(Caster, Target)
+    RemoveControlEffect(Target, 1)
+end

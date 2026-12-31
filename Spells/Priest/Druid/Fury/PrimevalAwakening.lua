@@ -29,3 +29,7 @@
 --         Decreases Attack Speed of target by 5.0
 --             If between levels 1 - 6
 -- If outside an arena
+
+function cast(Caster, Target)
+    Resurrect(15, 15, 1, nil, "", 0, 0, 5162, 1)
+end

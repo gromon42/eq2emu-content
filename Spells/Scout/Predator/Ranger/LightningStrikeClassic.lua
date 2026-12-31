@@ -12,3 +12,8 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
+    -- Inflicts 69 - 115 heat damage on target
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+end

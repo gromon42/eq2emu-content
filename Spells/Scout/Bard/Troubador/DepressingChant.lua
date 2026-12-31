@@ -13,26 +13,22 @@
 -- Decreases Mitigation of target vs arcane damage by 197
 
 function cast(Caster, Target, SlowAmt, HostileChance, DmgChance, DebuffAmt)
-local Slow = 100 - SlowAmt
--- Slows target
--- chance to dispel when target receives hostile action
--- chance to dispel when target takes damage
--- Decreases Mitigation of target vs noxious damage
+	-- Slows target; 5% chance to dispel when target receives hostile action or takes damage
+	SetSpellSnareValue(SlowAmt, Target)
+	AddControlEffect(Target, 11)
+	AddProc(Target, 2, math.max(HostileChance or 0, DmgChance or 0))
+	-- Decreases Mitigation of target vs noxious damage
 	AddSpellBonus(Target, 202, DebuffAmt)
-	SetSpeedMultiplier(Target, Slow)
-	AddProc(Target, 1, HostileChance)
-	AddProc(Target, 15, DmgChance)
 end
 
-function proc(Caster, Target, Type, SlowAmt, HostileChance, DmgChance, DebuffAmt)
-local Spell = GetSpellID()	
-if (Type == 1 or type == 15) and HasSpellEffect(Target, Spell) then
-		SetSpeedMultiplier(Target, 1)
-			end
+function proc(Caster, Target, Type)
+	if Type == 2 then
+		CancelSpell()
+	end
 end
 
 function remove(Caster, Target)
-    RemoveSpellBonus(Target)
+	RemoveControlEffect(Target, 11)
+	RemoveSpellBonus(Target)
 	RemoveProc(Target)
-	SetSpeedMultiplier(Target, 1)
 end

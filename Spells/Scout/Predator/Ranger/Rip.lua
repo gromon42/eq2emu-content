@@ -13,3 +13,8 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
+    -- Inflicts 87 - 145 melee damage on target
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+end

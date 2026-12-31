@@ -21,7 +21,7 @@ function precast(Caster, Target)
 end
 
 function cast(Caster, Target)
-	Say(Caster, "Resistability not implemented")
+	-- Say(Caster, "Resistability not implemented")
 	AddControlEffect(Target, 1)
 
 end

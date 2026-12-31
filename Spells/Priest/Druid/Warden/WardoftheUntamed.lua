@@ -9,13 +9,14 @@
 -- Wards group members (AE) against 13 points of elemental damage
 -- Increases Mitigation of group members (AE) vs elemental damage by 901
 
-function cast(Caster, Target, Mit)   
-AddSpellBonus(Target, 201, Mit)
-
+function cast(Caster, Target, Ward, Mit)
+    if Ward ~= nil and Ward > 0 then
+        AddWard(Ward, 1, 2)
+    end
+    AddSpellBonus(Target, 201, Mit)
 end
 
-
 function remove(Caster, Target)
+    RemoveWard()
     RemoveSpellBonus(Target)
-
 end

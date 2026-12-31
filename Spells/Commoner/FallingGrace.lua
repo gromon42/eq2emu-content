@@ -11,5 +11,5 @@
 -- You cannot use this spell while riding on a mount.
 
 function cast(Caster, Target)
-    Say(Target, "Hah, nice try! That's not implemented yet!")
+    -- Say(Target, "Hah, nice try! That's not implemented yet!")
 end

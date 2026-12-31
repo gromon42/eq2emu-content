@@ -14,14 +14,14 @@
 
 function cast(Caster, Target, PotDebuffMin, PotDebuffMax, DoTType, DotMin, DotMax, HealMin, HealMax, Pwr)
     SpellHeal("Power", PotDebuffMin, PotDebuffMax)
-    SpellDamage(Target, DoTType, DoTMin, DoTMax)
+    SpellDamage(Target, DoTType, DotMin, DotMax)
     local group = GetGroup(Caster)
     if group == nil then
         SpellHeal("Heal", HealMin, HealMax, Caster)
-        SpellHealPct("Power", HealAmt, false, true, Caster, 1, true)
+        SpellHealPct("Power", Pwr, false, true, Caster, 1, true)
     else
         for k,v in ipairs(group) do
-            SpellHeal("Power", HealMin, HealMax, v)
+            SpellHeal("Heal", HealMin, HealMax, v)
             SpellHealPct("Power", Pwr, false, true, v, 1, true)
         end
     end
@@ -29,14 +29,14 @@ end
 
 function tick(Caster, Target, PotDebuffMin, PotDebuffMax, DoTType, DotMin, DotMax, HealMin, HealMax, Pwr)
     SpellHeal("Power", PotDebuffMin, PotDebuffMax)
-    SpellDamage(Target, DoTType, DoTMin, DoTMax)
+    SpellDamage(Target, DoTType, DotMin, DotMax)
     local group = GetGroup(Caster)
     if group == nil then
         SpellHeal("Heal", HealMin, HealMax, Caster)
-        SpellHealPct("Power", HealAmt, false, true, Caster, 1, true)
+        SpellHealPct("Power", Pwr, false, true, Caster, 1, true)
     else
         for k,v in ipairs(group) do
-            SpellHeal("Power", HealMin, HealMax, v)
+            SpellHeal("Heal", HealMin, HealMax, v)
             SpellHealPct("Power", Pwr, false, true, v, 1, true)
         end
     end

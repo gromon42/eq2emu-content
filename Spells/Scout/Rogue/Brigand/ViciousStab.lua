@@ -14,3 +14,23 @@
 
 --]]
 
+
+function precast(Caster, Target)
+    -- Must be in front of or flanking
+    if IsBehind(Caster, Target) then
+        SendMessage(Caster, "Must be in front of or flanking", "yellow")
+        return false
+    end
+    return true
+end
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal, Parry)
+    -- Inflicts 112 - 187 melee damage on target
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+    -- Decreases Parry of target by 15.7
+    AddSkillBonus(Target, GetSkillIDByName("Parry"), Parry)
+end
+
+function remove(Caster, Target)
+    RemoveSkillBonus(Target)
+end

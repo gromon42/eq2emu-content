@@ -12,3 +12,8 @@
 
 --]]
 
+
+function cast(Caster, Target, DmgType, MinVal, MaxVal)
+    -- Inflicts 98 - 164 piercing damage on target
+    SpellDamage(Target, DmgType, MinVal, MaxVal)
+end

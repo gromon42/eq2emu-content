@@ -11,7 +11,7 @@
 -- Decreases Mitigation of target encounter vs elemental and noxious damage by 234
 
 function cast(Caster, Target, DmgBonus, Mit)
-    Say(Caster, "Unsure if dmg bonus works or not")
+    -- Say(Caster, "Unsure if dmg bonus works or not")
     
 AddSpellBonus(Caster, 704, DmgBonus)
     Interrupt(Caster, Target)
