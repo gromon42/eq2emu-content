@@ -92,26 +92,32 @@ if not HasSkill(Spawn, 3539032716) then -- Very Light Armor
 end
 
 -- Alcohol Tolerance
-if not HasSkill(Spawn, 4250045746) and not GetClass(Spawn) == 0 then -- Alcohol Tolerance
-    AddSkill(Spawn, 4250045746,1,level)
-    SendMessage(Spawn, "You have learned the Alcohol Tolerance skill")
-    elseif HasSkill(Spawn,4250045746) then-- Alcohol Tolerance
+if GetClass(Spawn) ~= 0 then -- Alcohol Tolerance: every class has it, a commoner does not
+    if not HasSkill(Spawn, 4250045746) then
+        AddSkill(Spawn, 4250045746,1,level)
+        SendMessage(Spawn, "You have learned the Alcohol Tolerance skill")
+    end
+elseif HasSkill(Spawn, 4250045746) then
     RemoveSkill(Spawn, 4250045746)
 end
 
 -- Swimming
-if not HasSkill(Spawn, 2037831821) and not GetClass(Spawn) == 0 then -- Swimming
-    AddSkill(Spawn, 2037831821,1,level)
-    SendMessage(Spawn, "You have learned the Swimming skill")
-    elseif HasSkill(Spawn,2037831821) then-- Swimming
+if GetClass(Spawn) ~= 0 then -- Swimming: every class has it, a commoner does not
+    if not HasSkill(Spawn, 2037831821) then
+        AddSkill(Spawn, 2037831821,1,level)
+        SendMessage(Spawn, "You have learned the Swimming skill")
+    end
+elseif HasSkill(Spawn, 2037831821) then
     RemoveSkill(Spawn, 2037831821)
 end
 
 --Focus
-if not HasSkill(Spawn, 2638198038) and not GetClass(Spawn) == 0 then -- Focus
-    AddSkill(Spawn, 2638198038,1,level)
-    SendMessage(Spawn, "You have learned the Focus skill")
-    elseif HasSkill(Spawn,2638198038) then-- Focus
+if GetClass(Spawn) ~= 0 then -- Focus: every class has it, a commoner does not
+    if not HasSkill(Spawn, 2638198038) then
+        AddSkill(Spawn, 2638198038,1,level)
+        SendMessage(Spawn, "You have learned the Focus skill")
+    end
+elseif HasSkill(Spawn, 2638198038) then
     RemoveSkill(Spawn, 2638198038)
 end
 
