@@ -79,3 +79,7 @@ function GrimAttack(NPC,Spawn)
     Attack(Grimgash,Spawn)
 
 end
+
+function respawn(NPC)
+    spawn(NPC)
+end

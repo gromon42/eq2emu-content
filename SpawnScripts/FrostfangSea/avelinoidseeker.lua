@@ -24,3 +24,7 @@ function death(NPC, Spawn)
 	end
 	SetTempVariable(NPC, "linked", nil)
 end
+
+function respawn(NPC)
+    spawn(NPC)
+end

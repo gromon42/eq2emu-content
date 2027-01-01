@@ -211,3 +211,7 @@ function run_around_loop_stop_animation(NPC)
 function death(NPC,Spawn)
 --    	AddTimer(GetSpawn(NPC, 270008), 100, "idle_loop")
 end
+
+function respawn(NPC)
+    NPCModule(NPC) -- not spawn(): CageCollision() would add a second cage_collision
+end
