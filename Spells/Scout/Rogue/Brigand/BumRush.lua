@@ -1,9 +1,9 @@
 --[[
-	Script Name	: Spells/Scout/Bard/Dirge/BumRush.lua
-	Script Purpose	: Brigand positional melee attack + interrupt
+	Script Name	: Spells/Scout/Rogue/Brigand/BumRush.lua
+	Script Purpose	: Bum Rush, Gambit: Brigand positional melee attack + interrupt
 	Script Author	: Zcoretri
 	Script Date	: 13.March.2014
-	Script Notes	:   
+	Script Notes	: classspells (Eternal Pigs) 2027.01.01: damage first; the interrupt only when the hit landed.
 --]]
 
 function precast(Caster, Target)
@@ -15,10 +15,12 @@ function precast(Caster, Target)
     end
 end
 
-
 function cast(Caster, Target, DmgType, MinDmg, MaxDmg)
--- Interrupt the Target
-    Interrupt(Caster, Target)
--- Inflicts melee damage on target
+    -- Inflicts melee damage on target
     SpellDamage(Target, DmgType, MinDmg, MaxDmg)
+
+    -- Interrupts the target
+    if LastSpellAttackHit() then
+        Interrupt(Caster, Target)
+    end
 end
