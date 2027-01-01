@@ -1,9 +1,9 @@
 --[[
-    Script Name    : Spells/Scout/Bard/Troubadour/NightStrike.lua
+    Script Name    : Spells/Scout/Bard/Troubador/NightStrike.lua
     Script Author  : Zcoretri
     Script Date    : 17.March.2014
-    Script Purpose : 
-                   : 
+    Script Purpose : Clara's Midnight Cadence, Startling Shriek: melee damage from stealth and an INT debuff
+    Script Notes   : classspells (Eternal Pigs) 2027.01.01: damage first; the debuff only when the hit landed.
 --]]
 
 function precast(Caster, Target)
@@ -17,13 +17,15 @@ function precast(Caster, Target)
 end
 
 function cast(Caster, Target, DmgType, MinDmg, MaxDmg, IntAmt)
-    -- Decreases INT of target by 10.4
-    AddSpellBonus(Target, 4, IntAmt)
     -- Inflicts melee damage on target
     SpellDamage(Target, DmgType, MinDmg, MaxDmg)
+
+    -- Decreases INT of target by 10.4
+    if LastSpellAttackHit() then
+        AddSpellBonus(Target, 4, IntAmt)
+    end
 end
 
 function remove(Caster, Target, DmgType, MinDmg, MaxDmg, IntAmt)
     RemoveSpellBonus(Target)
 end
-
