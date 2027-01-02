@@ -11,10 +11,10 @@
 
 function cast(Caster, Target, dmgType, dmg, heal)
     SpellDamage(Target, dmgType, dmg)
-    SpellHeal("Heal", heal)
+    SpellHeal("Power", heal, heal, Caster)
 end
 
 function tick(Caster, Target, dmgType, dmg, heal)
     SpellDamage(Target, dmgType, dmg)
-    SpellHeal("Heal", heal)
+    SpellHeal("Power", heal, heal, Caster)
 end

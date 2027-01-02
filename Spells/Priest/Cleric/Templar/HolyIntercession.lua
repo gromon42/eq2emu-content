@@ -13,8 +13,9 @@ function cast(Caster, Target, HealLow, HealHigh, Triggers)
     SetSpellTriggerCount(Triggers, 1)
 end
 
+-- proc(): Caster is the spawn holding this spell's proc, Target the spawn that triggered it
 function proc(Caster, Target, ProcType, HealLow, HealHigh)
-    SpellHeal("Heal", HealLow, HealHigh)
+    SpellHeal("Heal", HealLow, HealHigh, Caster)
     RemoveTriggerFromSpell()
 end
 

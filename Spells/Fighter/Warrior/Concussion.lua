@@ -24,7 +24,10 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal, PwrMin, PwrMax)
     
     SpellDamage(Target, DmgType, MinDmg, MaxDmg)
 -- Decreases power of target by 23 - 38
-SpellHeal("Power", PwrMin, PwrMax)
+    if IsAlive(Target) then
+        local Drain = math.abs(math.random(math.min(PwrMin, PwrMax), math.max(PwrMin, PwrMax)))
+        ModifyPower(Target, -math.min(Drain, GetPower(Target)))
+    end
 end
 
 

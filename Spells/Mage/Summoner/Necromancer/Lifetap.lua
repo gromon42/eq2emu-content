@@ -11,5 +11,5 @@ function cast(Caster, Target, DmgType, Dmg, Heal)
     SpellDamage(Target, DmgType, Dmg)
 
     -- Heals caster for 99
-    SpellHeal("Heal", Heal)
+    SpellHeal("Heal", Heal, Heal, Caster)
 end

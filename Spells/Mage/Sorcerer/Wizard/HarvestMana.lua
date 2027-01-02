@@ -8,13 +8,13 @@
 
 -- Increases power of caster by 34 instantly and every second
 function cast(Caster, Target, MinHeal)
-    SpellHeal("Power", MinHeal)
+    SpellHeal("Power", MinHeal, MinHeal, Caster)
     AddControlEffect(Target, 2)
 end
     
 
 function tick(Caster, Target, MinHeal)
-SpellHeal("Power", MinHeal)
+SpellHeal("Power", MinHeal, MinHeal, Caster)
 end
 
 function remove(Caster, Target)

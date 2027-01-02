@@ -12,8 +12,22 @@
 -- Increases power of group members (AE) by 1.3% instantly and every 3 seconds
 --     This effect cannot be critically applied.
 
+-- the encounter loses power (the spell data holds the drain as negative numbers)
+local function DrainEncounter(MinDrain, MaxDrain)
+    local Drain = math.abs(math.random(math.min(MinDrain, MaxDrain), math.max(MinDrain, MaxDrain)))
+    local Targets = GetSpellTargets()
+    if Targets == nil then
+        return
+    end
+    for _, Enemy in ipairs(Targets) do
+        if Enemy ~= nil and IsAlive(Enemy) then
+            ModifyPower(Enemy, -math.min(Drain, GetPower(Enemy)))
+        end
+    end
+end
+
 function cast(Caster, Target, PotDebuffMin, PotDebuffMax, DoTType, DotMin, DotMax, HealMin, HealMax, Pwr)
-    SpellHeal("Power", PotDebuffMin, PotDebuffMax)
+    DrainEncounter(PotDebuffMin, PotDebuffMax)
     SpellDamage(Target, DoTType, DotMin, DotMax)
     local group = GetGroup(Caster)
     if group == nil then
@@ -28,7 +42,7 @@ function cast(Caster, Target, PotDebuffMin, PotDebuffMax, DoTType, DotMin, DotMa
 end
 
 function tick(Caster, Target, PotDebuffMin, PotDebuffMax, DoTType, DotMin, DotMax, HealMin, HealMax, Pwr)
-    SpellHeal("Power", PotDebuffMin, PotDebuffMax)
+    DrainEncounter(PotDebuffMin, PotDebuffMax)
     SpellDamage(Target, DoTType, DotMin, DotMax)
     local group = GetGroup(Caster)
     if group == nil then

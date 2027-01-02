@@ -15,9 +15,10 @@ function cast(Caster, Target, HealLow, HealHigh, Triggers)
     SetSpellTriggerCount(Triggers, 1)
 end
 
+-- proc(): Caster is the spawn holding this spell's proc, Target the spawn that triggered it
 function proc(Caster, Target, Type, HealLow, HealHigh)
 if Type == 15 then    
-SpellHeal("Heal", HealLow, HealHigh, Target, 0, 0, "Supplicant's Prayer")
+SpellHeal("Heal", HealLow, HealHigh, Caster, 0, 0, "Supplicant's Prayer")
     RemoveTriggerFromSpell()
 end
 end

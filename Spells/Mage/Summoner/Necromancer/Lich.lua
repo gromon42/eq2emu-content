@@ -24,14 +24,20 @@ function tick(Caster, Target, Pwr, DmgType, Dmg, HealAmt, Illu)
 	SpellHeal("Power", Pwr)
 end
 
+-- proc(): Caster is the necromancer holding Lich, Target the victim of their hostile spell.
+-- The necromancer casts Lich's Siphoning, so its heal goes to them when it lands; the range is widened
+-- to any hostile spell's so a far target does not refuse the cast.
 function proc(Caster, Target, Type, Pwr, DmgType, Dmg, HealAmt, Illu)
-Spell = GetSpell(5442, GetSpellTier())
-	if Type == 5 then
-		SetSpellDataIndex(Spell, 0, DmgType)
-		SetSpellDataIndex(Spell, 1, Dmg)
-		SetSpellDataIndex(Spell, 2, HealAmt)
-			CastCustomSpell(Spell, Target, Target)
-				end
+    if Type ~= 5 then
+        return
+    end
+
+    local Spell = GetSpell(5442, GetSpellTier())
+    SetSpellDataIndex(Spell, 0, DmgType)
+    SetSpellDataIndex(Spell, 1, Dmg)
+    SetSpellDataIndex(Spell, 2, HealAmt)
+    SetSpellData(Spell, "range", 50)
+    CastCustomSpell(Spell, Caster, Target)
 end
 
 function remove(Caster, Target)

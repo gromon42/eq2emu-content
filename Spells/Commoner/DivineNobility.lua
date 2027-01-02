@@ -11,10 +11,10 @@
 
 function cast(Caster, Target, HealMin, HealMax, TickMin, TickMax)
 	local Level = GetLevel(Caster) * 1.08
-	SpellHeal("Heal", Level * HealMin, Level * HealMax)
+	SpellHeal("Heal", Level * HealMin, Level * HealMax, Caster)
 end
 
 function tick(Caster, Target, HealMin, HealMax, TickMin, TickMax)
 	local Level = GetLevel(Caster) * 1.08
-	SpellHeal("Heal", Level * TickMin, Level * TickMax)
+	SpellHeal("Heal", Level * TickMin, Level * TickMax, Caster)
 end

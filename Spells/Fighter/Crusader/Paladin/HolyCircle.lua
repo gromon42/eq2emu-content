@@ -22,7 +22,7 @@ SpellDamage(Target, DmgType, MinVal, MaxVal)
         for key,value in pairs(group) do
             if value ~= nil then
                 if GetDistance(Caster, value) <= 5 then
-                    SpellHealPct("Heal", HealAmt, false, true, Caster, 1, true)
+                    SpellHealPct("Heal", HealAmt, false, true, value, 1, true)
                 end
             end
         end

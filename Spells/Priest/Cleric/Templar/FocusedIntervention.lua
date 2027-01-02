@@ -15,9 +15,10 @@ function cast(Caster, Target, HealMin, HealMax, Triggers)
 
 end
 
+-- proc(): Caster is the spawn holding this spell's proc, Target the spawn that triggered it
 function proc(Caster, Target, Type, HealMin, HealMax, Triggers)
 	if Type == 15 then
-		SpellHeal("Heal", HealMin, HealMax, Target, 0, 0, "Benefaction")
+		SpellHeal("Heal", HealMin, HealMax, Caster, 0, 0, "Benefaction")
 			RemoveTriggerFromSpell()
 		end
 end

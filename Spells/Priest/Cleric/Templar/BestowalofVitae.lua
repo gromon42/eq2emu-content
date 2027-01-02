@@ -20,8 +20,9 @@ function cast(Caster, Target, MinHeal, MaxHeal, AmountDmg, TriggerCount, ProcTyp
     SetSpellTriggerCount(TriggerCount, 1) -- Trigger Count: 5, CancelAfterTriggers: yes (1)
 end
 
+-- proc(): Caster is the spawn holding this spell's proc, Target the spawn that triggered it
 function proc(Caster, Target, Type, MinHeal, MaxHeal, AmountDmg)
-    SpellHeal("Heal", MinHeal, MaxHeal, Target, 0, 0, "Vitae")
+    SpellHeal("Heal", MinHeal, MaxHeal, Caster, 0, 0, "Vitae")
     AddSpellBonus(Target, 203, AmountDmg)
 
     RemoveTriggerFromSpell() -- Removes trigger from SetSpellTriggerCount

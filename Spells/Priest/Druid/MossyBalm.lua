@@ -11,7 +11,7 @@ function cast(Caster, Target, MinVal, MaxVal)
     StatBonus = GetWis(Caster) / 10
     MinHeal = MinVal + math.floor(StatBonus)
     MaxHeal = MaxVal + math.floor(StatBonus)
-    SpellHeal("Heal", MinHeal, MaxHeal)
+    SpellHeal("Heal", MinHeal, MaxHeal, Target)
     
     CureByType(1, 1, "", (GetLevel(Caster) * 1.08) + 1)
     
