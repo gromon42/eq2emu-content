@@ -21,12 +21,21 @@ local Class = GetArchetypeName(Target)
 	AddProc(Target, 16, Chance)
 end
 
+-- proc(): Caster is the ally holding the proc, GetSpellCaster() the wizard who cast the buff.
+-- Concurrence is instant, so both halves are given here; no sub-spell, so no range to break.
 function proc(Caster, Target, Type, Chance, Pwr, Hate)
-Spell = GetSpell(5441, GetSpellTier())
-if Type == 16 then
-	SetSpellDataIndex(Spell, 0, Pwr)
-		CastCustomSpell(Spell, Caster, Target)
-			end
+    if Type ~= 16 then
+        return
+    end
+
+    local Mage = GetSpellCaster()
+    local MageOk = Mage ~= nil and GetID(Mage) ~= GetID(Caster) and IsAlive(Mage)
+        and GetZoneID(GetZone(Mage)) == GetZoneID(GetZone(Caster))
+
+    SpellHeal("Power", Pwr, Pwr, Caster)
+    if MageOk then
+        SpellHeal("Power", Pwr, Pwr, Mage)
+    end
 end
 
 function remove(Caster, Target)
