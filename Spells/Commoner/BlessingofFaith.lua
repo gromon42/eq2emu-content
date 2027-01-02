@@ -9,10 +9,12 @@
 -- Increases power of caster by 30.0% instantly and every 30 seconds
 -- This effect cannot be critically applied
 function cast(Caster, Target, pctHeal)
-SpellHeal("Power", GetPCTOfPower(Caster, pctHeal))
+local Power = GetPCTOfPower(Caster, pctHeal)
+SpellHeal("Power", Power, Power, Caster)
 end
 
 function tick(Caster, Target, pctHeal)
-SpellHeal("Power", GetPCTOfPower(Caster, pctHeal))
+local Power = GetPCTOfPower(Caster, pctHeal)
+SpellHeal("Power", Power, Power, Caster)
 end
 
