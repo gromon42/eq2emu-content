@@ -19,8 +19,9 @@ function cast(Caster, Target, MinHeal, MaxHeal, TriggerCount, Amount)
     SetSpellTriggerCount(TriggerCount, 1) -- Trigger Count: 5, CancelAfterTriggers: yes (1)
 end
 
+-- proc(): Caster is the spawn holding this spell's proc, Target the spawn that triggered it
 function proc(Caster, Target, Type, MinHeal, MaxHeal, TriggerCount, Amount)
-    SpellHeal("Heal", MinHeal, MaxHeal, Target, 0, 0, "Supplicant's Prayer")
+    SpellHeal("Heal", MinHeal, MaxHeal, Caster, 0, 0, "Supplicant's Prayer")
     RemoveTriggerFromSpell() -- Removes trigger from SetSpellTriggerCount
     local chance = MakeRandomInt(0, 100)
     if chance < 35 then

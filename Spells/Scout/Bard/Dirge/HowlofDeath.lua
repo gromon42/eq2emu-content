@@ -17,7 +17,7 @@ function cast(Caster, Target, DmgType, MinVal, MaxVal, MinHeal, MaxHeal)
     end
 
 -- Heals caster for 40 - 67
-  SpellHeal("Heal", MinHeal, MaxHeal)
+  SpellHeal("Heal", MinHeal, MaxHeal, Caster)
 
 end
 

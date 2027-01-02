@@ -17,7 +17,12 @@ function cast(Caster, Target, BonusAmt, HealMin, HealMax)
 	local HealAmt = randomFloat(Val1, Val2)    
 -- Increases Max Health of group members (AE) by 15.8
     AddSpellBonus(Target, 606, BonusAmt)
-	SpellHealPct("Heal", HealAmt, false, true, 1, true)
+	-- the same amount (a share of the paladin's max health) for every group member: a SpellHeal
+	-- without a target restores each friendly target of the spell once
+	local Heal = math.floor(GetMaxHP(Caster) * HealAmt / 100)
+	if Heal > 0 then
+		SpellHeal("Heal", Heal, Heal, nil, 0, 1)
+	end
 end
 
 function randomFloat(Val1, Val2)
