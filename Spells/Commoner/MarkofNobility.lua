@@ -9,9 +9,9 @@
 -- Heals Target for X
 
 function cast(Caster, Target, TotalHeal)
-SpellHeal("Heal", TotalHeal)
+    SpellHeal("Heal", TotalHeal, TotalHeal, Target)
 end
 
 function tick(Caster, Target, TotalHeal)
-SpellHeal("Heal", TotalHeal)
+    SpellHeal("Heal", TotalHeal, TotalHeal, Target)
 end

@@ -13,7 +13,9 @@ function cast(Caster, Target, MinVal, MaxVal, Triggers)
 end
 
 function proc(Caster, Target, Type, MinVal, MaxVal, Triggers)
-    Level = GetLevel(Caster)
+    -- in proc() Caster is the spawn holding the proc; the level bonus is the cleric's
+    local Healer = GetSpellCaster() or Caster
+    Level = GetLevel(Healer)
     SpellLevel= 19
     Mastery = SpellLevel + 10
     StatBonus = GetWis(Caster) / 10
