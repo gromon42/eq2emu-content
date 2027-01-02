@@ -38,3 +38,7 @@ function aggro(NPC, Spawn)
 	end
 end
 
+
+function respawn(NPC)
+    spawn(NPC)
+end

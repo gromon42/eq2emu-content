@@ -93,3 +93,7 @@ function waypoints(NPC)
 end
 
 
+
+function respawn(NPC)
+    spawn(NPC)
+end

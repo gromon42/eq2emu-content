@@ -356,6 +356,7 @@ end
 
 --Automatically set heroic flags based on specified criteria
 function Heroic(NPC, Spawn)
+    local difficulty = GetDifficulty(NPC) -- this spawn's own: the global belongs to the last NPCModule call in this Lua state
     local group = GetGroup(NPC)
     
     if group ~= nil then

@@ -34,3 +34,7 @@ function spawn(NPC, Spawn)
 	MovementLoopAddLocation(NPC, 17.22, 37.83, -88.88, 2, 15)
 	end
 	end
+
+function respawn(NPC)
+    spawn(NPC)
+end

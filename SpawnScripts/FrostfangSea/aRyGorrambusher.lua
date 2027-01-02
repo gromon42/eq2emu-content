@@ -24,3 +24,7 @@ function CombatReset(NPC)
     Despawn(NPC)
 	SetTempVariable(NPC, "other_orc", nil)
 end
+
+function respawn(NPC)
+    spawn(NPC)
+end

@@ -13,3 +13,7 @@ function spawn(NPC)
 	SpawnChooseRandomMovement(NPC)
 	AddTimer(NPC, 20000, "Despawn")
 end
+
+function respawn(NPC)
+    spawn(NPC)
+end

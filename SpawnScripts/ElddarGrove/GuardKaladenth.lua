@@ -51,3 +51,7 @@ function waypoints(NPC)
 	MovementLoopAddLocation(NPC, 584.22, -20.78, -258.42, 2, 0)
 	MovementLoopAddLocation(NPC, 594.35, -21.42, -257.29, 2, 5)
 end
+
+function respawn(NPC)
+    spawn(NPC)
+end
